@@ -1,0 +1,415 @@
+{
+  "config": {
+    "num_nodes": 8,
+    "d_model": 64,
+    "n_heads": 4,
+    "d_ff": 128,
+    "train_size": 8000,
+    "val_size": 1000,
+    "ood_size": 1800,
+    "train_hops": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "ood_hops": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "batch_size": 128,
+    "epochs": 30,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "seed": 42
+  },
+  "results": {
+    "tiny_looped_thinker": {
+      "label": "TinyLoopedThinker",
+      "params": 35208,
+      "train_seconds": 66.61,
+      "val": {
+        "accuracy": 1.0,
+        "loss": 0.0002,
+        "per_hop_accuracy": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 1.0
+        },
+        "intermediate_thought_accuracy": 1.0
+      },
+      "ood": {
+        "accuracy": 1.0,
+        "loss": 0.0002,
+        "per_hop_accuracy": {
+          "5": 1.0,
+          "6": 1.0,
+          "7": 1.0,
+          "8": 1.0,
+          "9": 1.0,
+          "10": 1.0
+        },
+        "intermediate_thought_accuracy": 1.0
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.4588,
+          "train_acc": 0.4821,
+          "val_acc": 1.0,
+          "ood_acc": 0.99,
+          "ood_inter_thought_acc": 0.9957
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.0016,
+          "train_acc": 1.0,
+          "val_acc": 1.0,
+          "ood_acc": 1.0,
+          "ood_inter_thought_acc": 1.0
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.0006,
+          "train_acc": 1.0,
+          "val_acc": 1.0,
+          "ood_acc": 1.0,
+          "ood_inter_thought_acc": 1.0
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.0003,
+          "train_acc": 1.0,
+          "val_acc": 1.0,
+          "ood_acc": 1.0,
+          "ood_inter_thought_acc": 1.0
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.0003,
+          "train_acc": 1.0,
+          "val_acc": 1.0,
+          "ood_acc": 1.0,
+          "ood_inter_thought_acc": 1.0
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.0002,
+          "train_acc": 1.0,
+          "val_acc": 1.0,
+          "ood_acc": 1.0,
+          "ood_inter_thought_acc": 1.0
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.0002,
+          "train_acc": 1.0,
+          "val_acc": 1.0,
+          "ood_acc": 1.0,
+          "ood_inter_thought_acc": 1.0
+        }
+      ]
+    },
+    "baseline_1L": {
+      "label": "Baseline-1L (same params)",
+      "params": 36296,
+      "train_seconds": 24.32,
+      "val": {
+        "accuracy": 0.581,
+        "loss": 1.0747,
+        "per_hop_accuracy": {
+          "1": 1.0,
+          "2": 0.3504,
+          "3": 0.504,
+          "4": 0.4542
+        }
+      },
+      "ood": {
+        "accuracy": 0.4556,
+        "loss": 1.5107,
+        "per_hop_accuracy": {
+          "5": 0.4706,
+          "6": 0.4007,
+          "7": 0.5278,
+          "8": 0.3885,
+          "9": 0.4696,
+          "10": 0.4685
+        }
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7094,
+          "train_acc": 0.3966,
+          "val_acc": 0.516,
+          "ood_acc": 0.4444
+        },
+        {
+          "epoch": 5,
+          "train_loss": 1.2116,
+          "train_acc": 0.5559,
+          "val_acc": 0.568,
+          "ood_acc": 0.4583
+        },
+        {
+          "epoch": 10,
+          "train_loss": 1.0085,
+          "train_acc": 0.6016,
+          "val_acc": 0.581,
+          "ood_acc": 0.4556
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.8999,
+          "train_acc": 0.6461,
+          "val_acc": 0.566,
+          "ood_acc": 0.46
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.7838,
+          "train_acc": 0.688,
+          "val_acc": 0.555,
+          "ood_acc": 0.4561
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.6847,
+          "train_acc": 0.7369,
+          "val_acc": 0.567,
+          "ood_acc": 0.4506
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.6392,
+          "train_acc": 0.7606,
+          "val_acc": 0.565,
+          "ood_acc": 0.4522
+        }
+      ]
+    },
+    "baseline_4L": {
+      "label": "Baseline-4L (3.9x params)",
+      "params": 135944,
+      "train_seconds": 69.05,
+      "val": {
+        "accuracy": 0.998,
+        "loss": 0.009,
+        "per_hop_accuracy": {
+          "1": 1.0,
+          "2": 1.0,
+          "3": 1.0,
+          "4": 0.9924
+        }
+      },
+      "ood": {
+        "accuracy": 0.5978,
+        "loss": 2.6941,
+        "per_hop_accuracy": {
+          "5": 0.4542,
+          "6": 0.6712,
+          "7": 0.5309,
+          "8": 0.652,
+          "9": 0.5608,
+          "10": 0.7343
+        }
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.4581,
+          "train_acc": 0.4427,
+          "val_acc": 0.575,
+          "ood_acc": 0.6033
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4277,
+          "train_acc": 0.8159,
+          "val_acc": 0.786,
+          "ood_acc": 0.5989
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.0157,
+          "train_acc": 0.9964,
+          "val_acc": 0.984,
+          "ood_acc": 0.6011
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.0006,
+          "train_acc": 1.0,
+          "val_acc": 0.998,
+          "ood_acc": 0.5978
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.0004,
+          "train_acc": 1.0,
+          "val_acc": 0.997,
+          "ood_acc": 0.5989
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.0003,
+          "train_acc": 1.0,
+          "val_acc": 0.997,
+          "ood_acc": 0.6006
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.0003,
+          "train_acc": 1.0,
+          "val_acc": 0.997,
+          "ood_acc": 0.5994
+        }
+      ]
+    }
+  },
+  "ood_8hop_thought_examples": [
+    {
+      "table": [
+        0,
+        1,
+        4,
+        2,
+        7,
+        1,
+        0,
+        7
+      ],
+      "start": 4,
+      "hops": 8,
+      "true_trajectory": [
+        4,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "predicted_steps": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "step_confidences": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "final_correct": true
+    },
+    {
+      "table": [
+        7,
+        4,
+        3,
+        1,
+        1,
+        2,
+        1,
+        5
+      ],
+      "start": 4,
+      "hops": 8,
+      "true_trajectory": [
+        4,
+        1,
+        4,
+        1,
+        4,
+        1,
+        4,
+        1,
+        4
+      ],
+      "predicted_steps": [
+        1,
+        4,
+        1,
+        4,
+        1,
+        4,
+        1,
+        4
+      ],
+      "step_confidences": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "final_correct": true
+    },
+    {
+      "table": [
+        3,
+        3,
+        6,
+        6,
+        7,
+        4,
+        6,
+        5
+      ],
+      "start": 4,
+      "hops": 8,
+      "true_trajectory": [
+        4,
+        7,
+        5,
+        4,
+        7,
+        5,
+        4,
+        7,
+        5
+      ],
+      "predicted_steps": [
+        7,
+        5,
+        4,
+        7,
+        5,
+        4,
+        7,
+        5
+      ],
+      "step_confidences": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "final_correct": true
+    }
+  ]
+}
