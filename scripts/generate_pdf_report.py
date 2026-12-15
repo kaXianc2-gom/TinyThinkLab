@@ -574,8 +574,8 @@ def build_html() -> str:
 </table>
 
 <h3>2.2 完全自主手写的白盒大脑架构（35,720 参数 · ~143 KB）</h3>
-<div class="card avoid-break" style="padding: 8px 12px; margin-bottom: 8px;">
-  <svg viewBox="0 0 760 212" width="100%" style="max-height: 162px; display: block; margin: 0 auto;" xmlns="http://www.w3.org/2000/svg">
+<div class="card avoid-break" style="padding: 6px 10px; margin-bottom: 6px;">
+  <svg viewBox="0 0 760 212" width="100%" style="max-height: 144px; display: block; margin: 0 auto;" xmlns="http://www.w3.org/2000/svg">
     <g font-family="Noto Sans CJK SC, sans-serif">
       <!-- Input -->
       <rect x="8" y="34" width="144" height="128" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
