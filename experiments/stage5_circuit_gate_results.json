@@ -1,0 +1,156 @@
+{
+  "zero_replay_circuit_gate": {
+    "track": "5A-1_ZeroReplay_160new_0old",
+    "n_new_train": 160,
+    "n_old_replay": 0,
+    "lock_mode0_gate": true,
+    "total_params": 35720,
+    "trainable_params": 17088,
+    "new_val_acc": {
+      "mean": 0.9992,
+      "std": 0.0012
+    },
+    "new_ood_acc": {
+      "mean": 0.9967,
+      "std": 0.0047
+    },
+    "old_ood_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "new_20hop_acc": {
+      "mean": 0.9956,
+      "std": 0.0063
+    },
+    "old_20hop_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "gate_mode0_mean_abs": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "gate_mode1_mean_abs": {
+      "mean": 1.0944,
+      "std": 0.0025
+    },
+    "runs": [
+      {
+        "seed": 42,
+        "total_params": 35720,
+        "trainable_params": 17088,
+        "seconds": 6.53,
+        "new_val_acc": 1.0,
+        "new_ood_acc": 0.99,
+        "old_ood_acc": 1.0,
+        "new_20hop_acc": 0.9867,
+        "old_20hop_acc": 1.0,
+        "gate_mode0_mean_abs": 0.0,
+        "gate_mode1_mean_abs": 1.0909
+      },
+      {
+        "seed": 43,
+        "total_params": 35720,
+        "trainable_params": 17088,
+        "seconds": 3.75,
+        "new_val_acc": 1.0,
+        "new_ood_acc": 1.0,
+        "old_ood_acc": 1.0,
+        "new_20hop_acc": 1.0,
+        "old_20hop_acc": 1.0,
+        "gate_mode0_mean_abs": 0.0,
+        "gate_mode1_mean_abs": 1.0969
+      },
+      {
+        "seed": 44,
+        "total_params": 35720,
+        "trainable_params": 17088,
+        "seconds": 3.75,
+        "new_val_acc": 0.9975,
+        "new_ood_acc": 1.0,
+        "old_ood_acc": 1.0,
+        "new_20hop_acc": 1.0,
+        "old_20hop_acc": 1.0,
+        "gate_mode0_mean_abs": 0.0,
+        "gate_mode1_mean_abs": 1.0953
+      }
+    ]
+  },
+  "fully_learned_circuit_gate": {
+    "track": "5A-2_LearnedGate_300new_150old",
+    "n_new_train": 300,
+    "n_old_replay": 150,
+    "lock_mode0_gate": false,
+    "total_params": 35720,
+    "trainable_params": 17216,
+    "new_val_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "new_ood_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "old_ood_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "new_20hop_acc": {
+      "mean": 0.9989,
+      "std": 0.0016
+    },
+    "old_20hop_acc": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "gate_mode0_mean_abs": {
+      "mean": 0.0951,
+      "std": 0.0078
+    },
+    "gate_mode1_mean_abs": {
+      "mean": 0.2185,
+      "std": 0.0058
+    },
+    "runs": [
+      {
+        "seed": 42,
+        "total_params": 35720,
+        "trainable_params": 17216,
+        "seconds": 10.53,
+        "new_val_acc": 1.0,
+        "new_ood_acc": 1.0,
+        "old_ood_acc": 1.0,
+        "new_20hop_acc": 1.0,
+        "old_20hop_acc": 1.0,
+        "gate_mode0_mean_abs": 0.1021,
+        "gate_mode1_mean_abs": 0.211
+      },
+      {
+        "seed": 43,
+        "total_params": 35720,
+        "trainable_params": 17216,
+        "seconds": 10.87,
+        "new_val_acc": 1.0,
+        "new_ood_acc": 1.0,
+        "old_ood_acc": 1.0,
+        "new_20hop_acc": 0.9967,
+        "old_20hop_acc": 1.0,
+        "gate_mode0_mean_abs": 0.099,
+        "gate_mode1_mean_abs": 0.2251
+      },
+      {
+        "seed": 44,
+        "total_params": 35720,
+        "trainable_params": 17216,
+        "seconds": 10.79,
+        "new_val_acc": 1.0,
+        "new_ood_acc": 1.0,
+        "old_ood_acc": 1.0,
+        "new_20hop_acc": 1.0,
+        "old_20hop_acc": 1.0,
+        "gate_mode0_mean_abs": 0.0843,
+        "gate_mode1_mean_abs": 0.2194
+      }
+    ]
+  }
+}
