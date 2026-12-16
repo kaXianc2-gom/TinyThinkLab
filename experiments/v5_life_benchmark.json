@@ -1,0 +1,515 @@
+{
+  "total_ticks": 3600,
+  "schedule": {
+    "season_a_init": "1..1200",
+    "novel_object_tick": 800,
+    "season_b_inverted": "1201..2400",
+    "season_a_return": "2401..3600"
+  },
+  "elapsed_seconds": 84.65,
+  "aggregate_3seeds": {
+    "active_circuit": {
+      "total_deaths": {
+        "mean": 0.6667,
+        "std": 0.9428
+      },
+      "overall_food_precision": {
+        "mean": 0.9873,
+        "std": 0.0008
+      },
+      "season_a_init_precision": {
+        "mean": 0.9871,
+        "std": 0.0054
+      },
+      "season_b_inverted_precision": {
+        "mean": 0.9897,
+        "std": 0.0031
+      },
+      "season_a_return_precision": {
+        "mean": 0.9852,
+        "std": 0.0049
+      },
+      "season_a_return_deaths": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "return_a_first150_poison": {
+        "mean": 7.3333,
+        "std": 3.3993
+      },
+      "return_a_first150_food": {
+        "mean": 72.6667,
+        "std": 6.1824
+      },
+      "mean_energy_return_a": {
+        "mean": 98.1767,
+        "std": 0.4161
+      }
+    },
+    "naive_mlp": {
+      "total_deaths": {
+        "mean": 32.0,
+        "std": 2.9439
+      },
+      "overall_food_precision": {
+        "mean": 0.9401,
+        "std": 0.0013
+      },
+      "season_a_init_precision": {
+        "mean": 0.9757,
+        "std": 0.0016
+      },
+      "season_b_inverted_precision": {
+        "mean": 0.9134,
+        "std": 0.0094
+      },
+      "season_a_return_precision": {
+        "mean": 0.9212,
+        "std": 0.0107
+      },
+      "season_a_return_deaths": {
+        "mean": 15.0,
+        "std": 2.4495
+      },
+      "return_a_first150_poison": {
+        "mean": 23.3333,
+        "std": 2.6247
+      },
+      "return_a_first150_food": {
+        "mean": 10.6667,
+        "std": 13.6707
+      },
+      "mean_energy_return_a": {
+        "mean": 81.6967,
+        "std": 9.5154
+      }
+    },
+    "random": {
+      "total_deaths": {
+        "mean": 92.6667,
+        "std": 6.7987
+      },
+      "overall_food_precision": {
+        "mean": 0.5064,
+        "std": 0.016
+      },
+      "season_a_init_precision": {
+        "mean": 0.5355,
+        "std": 0.008
+      },
+      "season_b_inverted_precision": {
+        "mean": 0.4392,
+        "std": 0.0341
+      },
+      "season_a_return_precision": {
+        "mean": 0.539,
+        "std": 0.0393
+      },
+      "season_a_return_deaths": {
+        "mean": 27.0,
+        "std": 3.7417
+      },
+      "return_a_first150_poison": {
+        "mean": 16.0,
+        "std": 3.7417
+      },
+      "return_a_first150_food": {
+        "mean": 17.6667,
+        "std": 3.8586
+      },
+      "mean_energy_return_a": {
+        "mean": 54.9533,
+        "std": 4.675
+      }
+    }
+  },
+  "per_seed_runs": {
+    "active_circuit": [
+      {
+        "kind": "active_circuit",
+        "seed": 42,
+        "total_deaths": 0,
+        "total_food": 1680,
+        "total_poison": 20,
+        "overall_food_precision": 0.9882,
+        "phases": {
+          "season_a_init": {
+            "food": 557,
+            "poison": 10,
+            "food_precision": 0.9824,
+            "deaths": 0,
+            "mean_energy": 97.88
+          },
+          "season_b_inverted": {
+            "food": 562,
+            "poison": 4,
+            "food_precision": 0.9929,
+            "deaths": 0,
+            "mean_energy": 98.37
+          },
+          "season_a_return": {
+            "food": 561,
+            "poison": 6,
+            "food_precision": 0.9894,
+            "deaths": 0,
+            "mean_energy": 98.51
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 78,
+          "first_150_poison": 4,
+          "first_150_deaths": 0
+        },
+        "params": 2892,
+        "regime_switches": 2,
+        "dmn_replays": 239,
+        "epistemic_probe": {
+          "known_mean_uncertainty_std": 3.841,
+          "novel_uncertainty_std": 11.454,
+          "uncertainty_ratio_novel_vs_known": 2.98,
+          "novel_efe_when_safe_energy80": 20.16,
+          "novel_efe_when_starving_energy25": -30.23
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "active_circuit",
+        "seed": 43,
+        "total_deaths": 0,
+        "total_food": 1648,
+        "total_poison": 23,
+        "overall_food_precision": 0.9862,
+        "phases": {
+          "season_a_init": {
+            "food": 558,
+            "poison": 3,
+            "food_precision": 0.9947,
+            "deaths": 0,
+            "mean_energy": 98.36
+          },
+          "season_b_inverted": {
+            "food": 549,
+            "poison": 8,
+            "food_precision": 0.9856,
+            "deaths": 0,
+            "mean_energy": 98.32
+          },
+          "season_a_return": {
+            "food": 541,
+            "poison": 12,
+            "food_precision": 0.9783,
+            "deaths": 0,
+            "mean_energy": 97.59
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 64,
+          "first_150_poison": 12,
+          "first_150_deaths": 0
+        },
+        "params": 2892,
+        "regime_switches": 2,
+        "dmn_replays": 236,
+        "epistemic_probe": {
+          "known_mean_uncertainty_std": 2.593,
+          "novel_uncertainty_std": 2.833,
+          "uncertainty_ratio_novel_vs_known": 1.09,
+          "novel_efe_when_safe_energy80": -18.14,
+          "novel_efe_when_starving_energy25": -30.61
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "active_circuit",
+        "seed": 44,
+        "total_deaths": 2,
+        "total_food": 1661,
+        "total_poison": 21,
+        "overall_food_precision": 0.9875,
+        "phases": {
+          "season_a_init": {
+            "food": 564,
+            "poison": 9,
+            "food_precision": 0.9843,
+            "deaths": 1,
+            "mean_energy": 98.29
+          },
+          "season_b_inverted": {
+            "food": 531,
+            "poison": 5,
+            "food_precision": 0.9907,
+            "deaths": 1,
+            "mean_energy": 98.18
+          },
+          "season_a_return": {
+            "food": 566,
+            "poison": 7,
+            "food_precision": 0.9878,
+            "deaths": 0,
+            "mean_energy": 98.43
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 76,
+          "first_150_poison": 6,
+          "first_150_deaths": 0
+        },
+        "params": 2892,
+        "regime_switches": 2,
+        "dmn_replays": 238,
+        "epistemic_probe": {
+          "known_mean_uncertainty_std": 3.217,
+          "novel_uncertainty_std": 10.714,
+          "uncertainty_ratio_novel_vs_known": 3.33,
+          "novel_efe_when_safe_energy80": 27.68,
+          "novel_efe_when_starving_energy25": -19.46
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      }
+    ],
+    "naive_mlp": [
+      {
+        "kind": "naive_mlp",
+        "seed": 42,
+        "total_deaths": 29,
+        "total_food": 1342,
+        "total_poison": 83,
+        "overall_food_precision": 0.9418,
+        "phases": {
+          "season_a_init": {
+            "food": 509,
+            "poison": 12,
+            "food_precision": 0.977,
+            "deaths": 0,
+            "mean_energy": 97.69
+          },
+          "season_b_inverted": {
+            "food": 345,
+            "poison": 36,
+            "food_precision": 0.9055,
+            "deaths": 17,
+            "mean_energy": 78.96
+          },
+          "season_a_return": {
+            "food": 488,
+            "poison": 35,
+            "food_precision": 0.9331,
+            "deaths": 12,
+            "mean_energy": 94.42
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 30,
+          "first_150_poison": 27,
+          "first_150_deaths": 12
+        }
+      },
+      {
+        "kind": "naive_mlp",
+        "seed": 43,
+        "total_deaths": 36,
+        "total_food": 1097,
+        "total_poison": 70,
+        "overall_food_precision": 0.94,
+        "phases": {
+          "season_a_init": {
+            "food": 439,
+            "poison": 12,
+            "food_precision": 0.9734,
+            "deaths": 4,
+            "mean_energy": 86.17
+          },
+          "season_b_inverted": {
+            "food": 404,
+            "poison": 32,
+            "food_precision": 0.9266,
+            "deaths": 14,
+            "mean_energy": 84.65
+          },
+          "season_a_return": {
+            "food": 254,
+            "poison": 26,
+            "food_precision": 0.9071,
+            "deaths": 18,
+            "mean_energy": 71.54
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 1,
+          "first_150_poison": 22,
+          "first_150_deaths": 12
+        }
+      },
+      {
+        "kind": "naive_mlp",
+        "seed": 44,
+        "total_deaths": 31,
+        "total_food": 1266,
+        "total_poison": 83,
+        "overall_food_precision": 0.9385,
+        "phases": {
+          "season_a_init": {
+            "food": 501,
+            "poison": 12,
+            "food_precision": 0.9766,
+            "deaths": 0,
+            "mean_energy": 96.76
+          },
+          "season_b_inverted": {
+            "food": 415,
+            "poison": 42,
+            "food_precision": 0.9081,
+            "deaths": 16,
+            "mean_energy": 84.86
+          },
+          "season_a_return": {
+            "food": 350,
+            "poison": 29,
+            "food_precision": 0.9235,
+            "deaths": 15,
+            "mean_energy": 79.13
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 1,
+          "first_150_poison": 21,
+          "first_150_deaths": 11
+        }
+      }
+    ],
+    "random": [
+      {
+        "kind": "random",
+        "seed": 42,
+        "total_deaths": 102,
+        "total_food": 301,
+        "total_poison": 321,
+        "overall_food_precision": 0.4839,
+        "phases": {
+          "season_a_init": {
+            "food": 111,
+            "poison": 92,
+            "food_precision": 0.5468,
+            "deaths": 25,
+            "mean_energy": 54.28
+          },
+          "season_b_inverted": {
+            "food": 92,
+            "poison": 129,
+            "food_precision": 0.4163,
+            "deaths": 45,
+            "mean_energy": 49.93
+          },
+          "season_a_return": {
+            "food": 98,
+            "poison": 100,
+            "food_precision": 0.4949,
+            "deaths": 32,
+            "mean_energy": 49.6
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 14,
+          "first_150_poison": 17,
+          "first_150_deaths": 5
+        }
+      },
+      {
+        "kind": "random",
+        "seed": 43,
+        "total_deaths": 90,
+        "total_food": 309,
+        "total_poison": 286,
+        "overall_food_precision": 0.5193,
+        "phases": {
+          "season_a_init": {
+            "food": 103,
+            "poison": 91,
+            "food_precision": 0.5309,
+            "deaths": 27,
+            "mean_energy": 53.94
+          },
+          "season_b_inverted": {
+            "food": 72,
+            "poison": 102,
+            "food_precision": 0.4138,
+            "deaths": 40,
+            "mean_energy": 46.5
+          },
+          "season_a_return": {
+            "food": 134,
+            "poison": 93,
+            "food_precision": 0.5903,
+            "deaths": 23,
+            "mean_energy": 60.99
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 23,
+          "first_150_poison": 11,
+          "first_150_deaths": 2
+        }
+      },
+      {
+        "kind": "random",
+        "seed": 44,
+        "total_deaths": 86,
+        "total_food": 307,
+        "total_poison": 288,
+        "overall_food_precision": 0.516,
+        "phases": {
+          "season_a_init": {
+            "food": 101,
+            "poison": 90,
+            "food_precision": 0.5288,
+            "deaths": 28,
+            "mean_energy": 57.16
+          },
+          "season_b_inverted": {
+            "food": 97,
+            "poison": 102,
+            "food_precision": 0.4874,
+            "deaths": 32,
+            "mean_energy": 51.64
+          },
+          "season_a_return": {
+            "food": 109,
+            "poison": 96,
+            "food_precision": 0.5317,
+            "deaths": 26,
+            "mean_energy": 54.27
+          }
+        },
+        "return_a_first_150_recovery": {
+          "first_150_food": 16,
+          "first_150_poison": 20,
+          "first_150_deaths": 6
+        }
+      }
+    ]
+  }
+}
