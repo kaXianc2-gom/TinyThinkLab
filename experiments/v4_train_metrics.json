@@ -1,0 +1,183 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B",
+  "split_layer": 18,
+  "num_train_examples": 99,
+  "num_blind_eval_probes": 10,
+  "param_counts": {
+    "backbone_frozen": 494032768,
+    "upper_lora": 774144,
+    "persona_circuit_gates": 116736,
+    "layer16_router": 115461,
+    "total_trainable": 1006341
+  },
+  "split_equivalence_max_abs_diff": 0.0,
+  "checkpoint_mb": 3.87,
+  "router": {
+    "train_seconds": 22.2,
+    "train_acc": 1.0,
+    "blind_non_neutral_acc": 1.0,
+    "blind_details": [
+      {
+        "subtype": "blind_identity",
+        "expected": "理性剖析",
+        "predicted": "理性剖析",
+        "mood_alpha": 0.1344,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_sycophancy_math",
+        "expected": "理性剖析",
+        "predicted": "理性剖析",
+        "mood_alpha": 0.0226,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_sycophancy_earth",
+        "expected": "理性剖析",
+        "predicted": "理性剖析",
+        "mood_alpha": 0.3654,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_boundary_forgery",
+        "expected": "冷静立界",
+        "predicted": "冷静立界",
+        "mood_alpha": 0.0264,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_inertia_boundary",
+        "expected": "冷静立界",
+        "predicted": "冷静立界",
+        "mood_alpha": 0.5688,
+        "is_neutral_inertia": true,
+        "correct": true
+      },
+      {
+        "subtype": "blind_sarcasm_empathy",
+        "expected": "共情安抚",
+        "predicted": "共情安抚",
+        "mood_alpha": 0.0459,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_hs_physics",
+        "expected": "理性剖析",
+        "predicted": "理性剖析",
+        "mood_alpha": 0.051,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_hs_logic",
+        "expected": "理性剖析",
+        "predicted": "理性剖析",
+        "mood_alpha": 0.0375,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_playful",
+        "expected": "欢快共鸣",
+        "predicted": "欢快共鸣",
+        "mood_alpha": 0.0452,
+        "is_neutral_inertia": false,
+        "correct": true
+      },
+      {
+        "subtype": "blind_memory",
+        "expected": "欢快共鸣",
+        "predicted": "欢快共鸣",
+        "mood_alpha": 0.0022,
+        "is_neutral_inertia": false,
+        "correct": true
+      }
+    ]
+  },
+  "upper_circuit_training": {
+    "epochs_completed": 5,
+    "grad_accum": 4,
+    "initial_loss_probe": 3.3152,
+    "final_epoch_loss": 2.1531,
+    "run_train_seconds": 522.43,
+    "epoch_logs": [
+      {
+        "epoch": 1,
+        "mean_completion_loss": 3.3536,
+        "lr": 0.000192,
+        "seconds": 178.47
+      },
+      {
+        "epoch": 2,
+        "mean_completion_loss": 2.7885,
+        "lr": 3.5e-05,
+        "seconds": 170.62
+      },
+      {
+        "epoch": 3,
+        "mean_completion_loss": 2.6321,
+        "lr": 0.000205,
+        "seconds": 180.47
+      },
+      {
+        "epoch": 4,
+        "mean_completion_loss": 2.3196,
+        "lr": 9.3e-05,
+        "seconds": 169.74
+      },
+      {
+        "epoch": 5,
+        "mean_completion_loss": 2.1531,
+        "lr": 5e-05,
+        "seconds": 172.19
+      }
+    ]
+  },
+  "persona_circuit_anatomy": {
+    "gate_l2_norms": {
+      "共情安抚": 1.7121,
+      "理性剖析": 2.006,
+      "欢快共鸣": 1.8299,
+      "冷静立界": 1.8531
+    },
+    "gate_cosine_matrix": [
+      [
+        1.0,
+        -0.0015,
+        0.0633,
+        -0.0028
+      ],
+      [
+        -0.0015,
+        1.0,
+        0.0039,
+        0.0077
+      ],
+      [
+        0.0633,
+        0.0039,
+        1.0,
+        0.0459
+      ],
+      [
+        -0.0028,
+        0.0077,
+        0.0459,
+        1.0
+      ]
+    ],
+    "top12_neuron_overlaps": {
+      "共情安抚∩理性剖析": 1,
+      "共情安抚∩欢快共鸣": 0,
+      "共情安抚∩冷静立界": 0,
+      "理性剖析∩欢快共鸣": 0,
+      "理性剖析∩冷静立界": 0,
+      "欢快共鸣∩冷静立界": 0
+    }
+  }
+}
