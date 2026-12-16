@@ -86,3 +86,35 @@ def test_whitebox_persona_router_shapes():
     assert logits.shape == (3, 4)
     assert alpha.shape == (3,)
     assert torch.all((alpha > 0.0) & (alpha < 1.0))
+
+
+def test_2k_corpus_builder_disjoint_and_clean():
+    from src.v4.corpus_builder import build_clean_corpus_2k
+
+    corpus = build_clean_corpus_2k(seed=2026)
+    assert len(corpus) >= 1800
+    blind_texts = {ex.user_text.strip() for ex in BLIND_EVAL_PROBES}
+    counts = {p: 0 for p in PERSONA_NAMES}
+    for ex in corpus:
+        assert ex.user_text.strip() not in blind_texts
+        counts[ex.persona] += 1
+        combined = ex.thought + "\n" + ex.reply
+        for cliche in RLHF_CLICHES:
+            assert cliche not in combined
+    for p, c in counts.items():
+        assert c >= 250, f"Persona {p} under-represented: {c}"
+
+
+def test_colab_notebook_valid_and_ast_clean():
+    import ast
+    import json
+
+    nb_path = ROOT / "notebooks" / "TinyThinkLab_v4_Colab_T4.ipynb"
+    assert nb_path.exists()
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    assert nb["nbformat"] == 4
+    code_cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
+    assert len(code_cells) == 8
+    for c in code_cells:
+        ast.parse("".join(c["source"]))
+
