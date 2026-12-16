@@ -1,16 +1,10 @@
-filelock==4.2.4
-fsspec==2026.9.0
-iniconfig==2.3.1
-Jinja2==3.1.6
-MarkupSafe==3.0.3
-mpmath==1.3.0
-networkx==3.7
-numpy==2.5.5
-packaging==26.4
-pluggy==1.7.0
-Pygments==2.21.0
-pytest==9.2.0
-setuptools==78.1.0
-sympy==1.14.0
-torch==2.15.0+cpu
-typing_extensions==4.16.0
+# Core dependencies (CPU-reproducible for v1.0, v2.0/v2.5, v5.0, v5.5, v6.0, and unit tests)
+torch>=2.2.0
+numpy>=1.26.0
+pytest>=8.0.0
+
+# Optional dependencies for v3.0–v4.5 Qwen2.5 Base/Instruct experiments & PDF rendering:
+# transformers>=4.45.0
+# accelerate>=0.34.0
+# safetensors>=0.4.3
+# playwright>=1.45.0

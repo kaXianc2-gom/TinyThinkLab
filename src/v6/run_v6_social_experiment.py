@@ -247,8 +247,10 @@ def run_social_episode(
 
 
 def main() -> None:
+    from src.utils.stats_utils import exact_two_sample_tests, summary_stats
+
     t0 = time.time()
-    seeds = [42, 43, 44, 45]
+    seeds = [42, 43, 44, 45, 46]
     kinds = ["emergent_comms_circuit", "muted_solo_circuit", "emergent_comms_no_gate"]
 
     per_seed: Dict[str, List[Dict[str, Any]]] = {k: [] for k in kinds}
@@ -272,15 +274,28 @@ def main() -> None:
         runs = per_seed[kind]
         aggregate[kind] = {
             "params_per_agent": runs[0]["params_per_agent"],
-            "combined_deaths": _mean_std([r["combined_deaths"] for r in runs]),
-            "return_deaths": _mean_std([r["return_deaths"] for r in runs]),
-            "pod_safe_eats": _mean_std([r["pod_safe_eats"] for r in runs]),
-            "pod_precision": _mean_std([r["pod_precision"] for r in runs]),
-            "return_pod_precision": _mean_std([r["return_pod_precision"] for r in runs]),
-            "orb_precision": _mean_std([r["orb_precision"] for r in runs]),
-            "mean_mi_bits": _mean_std([r["mean_mi_bits"] for r in runs]),
-            "return_first150_safe": _mean_std([r["return_first_150"]["safe"] for r in runs]),
-            "return_first150_poison": _mean_std([r["return_first_150"]["poison"] for r in runs]),
+            "combined_deaths": summary_stats([r["combined_deaths"] for r in runs]),
+            "return_deaths": summary_stats([r["return_deaths"] for r in runs]),
+            "pod_safe_eats": summary_stats([r["pod_safe_eats"] for r in runs]),
+            "pod_precision": summary_stats([r["pod_precision"] for r in runs]),
+            "return_pod_precision": summary_stats([r["return_pod_precision"] for r in runs]),
+            "orb_precision": summary_stats([r["orb_precision"] for r in runs]),
+            "mean_mi_bits": summary_stats([r["mean_mi_bits"] for r in runs]),
+            "return_first150_safe": summary_stats([r["return_first_150"]["safe"] for r in runs]),
+            "return_first150_poison": summary_stats([r["return_first_150"]["poison"] for r in runs]),
+        }
+
+    ours = per_seed["emergent_comms_circuit"]
+    significance = {}
+    for base in ("muted_solo_circuit", "emergent_comms_no_gate"):
+        br = per_seed[base]
+        significance[f"emergent_comms_circuit_vs_{base}"] = {
+            "combined_deaths": exact_two_sample_tests([r["combined_deaths"] for r in ours], [r["combined_deaths"] for r in br]),
+            "pod_precision": exact_two_sample_tests([r["pod_precision"] for r in ours], [r["pod_precision"] for r in br]),
+            "return_first150_poison": exact_two_sample_tests(
+                [r["return_first_150"]["poison"] for r in ours],
+                [r["return_first_150"]["poison"] for r in br],
+            ),
         }
 
     elapsed = round(time.time() - t0, 2)
@@ -289,23 +304,25 @@ def main() -> None:
         "total_ticks": 2400,
         "seeds": seeds,
         "elapsed_seconds": elapsed,
-        "aggregate_4seeds": aggregate,
+        "aggregate_5seeds": aggregate,
+        "significance_tests": significance,
         "per_seed_runs": per_seed,
     }
     exp_dir = Path("experiments")
     exp_dir.mkdir(exist_ok=True)
     (exp_dir / "v6_social_benchmark.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
 
-    print(f"\nCompleted v6.0 3-way social benchmark in {elapsed:.2f}s.")
-    print("=== 4-SEED SUMMARY ===")
+    print(f"\nCompleted v6.0 5-seed 3-way social benchmark in {elapsed:.2f}s.")
     for k in kinds:
         a = aggregate[k]
         print(
             f"{k:23s} | deaths={a['combined_deaths']['mean']:5.2f}±{a['combined_deaths']['std']:4.2f} "
-            f"(ret={a['return_deaths']['mean']:4.2f}) | pod_prec={a['pod_precision']['mean']*100:5.1f}% "
-            f"(ret={a['return_pod_precision']['mean']*100:5.1f}%) | MI={a['mean_mi_bits']['mean']:.3f} bits | "
-            f"ret150={a['return_first150_safe']['mean']:4.1f}S/{a['return_first150_poison']['mean']:4.1f}P"
+            f"(ret={a['return_deaths']['mean']:4.2f}) | pod_prec={a['pod_precision']['mean']*100:5.1f}% | "
+            f"MI={a['mean_mi_bits']['mean']:.3f} bits | ret150={a['return_first150_safe']['mean']:4.1f}S/{a['return_first150_poison']['mean']:4.1f}P"
         )
+    print("SIGNIFICANCE (exact permutation p):")
+    for k, s in significance.items():
+        print(f"  {k}: deaths p={s['combined_deaths']['p_permutation_exact']}, pod_prec p={s['pod_precision']['p_permutation_exact']}, ret150_poison p={s['return_first150_poison']['p_permutation_exact']}")
 
 
 if __name__ == "__main__":

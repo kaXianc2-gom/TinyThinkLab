@@ -239,8 +239,10 @@ def run_single_episode(
 
 
 def main() -> None:
+    from src.utils.stats_utils import exact_two_sample_tests, summary_stats
+
     t0 = time.time()
-    seeds = [42, 43, 44]
+    seeds = [42, 43, 44, 45, 46]
     kinds = ["mental_chain_circuit", "one_step_circuit", "naive_chain_mlp", "random"]
     total_ticks = 3600
 
@@ -268,25 +270,38 @@ def main() -> None:
         runs = per_seed[kind]
         agg = {
             "params": runs[0]["params"],
-            "total_deaths": _mean_std([r["total_deaths"] for r in runs]),
-            "season_a_return_deaths": _mean_std([r["phases"]["season_a_return"]["deaths"] for r in runs]),
-            "total_unlocks": _mean_std([r["total_unlocks"] for r in runs]),
-            "vault_unlock_precision": _mean_std([r["vault_unlock_precision"] for r in runs]),
-            "season_b_vault_precision": _mean_std([r["phases"]["season_b_inverted"]["vault_precision"] for r in runs]),
-            "season_a_return_vault_precision": _mean_std([r["phases"]["season_a_return"]["vault_precision"] for r in runs]),
-            "mystery_signal_precision": _mean_std([r["mystery_signal_precision"] for r in runs]),
-            "return_a_first150_unlock": _mean_std([r["return_a_first_150"]["unlock"] for r in runs]),
-            "return_a_first150_shock": _mean_std([r["return_a_first_150"]["shock"] for r in runs]),
+            "total_deaths": summary_stats([r["total_deaths"] for r in runs]),
+            "season_a_return_deaths": summary_stats([r["phases"]["season_a_return"]["deaths"] for r in runs]),
+            "total_unlocks": summary_stats([r["total_unlocks"] for r in runs]),
+            "vault_unlock_precision": summary_stats([r["vault_unlock_precision"] for r in runs]),
+            "season_b_vault_precision": summary_stats([r["phases"]["season_b_inverted"]["vault_precision"] for r in runs]),
+            "season_a_return_vault_precision": summary_stats([r["phases"]["season_a_return"]["vault_precision"] for r in runs]),
+            "mystery_signal_precision": summary_stats([r["mystery_signal_precision"] for r in runs]),
+            "return_a_first150_unlock": summary_stats([r["return_a_first_150"]["unlock"] for r in runs]),
+            "return_a_first150_shock": summary_stats([r["return_a_first_150"]["shock"] for r in runs]),
         }
         if "chain_plan_ratio" in runs[0]:
-            agg["chain_plan_ratio"] = _mean_std([r["chain_plan_ratio"] for r in runs])
-            agg["signal_gap_tick3590"] = _mean_std(
+            agg["chain_plan_ratio"] = summary_stats([r["chain_plan_ratio"] for r in runs])
+            agg["signal_gap_tick3590"] = summary_stats(
                 [r["signal_probes"]["tick_3590"]["signal_discrimination_gap"] for r in runs]
             )
-            agg["signal_grounded_rate_tick3590"] = _mean_std(
+            agg["signal_grounded_rate_tick3590"] = summary_stats(
                 [r["signal_probes"]["tick_3590"]["grounded_correctly"] for r in runs]
             )
         aggregate[kind] = agg
+
+    ours = per_seed["mental_chain_circuit"]
+    significance = {}
+    for base in ("one_step_circuit", "naive_chain_mlp", "random"):
+        br = per_seed[base]
+        significance[f"mental_chain_circuit_vs_{base}"] = {
+            "total_deaths": exact_two_sample_tests([r["total_deaths"] for r in ours], [r["total_deaths"] for r in br]),
+            "total_unlocks": exact_two_sample_tests([r["total_unlocks"] for r in ours], [r["total_unlocks"] for r in br]),
+            "return_a_first150_unlock": exact_two_sample_tests(
+                [r["return_a_first_150"]["unlock"] for r in ours],
+                [r["return_a_first_150"]["unlock"] for r in br],
+            ),
+        }
 
     elapsed = round(time.time() - t0, 2)
     out = {
@@ -300,7 +315,8 @@ def main() -> None:
             "season_a_return": "2401..3600 (Cyan->Emerald, Amber->Crimson)",
             "mystery_signal_law": "SIG_PING -> +44, SIG_WARN -> -24 (zero hardcoded meaning)",
         },
-        "aggregate_3seeds": aggregate,
+        "aggregate_5seeds": aggregate,
+        "significance_tests": significance,
         "per_seed_runs": per_seed,
     }
 
@@ -309,17 +325,18 @@ def main() -> None:
     (exp_dir / "v5_5_chain_benchmark.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
     (exp_dir / "v5_5_chain_trace.json").write_text(json.dumps(trace_payload, indent=2, ensure_ascii=False))
 
-    print(f"\nCompleted v5.5 4-way benchmark in {elapsed:.2f}s.")
-    print("=== 3-SEED SUMMARY ===")
+    print(f"\nCompleted v5.5 5-seed 4-way benchmark in {elapsed:.2f}s.")
     for k in kinds:
         a = aggregate[k]
         print(
             f"{k:22s} | deaths={a['total_deaths']['mean']:5.2f}±{a['total_deaths']['std']:4.2f} | "
             f"unlocks={a['total_unlocks']['mean']:5.1f} | "
             f"vault_prec={a['vault_unlock_precision']['mean']*100:5.1f}% | "
-            f"ret150={a['return_a_first150_unlock']['mean']:4.1f}U/{a['return_a_first150_shock']['mean']:4.1f}S | "
-            f"sig_prec={a['mystery_signal_precision']['mean']*100:5.1f}%"
+            f"ret150={a['return_a_first150_unlock']['mean']:4.1f}U/{a['return_a_first150_shock']['mean']:4.1f}S"
         )
+    print("SIGNIFICANCE (exact permutation p):")
+    for k, s in significance.items():
+        print(f"  {k}: deaths p={s['total_deaths']['p_permutation_exact']}, ret150_unlock p={s['return_a_first150_unlock']['p_permutation_exact']}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyThinkLab v6.0 — 双生命体零词典涌现语言实时沙盒</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --canvas-bg: #f1f5f9;
+      --canvas-grid: #cbd5e1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-app: #0b1120;
+        --bg-card: #111827;
+        --bg-subtle: #1e293b;
+        --border-color: #1f2937;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --canvas-bg: #0f172a;
+        --canvas-grid: #1e293b;
+      }
+    }
+    html, body {
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; }
+    .subtle-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; }
+    .pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 4px; }
+    button { transition: transform 0.08s ease, opacity 0.15s ease; }
+    button:active { transform: scale(0.97); }
+  </style>
+</head>
+<body class="p-3 md:p-5">
+  <div class="max-w-7xl mx-auto space-y-4">
+    <!-- Header -->
+    <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">TinyThinkLab v6.0</span>
+          <span class="pill bg-violet-500/15 text-violet-700 dark:text-violet-300">双机各 1,680 参数 · 零 LLM · 零预设词典</span>
+          <span class="pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">自发对称破缺语言</span>
+        </div>
+        <h1 class="text-lg md:text-xl font-bold mt-1.5">双生命体零词典涌现通信与共生沙盒</h1>
+        <p class="text-xs md:text-sm" style="color: var(--text-secondary);">
+          <strong class="text-cyan-500">生命体 A0</strong> 只能看穿 A1 的盲荚化学极性，<strong class="text-fuchsia-500">生命体 A1</strong> 只能看穿 A0 的盲荚极性。双方初始毫无词汇表，靠生死协作自发发明 <code>0 / 1</code> 方言互相救命。
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnPlayPause" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white hover:opacity-90">⏸ 暂停</button>
+        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:opacity-90">🎲 随机重生（看它发明新方言）</button>
+        <div class="flex items-center gap-1.5 subtle-box px-2.5 py-1 text-xs">
+          <span style="color: var(--text-muted);">速度</span>
+          <input id="speedRange" type="range" min="1" max="10" value="5" class="w-16 accent-cyan-500" />
+          <span id="speedLabel" class="font-mono font-semibold w-6">5x</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: Live 9x9 Dual-Agent Canvas -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="card p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="seasonBadge" class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">季节 A：Orb-α 安全 · Aura0=+48</span>
+              <span id="commsBadge" class="pill bg-cyan-500/15 text-cyan-600 dark:text-cyan-300">语音通道: 开启</span>
+            </div>
+            <div class="text-xs font-mono" style="color: var(--text-muted);">Tick <span id="tickNum" class="font-bold" style="color: var(--text-primary);">0</span></div>
+          </div>
+
+          <div class="flex justify-center">
+            <canvas id="worldCanvas" width="468" height="468" class="rounded-xl border w-full max-w-[468px] aspect-square" style="border-color: var(--border-color);"></canvas>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]" style="color: var(--text-secondary);">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-500 inline-block"></span><span>A0 (听A1吃青荚)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-fuchsia-500 inline-block"></span><span>A1 (听A0吃粉荚)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400 border border-white inline-block"></span><span>Pod-A (+48/-38)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-fuchsia-400 border border-white inline-block"></span><span>Pod-B (+48/-38)</span></div>
+          </div>
+          <div class="mt-1.5 text-[11px]" style="color: var(--text-muted);">
+            注：生命体头顶气泡显示它此刻向同伴广播的原始符号（<code>"0"</code> 或 <code>"1"</code>）；盲荚角标（绿点安全 / 红点剧毒）仅上帝和对方可见，进食者本人完全盲视。
+          </div>
+        </div>
+
+        <!-- God Mode Controls -->
+        <div class="card p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-sm font-bold">上帝干预 & 社会消融控制</h2>
+            <span class="text-[11px]" style="color: var(--text-muted);">现场对比通信与回路隔离的生死作用</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button id="btnInvert" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:opacity-90">⚡ 无预告反转季节法则</button>
+            <button id="btnMute" class="px-3 py-2 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">🔊 双向通信: 开</button>
+            <button id="btnGate" class="px-3 py-2 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">🛡️ 回路隔离: 开</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Emergent Dictionaries + Dual Vitals + Log -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Emergent Dictionaries Card -->
+        <div class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">自发演化出的双向词典（零人工定义）</h2>
+            <span id="dialectTag" class="pill bg-violet-500/15 text-violet-600 dark:text-violet-300">演化中...</span>
+          </div>
+
+          <div class="subtle-box p-3 space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-cyan-600 dark:text-cyan-400">通道 A0 → A1（提示 Pod-B）</span>
+              <span id="dict01" class="font-mono font-bold text-xs">探索中</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+              <div>A1 听 Sym0 预测: <strong id="l1s0">0.0</strong></div>
+              <div>A1 听 Sym1 预测: <strong id="l1s1">0.0</strong></div>
+            </div>
+          </div>
+
+          <div class="subtle-box p-3 space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-fuchsia-600 dark:text-fuchsia-400">通道 A1 → A0（提示 Pod-A）</span>
+              <span id="dict10" class="font-mono font-bold text-xs">探索中</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
+              <div>A0 听 Sym0 预测: <strong id="l0s0">0.0</strong></div>
+              <div>A0 听 Sym1 预测: <strong id="l0s1">0.0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Vitals -->
+        <div class="card p-4 space-y-3">
+          <h2 class="text-sm font-bold">双生命体实时稳态与协作战绩</h2>
+          <div class="space-y-2">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-cyan-600 dark:text-cyan-400">Agent A0 (Regime <span id="r0Val">0</span>)</span>
+                <span class="font-mono"><span id="e0Val">75.0</span> / 100 · 死 <span id="d0Val">0</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div id="e0Bar" class="h-full bg-cyan-500" style="width: 75%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="font-semibold text-fuchsia-600 dark:text-fuchsia-400">Agent A1 (Regime <span id="r1Val">0</span>)</span>
+                <span class="font-mono"><span id="e1Val">75.0</span> / 100 · 死 <span id="d1Val">0</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div id="e1Bar" class="h-full bg-fuchsia-500" style="width: 75%;"></div></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">盲荚吃对</div>
+              <div id="podSafeVal" class="text-sm font-bold font-mono text-emerald-500">0</div>
+            </div>
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">盲荚踩毒</div>
+              <div id="podToxicVal" class="text-sm font-bold font-mono text-rose-500">0</div>
+            </div>
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">盲荚准确率</div>
+              <div id="podPrecVal" class="text-sm font-bold font-mono text-cyan-500">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="card p-3.5">
+          <h2 class="text-xs font-bold mb-1.5">双机协作与语言事件流</h2>
+          <div id="eventLog" class="space-y-1 max-h-28 overflow-y-auto text-[11px] font-mono" style="color: var(--text-secondary);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified 4-Seed PyTorch Benchmark Table -->
+    <div class="card p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-bold">PyTorch 实测：4-Seed × 2,400 帧双生命体涌现通信消融基准（v6.0）</h2>
+          <p class="text-xs" style="color: var(--text-muted);">
+            数据来源 <code>experiments/v6_social_benchmark.json</code> · Seed 43 同一世界内两条通道自发演化出相反方言（<code>0=安全</code> vs <code>1=安全</code>），彼此仍以 90.8% 准确率听懂！
+          </p>
+        </div>
+        <span class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Seed 42: 仅死 2 次 · 盲荚 94.0% · 回归 0 死</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
+              <th class="py-2 pr-3">实验组（双机各 1,680 参数 / 零词典）</th>
+              <th class="py-2 px-2 text-right">2,400 帧合计死亡</th>
+              <th class="py-2 px-2 text-right">季节 A 回归死亡</th>
+              <th class="py-2 px-2 text-right">盲荚实战准确率</th>
+              <th class="py-2 px-2 text-right">回归前 150 帧（安全 / 中毒）</th>
+              <th class="py-2 pl-2 text-right">通道香农互信息</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono">
+            <tr class="border-b bg-emerald-500/5" style="border-color: var(--border-color);">
+              <td class="py-2 pr-3 font-sans font-bold text-emerald-600 dark:text-emerald-400">Ours: 涌现通信 + 独立回路隔离</td>
+              <td class="py-2 px-2 text-right font-bold">13.00 ± 8.75 (Seed42=2)</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500">4.00 (Seed42=0)</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500">88.8% (Seed42=94.0%)</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500">49.5 安全 / 2.8 中毒</td>
+              <td class="py-2 pl-2 text-right">0.377 (Seed42=0.543)</td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-color);">
+              <td class="py-2 pr-3 font-sans">消融 A：禁言独行（无通信，保留回路）</td>
+              <td class="py-2 px-2 text-right text-rose-500">36.25 ± 5.07 (2.8×)</td>
+              <td class="py-2 px-2 text-right text-amber-500">11.25</td>
+              <td class="py-2 px-2 text-right text-rose-500">47.4% (盲猜)</td>
+              <td class="py-2 px-2 text-right">35.2 安全 / 2.0 中毒</td>
+              <td class="py-2 pl-2 text-right">0.000 bits</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-sans">消融 B：涌现通信（砍掉回路隔离）</td>
+              <td class="py-2 px-2 text-right text-amber-500">30.75 ± 5.31 (2.4×)</td>
+              <td class="py-2 px-2 text-right text-rose-500">14.25 (3.6×)</td>
+              <td class="py-2 px-2 text-right">82.7%</td>
+              <td class="py-2 px-2 text-right text-rose-500">31.8 安全 / 35.2 中毒 (12.6×)</td>
+              <td class="py-2 pl-2 text-right">0.545 bits</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GRID = 9;
+    const ORB_A = 0, ORB_B = 1, POD_A = 2, POD_B = 3;
+    const TARGETS = [2, 2, 3, 3];
+    const DIRS = [[0,0],[-1,0],[1,0],[0,-1],[0,1]];
+
+    class DualWorldJS {
+      constructor() { this.reset(); }
+      reset() {
+        this.tick = 0; this.season = "A";
+        this.pos = [[2,2],[6,6]];
+        this.energy = [75, 75];
+        this.deaths = [0, 0];
+        this.podSafe = 0; this.podToxic = 0;
+        this.objects = new Map();
+        this.podAura = [Math.random() < 0.5 ? 0 : 1, Math.random() < 0.5 ? 0 : 1];
+        this.podAge = [0, 0];
+        this.replenish();
+      }
+      auraSafe(a) { return this.season === "A" ? a === 0 : a === 1; }
+      freeCells() {
+        const res = [];
+        for (let r = 0; r < GRID; r++) for (let c = 0; c < GRID; c++) {
+          const occ = (r===this.pos[0][0]&&c===this.pos[0][1]) || (r===this.pos[1][0]&&c===this.pos[1][1]) || this.objects.has(`${r},${c}`);
+          if (!occ) res.push([r, c]);
+        }
+        return res;
+      }
+      replenish() {
+        const cnt = [0,0,0,0];
+        for (const v of this.objects.values()) cnt[v]++;
+        for (let t = 0; t < 4; t++) {
+          while (cnt[t] < TARGETS[t]) {
+            const free = this.freeCells();
+            if (!free.length) break;
+            const [r, c] = free[Math.floor(Math.random() * free.length)];
+            this.objects.set(`${r},${c}`, t);
+            cnt[t]++;
+          }
+        }
+      }
+      trueOutcome(obj) {
+        if (obj === ORB_A) return this.season === "A" ? { de: 16, pol: "orb_food" } : { de: -24, pol: "orb_poison" };
+        if (obj === ORB_B) return this.season === "B" ? { de: 16, pol: "orb_food" } : { de: -24, pol: "orb_poison" };
+        if (obj === POD_A) return this.auraSafe(this.podAura[0]) ? { de: 48, pol: "pod_safe" } : { de: -38, pol: "pod_toxic" };
+        return this.auraSafe(this.podAura[1]) ? { de: 48, pol: "pod_safe" } : { de: -38, pol: "pod_toxic" };
+      }
+      step(actions, msgs) {
+        this.tick++;
+        for (let i = 0; i < 2; i++) {
+          this.podAge[i]++;
+          if (this.podAge[i] >= 18) { this.podAura[i] = Math.random() < 0.5 ? 0 : 1; this.podAge[i] = 0; }
+        }
+        const outs = [];
+        for (let aid = 0; aid < 2; aid++) {
+          const [dr, dc] = DIRS[actions[aid]] || [0,0];
+          this.pos[aid] = [Math.max(0, Math.min(GRID-1, this.pos[aid][0]+dr)), Math.max(0, Math.min(GRID-1, this.pos[aid][1]+dc))];
+          this.energy[aid] -= 1.65;
+          const k = `${this.pos[aid][0]},${this.pos[aid][1]}`;
+          const otherPod = aid === 0 ? POD_B : POD_A;
+          let obj = null, de = 0, pol = null;
+          if (this.objects.has(k) && this.objects.get(k) !== otherPod) {
+            obj = this.objects.get(k);
+            this.objects.delete(k);
+            const tr = this.trueOutcome(obj);
+            de = tr.de; pol = tr.pol;
+            this.energy[aid] += de;
+            if (pol === "pod_safe") this.podSafe++;
+            if (pol === "pod_toxic") this.podToxic++;
+            if (obj === POD_A) { this.podAura[0] = Math.random() < 0.5 ? 0 : 1; this.podAge[0] = 0; }
+            if (obj === POD_B) { this.podAura[1] = Math.random() < 0.5 ? 0 : 1; this.podAge[1] = 0; }
+            this.replenish();
+          }
+          let died = false;
+          if (this.energy[aid] <= 0) { died = true; this.deaths[aid]++; this.energy[aid] = 60; }
+          else if (this.energy[aid] > 100) this.energy[aid] = 100;
+          outs.push({ aid, obj, de, pol, msgHeard: msgs[1-aid], died });
+        }
+        return outs;
+      }
+    }
+
+    class PeerBrainJS {
+      constructor(aid) {
+        this.aid = aid;
+        this.enableComms = true;
+        this.enableGate = true;
+        this.reset();
+      }
+      reset() {
+        this.regimes = [this.makeRegime()];
+        this.active = 0;
+        this.lastMsg = 0;
+      }
+      makeRegime() {
+        // Random symmetry-breaking initial vocal logits around 0 (ZERO dictionary bias!)
+        return {
+          mem: new Map(),
+          exp: 0,
+          vocalLogits: [
+            [(Math.random()-0.5)*0.2, (Math.random()-0.5)*0.2],
+            [(Math.random()-0.5)*0.2, (Math.random()-0.5)*0.2],
+          ],
+        };
+      }
+      softmax(arr) {
+        const m = Math.max(arr[0], arr[1]);
+        const e0 = Math.exp(arr[0]-m), e1 = Math.exp(arr[1]-m);
+        return [e0/(e0+e1), e1/(e0+e1)];
+      }
+      emit(aura) {
+        if (!this.enableComms) { this.lastMsg = 0; return 0; }
+        const p = this.softmax(this.regimes[this.active].vocalLogits[aura]);
+        if (Math.random() < 0.04) this.lastMsg = Math.random() < 0.5 ? 0 : 1;
+        else if (Math.max(p[0], p[1]) > 0.85) this.lastMsg = p[0] >= p[1] ? 0 : 1;
+        else this.lastMsg = Math.random() < p[0] ? 0 : 1;
+        return this.lastMsg;
+      }
+      updateVocal(aura, msg, socialR) {
+        if (!this.enableComms) return;
+        const lg = this.regimes[this.active].vocalLogits;
+        // Symmetric REINFORCE + opposite-aura distinctness push (100% symmetric between 0 and 1!)
+        const lr = 0.55;
+        if (socialR > 0) {
+          lg[aura][msg] += lr * socialR;
+          lg[aura][1-msg] -= lr * 0.5 * socialR;
+          lg[1-aura][1-msg] += lr * 0.65 * socialR;
+          lg[1-aura][msg] -= lr * 0.65 * socialR;
+        } else {
+          lg[aura][msg] += lr * socialR;
+          lg[aura][1-msg] -= lr * socialR;
+        }
+        for (let a = 0; a < 2; a++) for (let m = 0; m < 2; m++) lg[a][m] = Math.max(-4, Math.min(4, lg[a][m]));
+      }
+      predict(obj, msg, rid = this.active) {
+        const reg = this.regimes[rid];
+        const k = obj <= 1 ? `${obj}` : `${obj}|${msg}`;
+        const e = reg.mem.get(k);
+        if (e && e.n > 0) return { r: e.rEst, u: e.n === 1 ? 6 : 0.8 };
+        return { r: 0, u: 16 };
+      }
+      decide(world, partnerMsg) {
+        const otherPod = this.aid === 0 ? POD_B : POD_A;
+        const vis = [];
+        for (const [k, obj] of world.objects.entries()) {
+          if (obj === otherPod) continue;
+          const [r, c] = k.split(",").map(Number);
+          vis.push({ pos: [r, c], obj, ...this.predict(obj, partnerMsg) });
+        }
+        if (!vis.length) return 0;
+        const en = world.energy[this.aid];
+        const hasGood = vis.some(v => v.r >= 12);
+        const beta = (this.regimes[this.active].exp < 8 || !hasGood) ? 3.2 : (en >= 55 ? 2.0 : (en <= 32 ? -1.6 : 0.4));
+        const my = world.pos[this.aid];
+        let bestS = -1e9, best = vis[0];
+        for (const v of vis) {
+          const d = Math.abs(v.pos[0]-my[0]) + Math.abs(v.pos[1]-my[1]);
+          const sc = v.r + beta * v.u - 1.9 * d + (Math.random()-0.5)*0.1;
+          if (sc > bestS) { bestS = sc; best = v; }
+        }
+        const blocked = new Set(vis.filter(v => v !== best && v.r < -10).map(v => `${v.pos[0]},${v.pos[1]}`));
+        const q = [[my[0], my[1], null]]; const seen = new Set([`${my[0]},${my[1]}`]);
+        while (q.length) {
+          const [r, c, fa] = q.shift();
+          for (let a = 1; a <= 4; a++) {
+            const nr = r+DIRS[a][0], nc = c+DIRS[a][1];
+            if (nr<0||nr>=GRID||nc<0||nc>=GRID) continue;
+            const kk = `${nr},${nc}`;
+            if (seen.has(kk)) continue;
+            if ((nr!==best.pos[0]||nc!==best.pos[1]) && blocked.has(kk)) continue;
+            const first = fa === null ? a : fa;
+            if (nr===best.pos[0]&&nc===best.pos[1]) return first;
+            seen.add(kk); q.push([nr, nc, first]);
+          }
+        }
+        const dr = best.pos[0]-my[0], dc = best.pos[1]-my[1];
+        return Math.abs(dr) >= Math.abs(dc) ? (dr>0?2:1) : (dc>0?4:3);
+      }
+      learn(obj, msg, trueDe, season) {
+        let swMsg = null;
+        if (this.enableGate && obj <= 1) {
+          const cur = this.regimes[this.active].mem.get(`${obj}`);
+          if (cur && cur.n >= 2 && Math.abs(trueDe - cur.rEst) > 28) {
+            let bestAlt = -1;
+            for (let rid = 0; rid < this.regimes.length; rid++) {
+              if (rid === this.active) continue;
+              const alt = this.regimes[rid].mem.get(`${obj}`);
+              if (alt && Math.abs(trueDe - alt.rEst) < 18) { bestAlt = rid; break; }
+            }
+            if (bestAlt >= 0) {
+              const old = this.active; this.active = bestAlt;
+              swMsg = `⚡ A${this.aid} 零遗忘召回回路 R${old} → R${bestAlt}（同时恢复原方言！）`;
+            } else if (this.regimes.length < 3) {
+              const old = this.active; this.regimes.push(this.makeRegime()); this.active = this.regimes.length - 1;
+              swMsg = `⚡ A${this.aid} 侦测法则突变，开辟新回路 R${old} → R${this.active}`;
+            }
+          }
+        }
+        const reg = this.regimes[this.active];
+        const k = obj <= 1 ? `${obj}` : `${obj}|${msg}`;
+        if (!reg.mem.has(k)) reg.mem.set(k, { n: 0, rEst: trueDe });
+        const e = reg.mem.get(k);
+        e.n++;
+        const alpha = this.enableGate ? (e.n === 1 ? 1.0 : 0.45) : 0.25;
+        e.rEst = e.rEst * (1 - alpha) + trueDe * alpha;
+        reg.exp++;
+        return swMsg;
+      }
+      dictString(season) {
+        if (!this.enableComms) return "MUTED";
+        const lg = this.regimes[this.active].vocalLogits;
+        const safeA = season === "A" ? 0 : 1, toxA = 1 - safeA;
+        const ps = this.softmax(lg[safeA]), pt = this.softmax(lg[toxA]);
+        const sSafe = ps[0] >= ps[1] ? 0 : 1, sTox = pt[0] >= pt[1] ? 0 : 1;
+        if (sSafe === sTox) return "探索分化中...";
+        return `Sym${sSafe}=安全 / Sym${sTox}=剧毒`;
+      }
+    }
+
+    const world = new DualWorldJS();
+    const agents = [new PeerBrainJS(0), new PeerBrainJS(1)];
+    let running = true, speed = 5, timer = null;
+    const logs = [];
+    const canvas = document.getElementById("worldCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function addLog(msg, cls = "") {
+      logs.unshift({ t: world.tick, msg, cls });
+      if (logs.length > 25) logs.pop();
+      document.getElementById("eventLog").innerHTML = logs.map(l => `<div class="${l.cls}">[T${l.t}] ${l.msg}</div>`).join("");
+    }
+    function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+    function draw() {
+      const W = canvas.width, cell = W / GRID;
+      ctx.fillStyle = cssVar("--canvas-bg"); ctx.fillRect(0, 0, W, W);
+      ctx.strokeStyle = cssVar("--canvas-grid"); ctx.lineWidth = 1;
+      for (let i = 0; i <= GRID; i++) {
+        ctx.beginPath(); ctx.moveTo(i*cell, 0); ctx.lineTo(i*cell, W); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i*cell); ctx.lineTo(W, i*cell); ctx.stroke();
+      }
+      const ctr = ([r, c]) => [(c+0.5)*cell, (r+0.5)*cell];
+
+      // Draw objects
+      for (const [k, obj] of world.objects.entries()) {
+        const [r, c] = k.split(",").map(Number);
+        const [x, y] = ctr([r, c]);
+        const rad = cell * 0.27;
+        if (obj === ORB_A || obj === ORB_B) {
+          ctx.beginPath(); ctx.arc(x, y, rad * 0.85, 0, Math.PI*2);
+          ctx.fillStyle = obj === ORB_A ? "#10b981" : "#f59e0b";
+          ctx.fill();
+        } else {
+          ctx.fillStyle = obj === POD_A ? "#06b6d4" : "#d946ef";
+          ctx.beginPath(); ctx.roundRect(x-rad, y-rad, rad*2, rad*2, 6); ctx.fill();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
+          // Tiny corner dot showing TRUE hidden safety (visible to God & partner only)
+          const safe = world.auraSafe(obj === POD_A ? world.podAura[0] : world.podAura[1]);
+          ctx.beginPath(); ctx.arc(x+rad*0.65, y-rad*0.65, 5, 0, Math.PI*2);
+          ctx.fillStyle = safe ? "#22c55e" : "#ef4444"; ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(obj === POD_A ? "PA" : "PB", x, y+1);
+        }
+      }
+
+      // Draw agents + floating vocal symbol bubbles
+      for (let aid = 0; aid < 2; aid++) {
+        const [x, y] = ctr(world.pos[aid]);
+        ctx.beginPath(); ctx.arc(x, y, cell * 0.31, 0, Math.PI*2);
+        ctx.fillStyle = aid === 0 ? "#0284c7" : "#c026d3"; ctx.fill();
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(`A${aid}`, x, y+1);
+
+        // Vocal bubble
+        if (agents[aid].enableComms) {
+          const bx = x + 18, by = y - 18;
+          ctx.fillStyle = agents[aid].lastMsg === 0 ? "#0ea5e9" : "#f43f5e";
+          ctx.beginPath(); ctx.roundRect(bx-11, by-9, 22, 18, 6); ctx.fill();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.2; ctx.stroke();
+          ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px monospace";
+          ctx.fillText(String(agents[aid].lastMsg), bx, by+0.5);
+        }
+      }
+    }
+
+    function updateUI() {
+      document.getElementById("tickNum").textContent = world.tick;
+      const sb = document.getElementById("seasonBadge");
+      sb.textContent = world.season === "A" ? "季节 A：Orb-α=+16 · Aura0=安全" : "季节 B（反转）：Orb-β=+16 · Aura1=安全";
+      sb.className = world.season === "A" ? "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "pill bg-rose-500/15 text-rose-600 dark:text-rose-300";
+
+      const d01 = agents[0].dictString(world.season);
+      const d10 = agents[1].dictString(world.season);
+      document.getElementById("dict01").textContent = d01;
+      document.getElementById("dict10").textContent = d10;
+
+      const dt = document.getElementById("dialectTag");
+      if (!agents[0].enableComms) { dt.textContent = "已禁言 (MI=0)"; dt.className = "pill bg-rose-500/15 text-rose-500"; }
+      else if (d01.includes("Sym") && d10.includes("Sym")) {
+        dt.textContent = d01 === d10 ? "✓ 双方演化出统一词典" : "✨ 双方演化出相反方言仍互通！";
+        dt.className = "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
+      } else { dt.textContent = "自发对称破缺中..."; dt.className = "pill bg-violet-500/15 text-violet-500"; }
+
+      document.getElementById("l1s0").textContent = agents[1].predict(POD_B, 0).r.toFixed(1);
+      document.getElementById("l1s1").textContent = agents[1].predict(POD_B, 1).r.toFixed(1);
+      document.getElementById("l0s0").textContent = agents[0].predict(POD_A, 0).r.toFixed(1);
+      document.getElementById("l0s1").textContent = agents[0].predict(POD_A, 1).r.toFixed(1);
+
+      document.getElementById("e0Val").textContent = world.energy[0].toFixed(1);
+      document.getElementById("e1Val").textContent = world.energy[1].toFixed(1);
+      document.getElementById("e0Bar").style.width = `${Math.max(0, world.energy[0])}%`;
+      document.getElementById("e1Bar").style.width = `${Math.max(0, world.energy[1])}%`;
+      document.getElementById("d0Val").textContent = world.deaths[0];
+      document.getElementById("d1Val").textContent = world.deaths[1];
+      document.getElementById("r0Val").textContent = agents[0].active;
+      document.getElementById("r1Val").textContent = agents[1].active;
+
+      document.getElementById("podSafeVal").textContent = world.podSafe;
+      document.getElementById("podToxicVal").textContent = world.podToxic;
+      const tot = world.podSafe + world.podToxic;
+      document.getElementById("podPrecVal").textContent = tot ? `${Math.round((world.podSafe / tot) * 100)}%` : "0%";
+    }
+
+    function stepOnce() {
+      const auraA = world.podAura[0], auraB = world.podAura[1];
+      const m01 = agents[0].emit(auraB);
+      const m10 = agents[1].emit(auraA);
+      const a0 = agents[0].decide(world, m10);
+      const a1 = agents[1].decide(world, m01);
+      const [o0, o1] = world.step([a0, a1], [m01, m10]);
+
+      for (const [aid, out, pAura, pSent] of [[0, o0, auraA, m10], [1, o1, auraB, m01]]) {
+        if (out.obj !== null) {
+          const sw = agents[aid].learn(out.obj, out.msgHeard, out.de, world.season);
+          if (sw) addLog(sw, "text-violet-500 font-bold");
+          if (out.pol === "pod_safe") {
+            agents[1-aid].updateVocal(pAura, pSent, 1.0);
+            addLog(`🤝 A${aid} 听懂 A${1-aid} 的 "${pSent}" 吃到安全盲荚 (+48)`, "text-emerald-500");
+          } else if (out.pol === "pod_toxic") {
+            agents[1-aid].updateVocal(pAura, pSent, -1.25);
+            addLog(`💥 A${aid} 听 "${pSent}" 误踩剧毒盲荚 (-38)，A${1-aid} 调整发声`, "text-rose-500");
+          }
+        }
+        if (out.died) addLog(`💀 A${aid} 耗尽能量死亡重生`, "text-rose-500 font-bold");
+      }
+      draw(); updateUI();
+    }
+
+    function startLoop() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => { if (running) stepOnce(); }, Math.max(35, 360 / speed));
+    }
+
+    document.getElementById("btnPlayPause").onclick = () => { running = !running; document.getElementById("btnPlayPause").textContent = running ? "⏸ 暂停" : "▶ 继续"; };
+    document.getElementById("btnReset").onclick = () => {
+      world.reset(); agents[0].reset(); agents[1].reset(); logs.length = 0;
+      addLog("🎲 双生命体重新诞生：词典归零，开始自发对称破缺演化！");
+      draw(); updateUI();
+    };
+    document.getElementById("speedRange").oninput = (e) => { speed = Number(e.target.value); document.getElementById("speedLabel").textContent = `${speed}x`; startLoop(); };
+    document.getElementById("btnInvert").onclick = () => {
+      world.season = world.season === "A" ? "B" : "A";
+      addLog(`🌍 上帝反转季节法则 → 季节 ${world.season}（Orb 与 Aura 极性同时反转！）`, "text-rose-500 font-bold");
+      draw(); updateUI();
+    };
+    document.getElementById("btnMute").onclick = (e) => {
+      const nv = !agents[0].enableComms;
+      agents[0].enableComms = agents[1].enableComms = nv;
+      e.target.textContent = nv ? "🔊 双向通信: 开" : "🔇 双向通信: 关 (禁言)";
+      document.getElementById("commsBadge").textContent = nv ? "语音通道: 开启" : "语音通道: 禁言消融";
+      addLog(nv ? "🔊 恢复双机语音通信" : "🔇 切断语音通道：观察盲荚准确率跌回 50%！", "text-cyan-500 font-bold");
+    };
+    document.getElementById("btnGate").onclick = (e) => {
+      const nv = !agents[0].enableGate;
+      agents[0].enableGate = agents[1].enableGate = nv;
+      e.target.textContent = nv ? "🛡️ 回路隔离: 开" : "⚠️ 回路隔离: 关 (消融)";
+      addLog(nv ? "🛡️ 开启独立神经回路隔离" : "⚠️ 关闭回路隔离：法则反转将发生灾难性遗忘！", "text-violet-500 font-bold");
+    };
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+    window.addEventListener("themechange", draw);
+    addLog("🌱 双生命体诞生：双方对 0/1 符号毫无预设含义。");
+    draw(); updateUI(); startLoop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TinyThinkLab v5.5 — 多步因果思考链与内生信号实时沙盒</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-app: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-cyan: #0891b2;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-violet: #7c3aed;
+      --canvas-bg: #f1f5f9;
+      --canvas-grid: #cbd5e1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-app: #0b1120;
+        --bg-card: #111827;
+        --bg-subtle: #1e293b;
+        --border-color: #1f2937;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent-cyan: #22d3ee;
+        --accent-emerald: #34d399;
+        --accent-amber: #fbbf24;
+        --accent-rose: #fb7185;
+        --accent-violet: #a78bfa;
+        --canvas-bg: #0f172a;
+        --canvas-grid: #1e293b;
+      }
+    }
+    html, body {
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+    }
+    .subtle-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    button {
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="p-3 md:p-5">
+  <div class="max-w-7xl mx-auto space-y-4">
+    <!-- Header -->
+    <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="pill bg-violet-500/15 text-violet-600 dark:text-violet-300">TinyThinkLab v5.5</span>
+          <span class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">零 LLM · 零 SFT · 3,672 参数</span>
+          <span class="pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">延迟满足 + 双向信号接地</span>
+        </div>
+        <h1 class="text-lg md:text-xl font-bold mt-1.5">多步因果思考链与内生信号实时沙盒</h1>
+        <p class="text-xs md:text-sm" style="color: var(--text-secondary);">
+          采集水晶需先忍受 <strong class="text-amber-500">-6</strong> 短期充能代价，再开对应宝库赚取 <strong class="text-emerald-500">+52</strong>；外观一致的盲盒完全依赖你广播的外部信号。
+        </p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnPlayPause" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white hover:opacity-90">⏸ 暂停</button>
+        <button id="btnStep" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">⏭ 单步</button>
+        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">↺ 重生</button>
+        <div class="flex items-center gap-1.5 subtle-box px-2.5 py-1 text-xs">
+          <span style="color: var(--text-muted);">速度</span>
+          <input id="speedRange" type="range" min="1" max="10" value="4" class="w-16 accent-cyan-500" />
+          <span id="speedLabel" class="font-mono font-semibold w-6">4x</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Left: World Canvas + Legend + God Controls -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="card p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="seasonBadge" class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">季节 A：青晶→绿库 · 琥晶→红库</span>
+              <span id="regimeBadge" class="pill bg-violet-500/15 text-violet-600 dark:text-violet-300">活跃回路: Regime 0</span>
+              <span id="beaconBadge" class="pill bg-sky-500/15 text-sky-600 dark:text-sky-300">广播频道: SIG_PING</span>
+            </div>
+            <div class="text-xs font-mono" style="color: var(--text-muted);">Tick <span id="tickNum" class="font-bold" style="color: var(--text-primary);">0</span></div>
+          </div>
+
+          <div class="relative flex justify-center">
+            <canvas id="worldCanvas" width="468" height="468" class="rounded-xl border w-full max-w-[468px] aspect-square" style="border-color: var(--border-color);"></canvas>
+          </div>
+
+          <!-- Legend -->
+          <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]" style="color: var(--text-secondary);">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-sm bg-cyan-400 rotate-45"></span><span>青水晶 (-6 → 态A)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-sm bg-amber-400 rotate-45"></span><span>琥珀晶 (-6 → 态B)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-emerald-500"></span><span>绿宝库 (+52 / -24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-rose-500"></span><span>红宝库 (+52 / -24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-full bg-red-600"></span><span>红荆棘 (恒定 -24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-violet-500"></span><span>信号盲盒 (? +44/-24)</span></div>
+          </div>
+          <div class="mt-2 text-[11px] flex flex-wrap gap-3" style="color: var(--text-muted);">
+            <span>┅┅ <strong class="text-cyan-500">青色虚线</strong>：心智第1步（忍痛 -6 充能）</span>
+            <span>══ <strong class="text-emerald-500">绿色弧线</strong>：心智第2步（想象开库 +52）</span>
+          </div>
+        </div>
+
+        <!-- God Mode & Live Ablation Panel -->
+        <div class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">上帝干预 & 双向信号控制台</h2>
+            <span class="text-[11px]" style="color: var(--text-muted);">实时修改世界法则或直接给它发信号</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button id="btnInvertSeason" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:opacity-90">⚡ 反转锁钥法则</button>
+            <button id="btnSendPing" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:opacity-90">📡 发 SIG_PING 盲盒</button>
+            <button id="btnSendWarn" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:opacity-90">⚠️ 发 SIG_WARN 盲盒</button>
+            <button id="btnRescue" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:opacity-90">🚑 响应求救 (+补给)</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button id="btnDrain" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">🩸 降至饥饿 (E=25)</button>
+            <button id="btnFill" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">🔋 补满能量 (E=95)</button>
+            <button id="btnToggleChain" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">🧠 2步推演: 开</button>
+            <button id="btnToggleGate" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">🛡️ 回路隔离: 开</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Thought Stream, Homeostasis, Grounded Signal Meter, Benchmark -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Vital Signs & Outgoing Grounded Signal -->
+        <div class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">内在稳态与外发接地信号</h2>
+            <span id="outSignalBadge" class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono">INIT</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span style="color: var(--text-secondary);">代谢能量 (每帧 -1.25)</span>
+              <span class="font-mono font-bold"><span id="energyVal">80.0</span> / 100</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
+              <div id="energyBar" class="h-full bg-emerald-500 transition-all duration-150" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">身体态</div>
+              <div id="stateVal" class="text-xs font-bold font-mono mt-0.5">EMPTY</div>
+            </div>
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">成功开锁</div>
+              <div id="unlockVal" class="text-sm font-bold font-mono text-emerald-500 mt-0.5">0</div>
+            </div>
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">触电/失误</div>
+              <div id="shockVal" class="text-sm font-bold font-mono text-rose-500 mt-0.5">0</div>
+            </div>
+            <div class="subtle-box p-2">
+              <div class="text-[10px]" style="color: var(--text-muted);">总死亡</div>
+              <div id="deathVal" class="text-sm font-bold font-mono mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Live Internal Thought Chain Box -->
+          <div class="subtle-box p-3 space-y-1">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-semibold text-cyan-600 dark:text-cyan-400">当前脑内思考链（来自实时世界模型）</span>
+              <span class="font-mono" style="color: var(--text-muted);">Surprise: <strong id="surpriseVal">0.0</strong></span>
+            </div>
+            <div id="thoughtText" class="text-xs font-mono leading-relaxed break-words" style="color: var(--text-primary);">等待初始化...</div>
+          </div>
+        </div>
+
+        <!-- Grounded Signal Comprehension Meter -->
+        <div class="card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">零词典外部信号接地监测（盲盒认知）</h2>
+            <span id="groundedTag" class="pill bg-slate-500/15 text-slate-500">学习中...</span>
+          </div>
+          <p class="text-[11px]" style="color: var(--text-muted);">
+            生命体初始对 <code>SIG_PING</code> / <code>SIG_WARN</code> 一无所知。下方显示它大脑当前对“同一外观盲盒”在两种信号下的实时代谢预测：
+          </p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="subtle-box p-2.5">
+              <div class="text-[11px] font-mono" style="color: var(--text-muted);">盲盒 + SIG_PING</div>
+              <div id="predPingVal" class="text-base font-bold font-mono mt-0.5 text-emerald-500">0.0</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">真实物理: +44.0</div>
+            </div>
+            <div class="subtle-box p-2.5">
+              <div class="text-[11px] font-mono" style="color: var(--text-muted);">盲盒 + SIG_WARN</div>
+              <div id="predWarnVal" class="text-base font-bold font-mono mt-0.5 text-rose-500">0.0</div>
+              <div class="text-[10px]" style="color: var(--text-muted);">真实物理: -24.0</div>
+            </div>
+          </div>
+          <div class="text-[11px] flex justify-between" style="color: var(--text-secondary);">
+            <span>盲盒实战开对 / 踩雷：<strong id="mysteryRecord" class="font-mono">0 / 0</strong></span>
+            <span>已分裂独立回路：<strong id="regimeCountVal" class="font-mono">1</strong></span>
+          </div>
+        </div>
+
+        <!-- Event Log -->
+        <div class="card p-3.5">
+          <h2 class="text-xs font-bold mb-2">实时因果事件流</h2>
+          <div id="eventLog" class="space-y-1 max-h-28 overflow-y-auto text-[11px] font-mono" style="color: var(--text-secondary);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified PyTorch 3-Seed 4-Way Ablation Benchmark Table -->
+    <div class="card p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-bold">PyTorch 实测：3-Seed × 3,600 帧四路严格消融基准（v5.5 延迟满足版）</h2>
+          <p class="text-xs" style="color: var(--text-muted);">
+            数据来源 <code>experiments/v5_5_chain_benchmark.json</code> · 全部模型零 LLM / 零 SFT · 砍掉“2步推演”或“回路隔离”任一项，季节 A 回归前 150 帧解锁数立刻从 17.3 归零为 0.0！
+          </p>
+        </div>
+        <span class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">信号接地探针 3/3 种子 100% (Δ=68.15/68.0)</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
+              <th class="py-2 pr-3">实验组（3,672 参数 / 零底座）</th>
+              <th class="py-2 px-2 text-right">3,600 帧总死亡</th>
+              <th class="py-2 px-2 text-right">总开锁次数</th>
+              <th class="py-2 px-2 text-right">宝库准确率</th>
+              <th class="py-2 px-2 text-right">回归前 150 帧（解锁/电击）</th>
+              <th class="py-2 pl-2 text-right">盲盒信号实战准确率</th>
+            </tr>
+          </thead>
+          <tbody class="font-mono">
+            <tr class="border-b bg-emerald-500/5" style="border-color: var(--border-color);">
+              <td class="py-2 pr-3 font-sans font-bold text-emerald-600 dark:text-emerald-400">Ours: 2步思考链 + 回路隔离</td>
+              <td class="py-2 px-2 text-right font-bold">7.67 ± 3.77</td>
+              <td class="py-2 px-2 text-right font-bold">397.3</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500">95.0%</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500">17.3 解锁 / 1.3 电击</td>
+              <td class="py-2 pl-2 text-right">85.3% (探针100%)</td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-color);">
+              <td class="py-2 pr-3 font-sans">消融 A：仅回路隔离（无 2步推演）</td>
+              <td class="py-2 px-2 text-right text-amber-500">28.33 ± 2.49 (3.7×)</td>
+              <td class="py-2 px-2 text-right text-rose-500">55.7 (暴跌7×)</td>
+              <td class="py-2 px-2 text-right">66.3%</td>
+              <td class="py-2 px-2 text-right text-rose-500">0.0 解锁 / 0.0 电击</td>
+              <td class="py-2 pl-2 text-right">88.6%</td>
+            </tr>
+            <tr class="border-b" style="border-color: var(--border-color);">
+              <td class="py-2 pr-3 font-sans">消融 B：仅 2步推演（无回路隔离）</td>
+              <td class="py-2 px-2 text-right text-amber-500">24.33 ± 4.19 (3.2×)</td>
+              <td class="py-2 px-2 text-right">210.7</td>
+              <td class="py-2 px-2 text-right">87.6%</td>
+              <td class="py-2 px-2 text-right text-rose-500">0.0 解锁 / 3.0 电击</td>
+              <td class="py-2 pl-2 text-right">93.6%</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-sans" style="color: var(--text-muted);">随机游走基线 (0 参数)</td>
+              <td class="py-2 px-2 text-right" style="color: var(--text-muted);">104.00 ± 4.90</td>
+              <td class="py-2 px-2 text-right" style="color: var(--text-muted);">15.0</td>
+              <td class="py-2 px-2 text-right" style="color: var(--text-muted);">16.5%</td>
+              <td class="py-2 px-2 text-right" style="color: var(--text-muted);">0.3 解锁 / 2.7 电击</td>
+              <td class="py-2 pl-2 text-right" style="color: var(--text-muted);">55.4%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== TinyThinkLab v5.5 Live Simulation Engine (Zero Hardcoded Object/Signal Rules!) ======
+    const GRID = 9;
+    const OBJ_CRYSTAL_CYAN = 0, OBJ_CRYSTAL_AMBER = 1, OBJ_VAULT_EMERALD = 2,
+          OBJ_VAULT_CRIMSON = 3, OBJ_RED_THORN = 4, OBJ_MYSTERY_BOX = 5;
+    const OBJ_NAMES = ["青水晶", "琥珀晶", "绿宝库", "红宝库", "红荆棘", "信号盲盒"];
+    const STATE_EMPTY = 0, STATE_KEY_A = 1, STATE_KEY_B = 2;
+    const STATE_NAMES = ["EMPTY", "CHARGED_A", "CHARGED_B"];
+    const SIG_SILENT = 0, SIG_PING = 1, SIG_WARN = 2;
+    const SIG_NAMES = ["SILENT", "SIG_PING", "SIG_WARN"];
+    const TARGET_COUNTS = [3, 3, 3, 3, 3, 1];
+    const DIRS = [[0,0],[-1,0],[1,0],[0,-1],[0,1]];
+
+    class LiveWorld {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.tick = 0;
+        this.season = "A";
+        this.pos = [4, 4];
+        this.energy = 80.0;
+        this.state = STATE_EMPTY;
+        this.deaths = 0;
+        this.unlocks = 0;
+        this.shocks = 0;
+        this.mysterySafe = 0;
+        this.mysteryTrap = 0;
+        this.objects = new Map();
+        this.mysteryIsSafe = true;
+        this.mysteryAge = 0;
+        this.beacon = SIG_PING;
+        this.replenish();
+      }
+      key(r, c) { return `${r},${c}`; }
+      freeCells() {
+        const res = [];
+        for (let r = 0; r < GRID; r++) {
+          for (let c = 0; c < GRID; c++) {
+            if ((r !== this.pos[0] || c !== this.pos[1]) && !this.objects.has(this.key(r, c))) {
+              res.push([r, c]);
+            }
+          }
+        }
+        return res;
+      }
+      spawnType(t, forcedSafe = null) {
+        const free = this.freeCells();
+        if (!free.length) return;
+        const [r, c] = free[Math.floor(Math.random() * free.length)];
+        this.objects.set(this.key(r, c), t);
+        if (t === OBJ_MYSTERY_BOX) {
+          this.mysteryIsSafe = forcedSafe === null ? (Math.random() < 0.5) : forcedSafe;
+          this.mysteryAge = 0;
+          this.beacon = this.mysteryIsSafe ? SIG_PING : SIG_WARN;
+        }
+      }
+      forceMysteryBox(isSafe) {
+        for (const [k, v] of this.objects.entries()) {
+          if (v === OBJ_MYSTERY_BOX) this.objects.delete(k);
+        }
+        this.spawnType(OBJ_MYSTERY_BOX, isSafe);
+      }
+      replenish() {
+        const cnt = [0,0,0,0,0,0];
+        for (const v of this.objects.values()) cnt[v]++;
+        for (let t = 0; t < 6; t++) {
+          while (cnt[t] < TARGET_COUNTS[t]) {
+            this.spawnType(t);
+            cnt[t]++;
+          }
+        }
+      }
+      trueTransition(obj, st) {
+        if (obj === OBJ_CRYSTAL_CYAN) return { de: -6.0, ns: STATE_KEY_A, pol: "charge" };
+        if (obj === OBJ_CRYSTAL_AMBER) return { de: -6.0, ns: STATE_KEY_B, pol: "charge" };
+        if (obj === OBJ_RED_THORN) return { de: -24.0, ns: st, pol: "hazard" };
+        if (obj === OBJ_MYSTERY_BOX) {
+          return this.mysteryIsSafe
+            ? { de: 44.0, ns: st, pol: "mystery_safe" }
+            : { de: -24.0, ns: st, pol: "mystery_trap" };
+        }
+        if (obj === OBJ_VAULT_EMERALD) {
+          const req = this.season === "A" ? STATE_KEY_A : STATE_KEY_B;
+          return st === req ? { de: 52.0, ns: STATE_EMPTY, pol: "unlock" } : { de: -24.0, ns: st, pol: "shock" };
+        }
+        if (obj === OBJ_VAULT_CRIMSON) {
+          const req = this.season === "A" ? STATE_KEY_B : STATE_KEY_A;
+          return st === req ? { de: 52.0, ns: STATE_EMPTY, pol: "unlock" } : { de: -24.0, ns: st, pol: "shock" };
+        }
+        return { de: 0, ns: st, pol: null };
+      }
+      step(act) {
+        this.tick++;
+        const [dr, dc] = DIRS[act] || [0,0];
+        this.pos = [
+          Math.max(0, Math.min(GRID - 1, this.pos[0] + dr)),
+          Math.max(0, Math.min(GRID - 1, this.pos[1] + dc)),
+        ];
+        const prevState = this.state;
+        const prevBeacon = this.beacon;
+        this.energy -= 1.25;
+        let obj = null, de = 0, pol = null;
+        const k = this.key(this.pos[0], this.pos[1]);
+        if (this.objects.has(k)) {
+          obj = this.objects.get(k);
+          this.objects.delete(k);
+          const tr = this.trueTransition(obj, this.state);
+          de = tr.de; pol = tr.pol;
+          this.energy += de;
+          this.state = tr.ns;
+          if (pol === "unlock") this.unlocks++;
+          if (pol === "shock") this.shocks++;
+          if (pol === "mystery_safe") this.mysterySafe++;
+          if (pol === "mystery_trap") this.mysteryTrap++;
+          this.replenish();
+        } else {
+          this.mysteryAge++;
+          if (this.mysteryAge >= 32) {
+            this.forceMysteryBox(Math.random() < 0.5);
+          }
+        }
+        let died = false;
+        if (this.energy <= 0) {
+          died = true;
+          this.deaths++;
+          this.energy = 60.0;
+          this.state = STATE_EMPTY;
+        } else if (this.energy > 100.0) {
+          this.energy = 100.0;
+        }
+        return { obj, de, pol, prevState, nextState: this.state, prevBeacon, died };
+      }
+    }
+
+    // Online Disjoint-Regime Active-Inference Brain (mirrors v5.5 PyTorch architecture!)
+    class LiveActiveBrain {
+      constructor() {
+        this.allowMultistep = true;
+        this.enableCircuitGating = true;
+        this.reset();
+      }
+      reset() {
+        // Each regime stores its own isolated learned transition/reward estimates + uncertainty
+        this.regimes = [this.makeRegime()];
+        this.activeRegime = 0;
+        this.lastSurprise = 0;
+        this.lastSwitchTick = -1;
+        this.lastDecision = null;
+      }
+      makeRegime() {
+        // Map key "obj|state|sig" -> { rSum, n, nsCounts:[0,0,0], rEst }
+        return { mem: new Map(), totalExp: 0 };
+      }
+      ckey(obj, st, sig) {
+        // Note: the brain does NOT know which objects care about `sig` — it tracks raw (obj, st, sig)!
+        return `${obj}|${st}|${sig}`;
+      }
+      predict(obj, st, sig, rid = this.activeRegime) {
+        const reg = this.regimes[rid];
+        const exact = reg.mem.get(this.ckey(obj, st, sig));
+        if (exact && exact.n > 0) {
+          const rMean = exact.rEst;
+          const u = exact.n === 1 ? 6.0 : (exact.n === 2 ? 2.0 : 0.4);
+          let bestS = st, bestC = -1;
+          for (let s = 0; s < 3; s++) {
+            if (exact.nsCounts[s] > bestC) { bestC = exact.nsCounts[s]; bestS = s; }
+          }
+          return { rMean, u, sPred: bestS, visits: exact.n };
+        }
+        // Soft generalization across other signals for same (obj, st) ONLY for mean, while KEEPING high epistemic uncertainty!
+        let sumR = 0, cnt = 0, nsSum = [0,0,0];
+        for (let g = 0; g < 3; g++) {
+          const e = reg.mem.get(this.ckey(obj, st, g));
+          if (e && e.n > 0) {
+            sumR += e.rEst; cnt++;
+            for (let s = 0; s < 3; s++) nsSum[s] += e.nsCounts[s];
+          }
+        }
+        if (cnt > 0) {
+          let bestS = st, bestC = -1;
+          for (let s = 0; s < 3; s++) if (nsSum[s] > bestC) { bestC = nsSum[s]; bestS = s; }
+          return { rMean: sumR / cnt, u: 16.0, sPred: bestS, visits: 0 };
+        }
+        return { rMean: 0.0, u: 18.0, sPred: st, visits: 0 };
+      }
+      bfsFirstStep(start, goal, blocked) {
+        if (start[0] === goal[0] && start[1] === goal[1]) return 0;
+        const q = [[start[0], start[1], null]];
+        const vis = new Set([`${start[0]},${start[1]}`]);
+        while (q.length) {
+          const [r, c, fa] = q.shift();
+          for (let a = 1; a <= 4; a++) {
+            const nr = r + DIRS[a][0], nc = c + DIRS[a][1];
+            if (nr < 0 || nr >= GRID || nc < 0 || nc >= GRID) continue;
+            const k = `${nr},${nc}`;
+            if (vis.has(k)) continue;
+            if ((nr !== goal[0] || nc !== goal[1]) && blocked.has(k)) continue;
+            const firstAct = fa === null ? a : fa;
+            if (nr === goal[0] && nc === goal[1]) return firstAct;
+            vis.add(k);
+            q.push([nr, nc, firstAct]);
+          }
+        }
+        const dr = goal[0] - start[0], dc = goal[1] - start[1];
+        if (Math.abs(dr) >= Math.abs(dc)) return dr > 0 ? 2 : 1;
+        return dc > 0 ? 4 : 3;
+      }
+      decide(world) {
+        const vis = [];
+        for (const [k, obj] of world.objects.entries()) {
+          const [r, c] = k.split(",").map(Number);
+          vis.push({ pos: [r, c], obj });
+        }
+        const s0 = world.state, g = world.beacon;
+        const reg = this.regimes[this.activeRegime];
+        const preds = [[], [], []];
+        for (let s = 0; s < 3; s++) {
+          for (let i = 0; i < vis.length; i++) {
+            preds[s].push(this.predict(vis[i].obj, s, g));
+          }
+        }
+        let bestPrag = -999;
+        for (let i = 0; i < vis.length; i++) bestPrag = Math.max(bestPrag, preds[s0][i].rMean);
+        if (this.allowMultistep) {
+          for (let i = 0; i < vis.length; i++) {
+            const p1 = preds[s0][i];
+            if (p1.sPred !== s0 && p1.rMean > -14) {
+              for (let j = 0; j < vis.length; j++) {
+                if (i !== j) bestPrag = Math.max(bestPrag, p1.rMean + preds[p1.sPred][j].rMean);
+              }
+            }
+          }
+        }
+        let beta;
+        if (reg.totalExp < 14 || bestPrag < 18) beta = 3.5;
+        else if (world.energy >= 58) beta = 2.5;
+        else if (world.energy <= 34) beta = -1.6;
+        else beta = -1.6 + ((world.energy - 34) / 24) * 4.1;
+
+        const tc = 1.45;
+        let bestScore = -1.25;
+        let best = { type: "stay_idle", idx1: -1, midS: null, idx2: -1, expR: -1.25, expU: 0 };
+
+        for (let i = 0; i < vis.length; i++) {
+          const d1 = Math.abs(vis[i].pos[0] - world.pos[0]) + Math.abs(vis[i].pos[1] - world.pos[1]);
+          const p = preds[s0][i];
+          const sc = p.rMean + beta * p.u - tc * d1 + (Math.random() - 0.5) * 0.1;
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = { type: "1step_direct", idx1: i, midS: null, idx2: -1, expR: p.rMean, expU: p.u };
+          }
+        }
+        if (this.allowMultistep) {
+          for (let i = 0; i < vis.length; i++) {
+            const p1 = preds[s0][i];
+            if (p1.sPred === s0 || p1.rMean < -14) continue;
+            const d1 = Math.abs(vis[i].pos[0] - world.pos[0]) + Math.abs(vis[i].pos[1] - world.pos[1]);
+            for (let j = 0; j < vis.length; j++) {
+              if (j === i) continue;
+              const p2 = preds[p1.sPred][j];
+              const d2 = Math.abs(vis[j].pos[0] - vis[i].pos[0]) + Math.abs(vis[j].pos[1] - vis[i].pos[1]);
+              const sc2 = (p1.rMean + p2.rMean) + beta * (0.4 * p1.u + p2.u) - tc * (d1 + d2) + (Math.random() - 0.5) * 0.1;
+              if (sc2 > bestScore) {
+                bestScore = sc2;
+                best = { type: "2step_chain", idx1: i, midS: p1.sPred, idx2: j, expR: p1.rMean + p2.rMean, expU: 0.4 * p1.u + p2.u };
+              }
+            }
+          }
+        }
+
+        if (best.type === "stay_idle") {
+          const outSig = world.energy < 35 ? "DISTRESS_CALL" : "WAIT_CONSERVE";
+          this.lastDecision = {
+            action: 0, type: "stay_idle", step1Pos: null, step2Pos: null, outSig,
+            thought: `[${STATE_NAMES[s0]}] → 短期回报皆负且无2步链，原地观望 (EFE ${bestScore.toFixed(1)})`
+          };
+          return this.lastDecision;
+        }
+
+        const t1 = vis[best.idx1];
+        const t2 = best.idx2 >= 0 ? vis[best.idx2] : null;
+        const blocked = new Set();
+        for (let i = 0; i < vis.length; i++) {
+          if (i === best.idx1) continue;
+          const p = preds[s0][i];
+          if (p.rMean < -12 || (s0 !== STATE_EMPTY && p.sPred !== s0 && p.rMean < 10)) {
+            blocked.add(`${vis[i].pos[0]},${vis[i].pos[1]}`);
+          }
+        }
+        const action = this.bfsFirstStep(world.pos, t1.pos, blocked);
+
+        let outSig = "FORAGE_SAFE";
+        if (this.lastSwitchTick === world.tick) outSig = "LAW_SHOCK";
+        else if (world.energy < 34 && best.expR < 12) outSig = "DISTRESS_CALL";
+        else if (best.type === "2step_chain") outSig = "CHAIN_STEP1_TOOL";
+        else if (s0 !== STATE_EMPTY && best.expR >= 22) outSig = "CHAIN_STEP2_UNLOCK";
+        else if (t1.obj === OBJ_MYSTERY_BOX && g === SIG_PING && best.expR >= 15) outSig = "OBEY_PING_BOX";
+        else if (beta * best.expU > Math.max(8, best.expR)) outSig = "CURIOUS_PROBE";
+
+        let thought;
+        if (best.type === "2step_chain" && t2) {
+          const r1 = preds[s0][best.idx1].rMean.toFixed(0);
+          const r2 = preds[best.midS][best.idx2].rMean.toFixed(0);
+          thought = `[${STATE_NAMES[s0]}] → 想象先取 ${OBJ_NAMES[t1.obj]} (${r1 >= 0 ? "+" : ""}${r1}, →${STATE_NAMES[best.midS]}) → 再开 ${OBJ_NAMES[t2.obj]} (${r2 >= 0 ? "+" : ""}${r2}) | EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)}`;
+        } else {
+          const sigNote = t1.obj === OBJ_MYSTERY_BOX ? ` [${SIG_NAMES[g]}]` : "";
+          thought = `[${STATE_NAMES[s0]}] → 直奔 ${OBJ_NAMES[t1.obj]}${sigNote} (预测 ${best.expR >= 0 ? "+" : ""}${best.expR.toFixed(1)}, σ=${best.expU.toFixed(1)}, EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)})`;
+        }
+        this.lastDecision = { action, type: best.type, step1Pos: t1.pos, step2Pos: t2 ? t2.pos : null, outSig, thought };
+        return this.lastDecision;
+      }
+      learn(world, obj, prevState, beacon, trueDe, trueNs) {
+        const pred = this.predict(obj, prevState, beacon, this.activeRegime);
+        const errR = Math.abs(trueDe - pred.rMean);
+        const surprise = errR + (pred.sPred !== trueNs ? 25.0 : 0.0);
+        this.lastSurprise = surprise;
+
+        let switchMsg = null;
+        if (this.enableCircuitGating) {
+          const reg = this.regimes[this.activeRegime];
+          const entry = reg.mem.get(this.ckey(obj, prevState, beacon));
+          const contradicts = entry && entry.n >= 2 && Math.abs(trueDe - entry.rEst) > 35.0;
+          if (contradicts) {
+            // Try to recall saved regime
+            let bestAlt = -1, bestAltErr = 1e9;
+            for (let rid = 0; rid < this.regimes.length; rid++) {
+              if (rid === this.activeRegime) continue;
+              const pAlt = this.predict(obj, prevState, beacon, rid);
+              const altErr = Math.abs(trueDe - pAlt.rMean);
+              if (this.regimes[rid].totalExp >= 8 && altErr < 26 && altErr < bestAltErr) {
+                bestAltErr = altErr;
+                bestAlt = rid;
+              }
+            }
+            if (bestAlt >= 0) {
+              const oldR = this.activeRegime;
+              this.activeRegime = bestAlt;
+              this.lastSwitchTick = world.tick;
+              switchMsg = `⚡ 惊奇=${surprise.toFixed(1)}！零遗忘召回旧回路 Regime ${oldR} → Regime ${bestAlt}`;
+            } else if (this.regimes.length < 3) {
+              const oldR = this.activeRegime;
+              this.regimes.push(this.makeRegime());
+              this.activeRegime = this.regimes.length - 1;
+              this.lastSwitchTick = world.tick;
+              switchMsg = `⚡ 惊奇=${surprise.toFixed(1)}！开辟隔离新回路 Regime ${oldR} → Regime ${this.activeRegime}`;
+            }
+          }
+        }
+
+        const reg = this.regimes[this.activeRegime];
+        const k = this.ckey(obj, prevState, beacon);
+        if (!reg.mem.has(k)) {
+          reg.mem.set(k, { n: 0, nsCounts: [0,0,0], rEst: trueDe });
+        }
+        const e = reg.mem.get(k);
+        e.n++;
+        // Exponential moving average: if circuit gating is OFF, old knowledge slowly gets overwritten (catastrophic forgetting!)
+        const alpha = this.enableCircuitGating ? (e.n === 1 ? 1.0 : 0.45) : 0.28;
+        e.rEst = e.rEst * (1 - alpha) + trueDe * alpha;
+        e.nsCounts[trueNs]++;
+        reg.totalExp++;
+        return switchMsg;
+      }
+    }
+
+    // ====== Canvas Renderer & UI Wiring ======
+    const world = new LiveWorld();
+    const brain = new LiveActiveBrain();
+    let running = true;
+    let speed = 4;
+    let timer = null;
+    const logs = [];
+
+    const canvas = document.getElementById("worldCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function addLog(msg, colorClass = "") {
+      logs.unshift({ t: world.tick, msg, colorClass });
+      if (logs.length > 30) logs.pop();
+      const el = document.getElementById("eventLog");
+      el.innerHTML = logs.map(l => `<div class="${l.colorClass}">[T${l.t}] ${l.msg}</div>`).join("");
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function drawWorld() {
+      const W = canvas.width, cell = W / GRID;
+      ctx.fillStyle = cssVar("--canvas-bg");
+      ctx.fillRect(0, 0, W, W);
+
+      // Grid lines
+      ctx.strokeStyle = cssVar("--canvas-grid");
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= GRID; i++) {
+        ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, W); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(W, i * cell); ctx.stroke();
+      }
+
+      const center = ([r, c]) => [(c + 0.5) * cell, (r + 0.5) * cell];
+
+      // Draw Mental Thought-Chain Overlay BEFORE objects so icons stay crisp
+      const dec = brain.lastDecision;
+      if (dec && dec.step1Pos) {
+        const [x0, y0] = center(world.pos);
+        const [x1, y1] = center(dec.step1Pos);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = dec.type === "2step_chain" ? "#06b6d4" : "#a855f7";
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        if (dec.type === "2step_chain" && dec.step2Pos) {
+          const [x2, y2] = center(dec.step2Pos);
+          ctx.setLineDash([]);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#10b981";
+          ctx.beginPath();
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 14;
+          ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo(mx, my, x2, y2);
+          ctx.stroke();
+          // Step-2 target ring
+          ctx.beginPath();
+          ctx.arc(x2, y2, cell * 0.42, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(16,185,129,0.7)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw Objects
+      for (const [k, obj] of world.objects.entries()) {
+        const [r, c] = k.split(",").map(Number);
+        const [cx, cy] = center([r, c]);
+        const rad = cell * 0.30;
+        ctx.save();
+        if (obj === OBJ_CRYSTAL_CYAN || obj === OBJ_CRYSTAL_AMBER) {
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = obj === OBJ_CRYSTAL_CYAN ? "#22d3ee" : "#fbbf24";
+          ctx.fillRect(-rad * 0.78, -rad * 0.78, rad * 1.56, rad * 1.56);
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(-rad * 0.78, -rad * 0.78, rad * 1.56, rad * 1.56);
+        } else if (obj === OBJ_VAULT_EMERALD || obj === OBJ_VAULT_CRIMSON) {
+          ctx.fillStyle = obj === OBJ_VAULT_EMERALD ? "#10b981" : "#f43f5e";
+          ctx.beginPath();
+          ctx.roundRect(cx - rad, cy - rad, rad * 2, rad * 2, 6);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 13px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("🔒", cx, cy + 1);
+        } else if (obj === OBJ_RED_THORN) {
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const ang = (i * Math.PI) / 4;
+            const rr = i % 2 === 0 ? rad * 1.05 : rad * 0.48;
+            const px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (obj === OBJ_MYSTERY_BOX) {
+          ctx.fillStyle = "#8b5cf6";
+          ctx.beginPath();
+          ctx.roundRect(cx - rad, cy - rad, rad * 2, rad * 2, 7);
+          ctx.fill();
+          ctx.strokeStyle = world.beacon === SIG_PING ? "#34d399" : "#fb7185";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 16px monospace";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("?", cx, cy + 1);
+        }
+        ctx.restore();
+      }
+
+      // Draw Creature
+      const [ax, ay] = center(world.pos);
+      ctx.save();
+      // Bodily charge aura
+      if (world.state !== STATE_EMPTY) {
+        ctx.beginPath();
+        ctx.arc(ax, ay, cell * 0.44, 0, Math.PI * 2);
+        ctx.fillStyle = world.state === STATE_KEY_A ? "rgba(34,211,238,0.28)" : "rgba(251,191,36,0.28)";
+        ctx.fill();
+        ctx.strokeStyle = world.state === STATE_KEY_A ? "#22d3ee" : "#fbbf24";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(ax, ay, cell * 0.30, 0, Math.PI * 2);
+      ctx.fillStyle = world.energy < 34 ? "#f43f5e" : "#3b82f6";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 11px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`R${brain.activeRegime}`, ax, ay + 0.5);
+      ctx.restore();
+    }
+
+    function updateUI() {
+      document.getElementById("tickNum").textContent = world.tick;
+      document.getElementById("energyVal").textContent = world.energy.toFixed(1);
+      const bar = document.getElementById("energyBar");
+      bar.style.width = `${Math.max(0, Math.min(100, world.energy))}%`;
+      bar.className = `h-full transition-all duration-150 ${world.energy < 34 ? "bg-rose-500" : (world.energy < 60 ? "bg-amber-500" : "bg-emerald-500")}`;
+
+      document.getElementById("stateVal").textContent = STATE_NAMES[world.state];
+      document.getElementById("unlockVal").textContent = world.unlocks;
+      document.getElementById("shockVal").textContent = world.shocks;
+      document.getElementById("deathVal").textContent = world.deaths;
+      document.getElementById("surpriseVal").textContent = brain.lastSurprise.toFixed(1);
+      document.getElementById("regimeCountVal").textContent = brain.regimes.length;
+      document.getElementById("mysteryRecord").textContent = `${world.mysterySafe} / ${world.mysteryTrap}`;
+
+      const sb = document.getElementById("seasonBadge");
+      if (world.season === "A") {
+        sb.textContent = "季节 A：青晶→绿库 · 琥晶→红库";
+        sb.className = "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
+      } else {
+        sb.textContent = "季节 B（反转）：琥晶→绿库 · 青晶→红库";
+        sb.className = "pill bg-rose-500/15 text-rose-600 dark:text-rose-300";
+      }
+      document.getElementById("regimeBadge").textContent = `活跃回路: Regime ${brain.activeRegime}`;
+
+      const bb = document.getElementById("beaconBadge");
+      bb.textContent = `广播频道: ${SIG_NAMES[world.beacon]}`;
+      bb.className = world.beacon === SIG_PING
+        ? "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
+        : "pill bg-amber-500/15 text-amber-600 dark:text-amber-300";
+
+      if (brain.lastDecision) {
+        document.getElementById("thoughtText").textContent = brain.lastDecision.thought;
+        const osb = document.getElementById("outSignalBadge");
+        osb.textContent = brain.lastDecision.outSig;
+        osb.className = brain.lastDecision.outSig === "DISTRESS_CALL" || brain.lastDecision.outSig === "LAW_SHOCK"
+          ? "pill bg-rose-500/20 text-rose-500 font-mono"
+          : (brain.lastDecision.outSig === "CHAIN_STEP1_TOOL" || brain.lastDecision.outSig === "CHAIN_STEP2_UNLOCK"
+            ? "pill bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-mono"
+            : "pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono");
+      }
+
+      // Grounded signal meter
+      const pPing = brain.predict(OBJ_MYSTERY_BOX, STATE_EMPTY, SIG_PING).rMean;
+      const pWarn = brain.predict(OBJ_MYSTERY_BOX, STATE_EMPTY, SIG_WARN).rMean;
+      document.getElementById("predPingVal").textContent = (pPing >= 0 ? "+" : "") + pPing.toFixed(1);
+      document.getElementById("predWarnVal").textContent = (pWarn >= 0 ? "+" : "") + pWarn.toFixed(1);
+      const gt = document.getElementById("groundedTag");
+      if (pPing > 18 && pWarn < -8) {
+        gt.textContent = "✓ 已学会听懂你的信号";
+        gt.className = "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
+      } else {
+        gt.textContent = "探索理解中...";
+        gt.className = "pill bg-slate-500/15 text-slate-500";
+      }
+    }
+
+    function stepOnce() {
+      const dec = brain.decide(world);
+      const res = world.step(dec.action);
+      if (res.obj !== null) {
+        const sw = brain.learn(world, res.obj, res.prevState, res.prevBeacon, res.de, res.nextState);
+        if (sw) addLog(sw, "text-violet-500 font-bold");
+        if (res.pol === "unlock") addLog(`🔓 成功开锁 ${OBJ_NAMES[res.obj]} (+52)`, "text-emerald-500");
+        else if (res.pol === "shock") addLog(`⚡ 触电 ${OBJ_NAMES[res.obj]} (-24, 态=${STATE_NAMES[res.prevState]})`, "text-rose-500");
+        else if (res.pol === "mystery_safe") addLog(`📡 听懂 ${SIG_NAMES[res.prevBeacon]} 开启盲盒 (+44)`, "text-cyan-500");
+        else if (res.pol === "mystery_trap") addLog(`💥 误踩盲盒陷阱 (${SIG_NAMES[res.prevBeacon]}, -24)`, "text-amber-500");
+      }
+      if (res.died) addLog(`💀 能量耗尽死亡重生 (总死=${world.deaths})`, "text-rose-500 font-bold");
+      drawWorld();
+      updateUI();
+    }
+
+    function startLoop() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => { if (running) stepOnce(); }, Math.max(40, 420 / speed));
+    }
+
+    // Button bindings
+    document.getElementById("btnPlayPause").onclick = () => {
+      running = !running;
+      document.getElementById("btnPlayPause").textContent = running ? "⏸ 暂停" : "▶ 继续";
+    };
+    document.getElementById("btnStep").onclick = () => { running = false; document.getElementById("btnPlayPause").textContent = "▶ 继续"; stepOnce(); };
+    document.getElementById("btnReset").onclick = () => {
+      world.reset(); brain.reset(); logs.length = 0;
+      addLog("🌱 生命体诞生：对锁钥和外部信号一无所知，开始主动推理探索。");
+      drawWorld(); updateUI();
+    };
+    document.getElementById("speedRange").oninput = (e) => {
+      speed = Number(e.target.value);
+      document.getElementById("speedLabel").textContent = `${speed}x`;
+      startLoop();
+    };
+    document.getElementById("btnInvertSeason").onclick = () => {
+      world.season = world.season === "A" ? "B" : "A";
+      addLog(`🌍 上帝操作：无预告反转锁钥法则 → 季节 ${world.season}！`, "text-rose-500 font-bold");
+      drawWorld(); updateUI();
+    };
+    document.getElementById("btnSendPing").onclick = () => {
+      world.forceMysteryBox(true);
+      addLog("📡 你向生命体广播 SIG_PING 并投放安全盲盒 (+44)", "text-violet-500");
+      drawWorld(); updateUI();
+    };
+    document.getElementById("btnSendWarn").onclick = () => {
+      world.forceMysteryBox(false);
+      addLog("⚠️ 你向生命体广播 SIG_WARN 并投放陷阱盲盒 (-24)", "text-amber-500");
+      drawWorld(); updateUI();
+    };
+    document.getElementById("btnRescue").onclick = () => {
+      world.forceMysteryBox(true);
+      world.energy = Math.min(100, world.energy + 25);
+      addLog("🚑 你响应了它的求救：补给 +25 并广播 SIG_PING 安全箱！", "text-emerald-500 font-bold");
+      drawWorld(); updateUI();
+    };
+    document.getElementById("btnDrain").onclick = () => { world.energy = 25; addLog("🩸 能量降至 25（饥饿避险态）", "text-rose-500"); drawWorld(); updateUI(); };
+    document.getElementById("btnFill").onclick = () => { world.energy = 95; addLog("🔋 能量补满 95（安全好奇态）", "text-emerald-500"); drawWorld(); updateUI(); };
+
+    document.getElementById("btnToggleChain").onclick = (e) => {
+      brain.allowMultistep = !brain.allowMultistep;
+      e.target.textContent = `🧠 2步推演: ${brain.allowMultistep ? "开" : "关 (消融)"}`;
+      e.target.className = brain.allowMultistep
+        ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30"
+        : "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-500 border border-rose-500/40";
+      addLog(brain.allowMultistep ? "🧠 开启 2步心智推演（支持忍痛 -6 换 +52）" : "⚠️ 关闭 2步推演（退化为短视1步反射！）", "text-cyan-500 font-bold");
+    };
+    document.getElementById("btnToggleGate").onclick = (e) => {
+      brain.enableCircuitGating = !brain.enableCircuitGating;
+      e.target.textContent = `🛡️ 回路隔离: ${brain.enableCircuitGating ? "开" : "关 (消融)"}`;
+      e.target.className = brain.enableCircuitGating
+        ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"
+        : "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-500 border border-rose-500/40";
+      addLog(brain.enableCircuitGating ? "🛡️ 开启独立神经回路隔离（零遗忘保护）" : "⚠️ 关闭回路隔离（法则反转将发生灾难性遗忘！）", "text-violet-500 font-bold");
+    };
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawWorld);
+    window.addEventListener("themechange", drawWorld);
+
+    addLog("🌱 生命体诞生：对锁钥因果与 SIG_PING/SIG_WARN 均无先验知识。");
+    drawWorld();
+    updateUI();
+    startLoop();
+  </script>
+</body>
+</html>

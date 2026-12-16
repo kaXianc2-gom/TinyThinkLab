@@ -19,6 +19,7 @@ from typing import Dict, List
 
 import numpy as np
 
+from src.utils.stats_utils import exact_two_sample_tests, summary_stats
 from src.v5.causal_creature import (
     ActiveInferenceCircuitCreature,
     NaiveOnlineMLPCreature,
@@ -56,9 +57,15 @@ def _phase_name(tick: int) -> str:
 def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dict[str, object]:
     world = HomeostaticCausalWorld(size=9, num_objects=20, metabolic_cost=1.4, seed=seed)
     if kind == "active_circuit":
-        agent = ActiveInferenceCircuitCreature(seed=seed)
+        agent = ActiveInferenceCircuitCreature(seed=seed, max_regimes=4, hidden_dim=64)
+    elif kind == "ensemble_no_gate":
+        # Strictly capacity-matched (3,135 total params >= 2,892) same K=3 ensemble, curiosity & DMN, NO circuit gating
+        agent = ActiveInferenceCircuitCreature(seed=seed, max_regimes=1, hidden_dim=116)
+    elif kind == "naive_mlp_matched":
+        # Capacity-matched single shared MLP (2,897 trainable params)
+        agent = NaiveOnlineMLPCreature(seed=seed, hidden_dim=362)
     elif kind == "naive_mlp":
-        agent = NaiveOnlineMLPCreature(seed=seed)
+        agent = NaiveOnlineMLPCreature(seed=seed, hidden_dim=64)
     else:
         agent = RandomCreature(seed=seed)
 
@@ -72,11 +79,13 @@ def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dic
     replay_frames = []
     key_events = []
 
+    is_active_type = kind in ("active_circuit", "ensemble_no_gate")
+    is_mlp_type = kind in ("naive_mlp", "naive_mlp_matched")
+
     for tick in range(1, TOTAL_TICKS + 1):
         # Unannounced world events!
         if tick == NOVEL_TICK:
             if kind == "active_circuit":
-                # Measure epistemic uncertainty ("knows what it doesn't know") BEFORE touching Purple Star!
                 known_stds = [
                     agent.evaluate_sensory(OBJECT_SENSORY_FEATURES[o])[1]
                     for o in (OBJ_RED_CIRCLE, OBJ_BLUE_SQUARE, OBJ_GREEN_TRIANGLE, OBJ_YELLOW_DIAMOND)
@@ -108,7 +117,7 @@ def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dic
         outcome = world.step(action)
 
         learn_info: Dict[str, object] = {}
-        if kind == "active_circuit":
+        if is_active_type:
             learn_info = agent.observe_and_learn(
                 sensory_vec=outcome.sensory_vec,
                 actual_delta=outcome.energy_delta,
@@ -122,7 +131,7 @@ def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dic
                     "tick": tick,
                     "event": f"{tag} -> Regime {learn_info['active_regime']} (预测误差={learn_info['surprise']})",
                 })
-        elif kind == "naive_mlp":
+        elif is_mlp_type:
             agent.observe_and_learn(
                 sensory_vec=outcome.sensory_vec,
                 actual_delta=outcome.energy_delta,
@@ -201,6 +210,10 @@ def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dic
     out = {
         "kind": kind,
         "seed": seed,
+        "params": agent.count_params() if hasattr(agent, "count_params") else 0,
+        "trainable_params": agent.count_trainable_params()
+        if hasattr(agent, "count_trainable_params")
+        else (agent.count_params() if hasattr(agent, "count_params") else 0),
         "total_deaths": world.deaths,
         "total_food": total_food,
         "total_poison": total_poison,
@@ -208,10 +221,10 @@ def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dic
         "phases": summary_phases,
         "return_a_first_150_recovery": recovery_window,
     }
-    if kind == "active_circuit":
-        out["params"] = agent.count_params()
+    if is_active_type:
         out["regime_switches"] = agent.regime_switches
         out["dmn_replays"] = agent.dmn_replays
+    if kind == "active_circuit":
         out["epistemic_probe"] = epistemic_probe
         out["circuit_anatomy"] = agent.inspect_discovered_circuits(top_k=12)
     if record_trace:
@@ -224,27 +237,25 @@ def run_single_organism(kind: str, seed: int, record_trace: bool = False) -> Dic
 
 
 def aggregate(runs: List[Dict[str, object]]) -> Dict[str, object]:
-    def _ms(vals: List[float]) -> Dict[str, float]:
-        return {"mean": round(float(np.mean(vals)), 4), "std": round(float(np.std(vals)), 4)}
-
-    agg = {
-        "total_deaths": _ms([r["total_deaths"] for r in runs]),
-        "overall_food_precision": _ms([r["overall_food_precision"] for r in runs]),
-        "season_a_init_precision": _ms([r["phases"]["season_a_init"]["food_precision"] for r in runs]),
-        "season_b_inverted_precision": _ms([r["phases"]["season_b_inverted"]["food_precision"] for r in runs]),
-        "season_a_return_precision": _ms([r["phases"]["season_a_return"]["food_precision"] for r in runs]),
-        "season_a_return_deaths": _ms([r["phases"]["season_a_return"]["deaths"] for r in runs]),
-        "return_a_first150_poison": _ms([r["return_a_first_150_recovery"]["first_150_poison"] for r in runs]),
-        "return_a_first150_food": _ms([r["return_a_first_150_recovery"]["first_150_food"] for r in runs]),
-        "mean_energy_return_a": _ms([r["phases"]["season_a_return"]["mean_energy"] for r in runs]),
+    return {
+        "params": runs[0]["params"],
+        "trainable_params": runs[0]["trainable_params"],
+        "total_deaths": summary_stats([r["total_deaths"] for r in runs]),
+        "overall_food_precision": summary_stats([r["overall_food_precision"] for r in runs]),
+        "season_a_init_precision": summary_stats([r["phases"]["season_a_init"]["food_precision"] for r in runs]),
+        "season_b_inverted_precision": summary_stats([r["phases"]["season_b_inverted"]["food_precision"] for r in runs]),
+        "season_a_return_precision": summary_stats([r["phases"]["season_a_return"]["food_precision"] for r in runs]),
+        "season_a_return_deaths": summary_stats([r["phases"]["season_a_return"]["deaths"] for r in runs]),
+        "return_a_first150_poison": summary_stats([r["return_a_first_150_recovery"]["first_150_poison"] for r in runs]),
+        "return_a_first150_food": summary_stats([r["return_a_first_150_recovery"]["first_150_food"] for r in runs]),
+        "mean_energy_return_a": summary_stats([r["phases"]["season_a_return"]["mean_energy"] for r in runs]),
     }
-    return agg
 
 
 def main() -> None:
     t0 = time.time()
-    seeds = [42, 43, 44]
-    kinds = ["active_circuit", "naive_mlp", "random"]
+    seeds = [42, 43, 44, 45, 46]
+    kinds = ["active_circuit", "ensemble_no_gate", "naive_mlp_matched", "random"]
     all_runs: Dict[str, List[Dict[str, object]]] = {k: [] for k in kinds}
     trace_payload = None
 
@@ -257,8 +268,25 @@ def main() -> None:
                 trace_payload["summary"] = res
             all_runs[kind].append(res)
 
+    ours = all_runs["active_circuit"]
+    significance = {}
+    for base in ("ensemble_no_gate", "naive_mlp_matched", "random"):
+        br = all_runs[base]
+        significance[f"active_circuit_vs_{base}"] = {
+            "total_deaths": exact_two_sample_tests([r["total_deaths"] for r in ours], [r["total_deaths"] for r in br]),
+            "season_a_return_deaths": exact_two_sample_tests(
+                [r["phases"]["season_a_return"]["deaths"] for r in ours],
+                [r["phases"]["season_a_return"]["deaths"] for r in br],
+            ),
+            "return_a_first150_poison": exact_two_sample_tests(
+                [r["return_a_first_150_recovery"]["first_150_poison"] for r in ours],
+                [r["return_a_first_150_recovery"]["first_150_poison"] for r in br],
+            ),
+        }
+
     summary = {
         "total_ticks": TOTAL_TICKS,
+        "seeds": seeds,
         "schedule": {
             "season_a_init": f"1..{SHIFT_B_TICK}",
             "novel_object_tick": NOVEL_TICK,
@@ -266,7 +294,8 @@ def main() -> None:
             "season_a_return": f"{RETURN_A_TICK+1}..{TOTAL_TICKS}",
         },
         "elapsed_seconds": round(time.time() - t0, 2),
-        "aggregate_3seeds": {k: aggregate(all_runs[k]) for k in kinds},
+        "aggregate_5seeds": {k: aggregate(all_runs[k]) for k in kinds},
+        "significance_tests": significance,
         "per_seed_runs": all_runs,
     }
 
@@ -275,25 +304,18 @@ def main() -> None:
     if trace_payload is not None:
         TRACE_PATH.write_text(json.dumps(trace_payload, ensure_ascii=False), encoding="utf-8")
 
-    print(f"\n[v5.0 Benchmark] Completed 3-seed x 3,600-tick life cycle in {summary['elapsed_seconds']}s!")
+    print(f"\n[v5.0 Benchmark] Completed 5-seed x 3,600-tick life cycle in {summary['elapsed_seconds']}s!")
     for k in kinds:
-        ag = summary["aggregate_3seeds"][k]
+        ag = summary["aggregate_5seeds"][k]
         print(
-            f"  {k:15s} | Deaths={ag['total_deaths']['mean']:.1f}±{ag['total_deaths']['std']:.1f} | "
-            f"OverallPrec={ag['overall_food_precision']['mean']*100:.1f}% | "
-            f"SeasonB={ag['season_b_inverted_precision']['mean']*100:.1f}% | "
-            f"ReturnA={ag['season_a_return_precision']['mean']*100:.1f}% | "
-            f"ReturnA_150t_Poison={ag['return_a_first150_poison']['mean']:.1f}"
+            f"  {k:18s} (params={ag['params']:4d}) | Deaths={ag['total_deaths']['mean']:4.1f}±{ag['total_deaths']['std']:4.1f} | "
+            f"OverallPrec={ag['overall_food_precision']['mean']*100:5.1f}% | "
+            f"ReturnA_Deaths={ag['season_a_return_deaths']['mean']:4.1f} | "
+            f"ReturnA_150t_Poison={ag['return_a_first150_poison']['mean']:4.1f}"
         )
-
-    s42 = all_runs["active_circuit"][0]
-    print(f"\n[v5.0 Seed-42 Epistemic Probe] {s42['epistemic_probe']}")
-    print(f"[v5.0 Seed-42 Circuit Anatomy] {s42['circuit_anatomy']}")
-    print(f"[v5.0 Seed-42 Params={s42['params']:,} | Switches={s42['regime_switches']} | DMN Replays={s42['dmn_replays']}]")
-    if trace_payload:
-        print("\n[v5.0 Key Life Events (Seed 42)]:")
-        for ev in trace_payload["key_events"][:12]:
-            print(f"  Tick {ev['tick']:4d}: {ev['event']}")
+    print("SIGNIFICANCE (exact permutation p):")
+    for k, s in significance.items():
+        print(f"  {k}: deaths p={s['total_deaths']['p_permutation_exact']}, ret150_poison p={s['return_a_first150_poison']['p_permutation_exact']}")
 
 
 if __name__ == "__main__":

@@ -146,10 +146,12 @@ def _plan_safe_first_step(
 class ActiveInferenceCircuitCreature:
     """Zero-LLM continuous homeostatic organism with autonomous regime discovery & DMN replay."""
 
-    def __init__(self, seed: int = 42, max_regimes: int = 4) -> None:
+    def __init__(self, seed: int = 42, max_regimes: int = 4, hidden_dim: int = 64) -> None:
         torch.manual_seed(seed)
         self.rng = random.Random(seed)
-        self.model = EnsembleCircuitWorldModel(in_dim=6, hidden_dim=64, max_regimes=max_regimes, num_heads=3)
+        self.model = EnsembleCircuitWorldModel(
+            in_dim=6, hidden_dim=hidden_dim, max_regimes=max_regimes, num_heads=3
+        )
         self.opt = torch.optim.Adam(
             [p for p in self.model.parameters() if p.requires_grad], lr=0.06
         )
@@ -171,6 +173,9 @@ class ActiveInferenceCircuitCreature:
 
     def count_params(self) -> int:
         return sum(p.numel() for p in self.model.parameters())
+
+    def count_trainable_params(self) -> int:
+        return sum(p.numel() for p in self.model.parameters() if p.requires_grad)
 
     def curiosity_beta(self, energy: float) -> float:
         """Homeostasis-dependent epistemic drive: curious when safe/newborn, risk-averse when starving."""
@@ -342,7 +347,7 @@ class ActiveInferenceCircuitCreature:
                     self.recent_shock_streak = 0
 
             # Record lived experience ONLY into the active regime's episodic memory & update ONLY its circuit
-            if not (confident_shock and not switched):
+            if not (confident_shock and not switched and self.model.max_regimes > 1):
                 # Do not pollute old circuit during the 1st shock tick before confirming a regime shift!
                 mem = EpisodicMemory(sensory=sensory_vec, delta=actual_delta, tick=tick)
                 self.regime_buffers[self.active_regime].append(mem)
@@ -401,18 +406,21 @@ class ActiveInferenceCircuitCreature:
 
 
 class NaiveOnlineMLPCreature:
-    """Controlled baseline: same 2-step planner & online SGD, but NO circuit gating (single shared MLP)."""
+    """Controlled baseline: same planner & online SGD, but NO circuit gating (single shared MLP)."""
 
-    def __init__(self, seed: int = 42) -> None:
+    def __init__(self, seed: int = 42, hidden_dim: int = 64) -> None:
         torch.manual_seed(seed)
         self.rng = random.Random(seed)
         self.net = nn.Sequential(
-            nn.Linear(6, 64),
+            nn.Linear(6, hidden_dim),
             nn.GELU(),
-            nn.Linear(64, 1),
+            nn.Linear(hidden_dim, 1),
         )
         self.opt = torch.optim.Adam(self.net.parameters(), lr=0.03)
         self.buffer: Deque[EpisodicMemory] = deque(maxlen=40)
+
+    def count_params(self) -> int:
+        return sum(p.numel() for p in self.net.parameters())
 
     @torch.no_grad()
     def predict(self, sensory_vec: List[float]) -> float:

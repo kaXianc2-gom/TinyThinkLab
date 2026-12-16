@@ -4,206 +4,855 @@
   "seeds": [
     42,
     43,
-    44
+    44,
+    45,
+    46
   ],
-  "elapsed_seconds": 113.63,
+  "elapsed_seconds": 211.05,
   "schedule": {
     "season_a_init": "1..1200 (Cyan->Emerald, Amber->Crimson)",
     "season_b_inverted": "1201..2400 (Amber->Emerald, Cyan->Crimson)",
     "season_a_return": "2401..3600 (Cyan->Emerald, Amber->Crimson)",
     "mystery_signal_law": "SIG_PING -> +44, SIG_WARN -> -24 (zero hardcoded meaning)"
   },
-  "aggregate_3seeds": {
+  "aggregate_5seeds": {
     "mental_chain_circuit": {
       "params": 3672,
       "total_deaths": {
-        "mean": 7.6667,
-        "std": 3.7712
+        "n": 5,
+        "mean": 6.0,
+        "std": 2.0,
+        "sd_sample": 2.2361,
+        "ci95_halfwidth": 2.776,
+        "median": 5,
+        "min": 5,
+        "max": 10,
+        "per_seed": [
+          10,
+          5,
+          5,
+          5,
+          5
+        ]
       },
       "season_a_return_deaths": {
-        "mean": 1.0,
-        "std": 1.4142
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "sd_sample": 0.0,
+        "ci95_halfwidth": 0.0,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "total_unlocks": {
-        "mean": 397.3333,
-        "std": 13.7194
+        "n": 5,
+        "mean": 405.2,
+        "std": 13.9341,
+        "sd_sample": 15.5788,
+        "ci95_halfwidth": 19.3406,
+        "median": 411,
+        "min": 383,
+        "max": 422,
+        "per_seed": [
+          411,
+          396,
+          414,
+          383,
+          422
+        ]
       },
       "vault_unlock_precision": {
-        "mean": 0.9504,
-        "std": 0.0072
+        "n": 5,
+        "mean": 0.9576,
+        "std": 0.0036,
+        "sd_sample": 0.004,
+        "ci95_halfwidth": 0.005,
+        "median": 0.9569,
+        "min": 0.9536,
+        "max": 0.9623,
+        "per_seed": [
+          0.9536,
+          0.9612,
+          0.9539,
+          0.9623,
+          0.9569
+        ]
       },
       "season_b_vault_precision": {
-        "mean": 0.9467,
-        "std": 0.0088
+        "n": 5,
+        "mean": 0.9462,
+        "std": 0.0071,
+        "sd_sample": 0.0079,
+        "ci95_halfwidth": 0.0098,
+        "median": 0.9429,
+        "min": 0.9403,
+        "max": 0.9592,
+        "per_seed": [
+          0.9403,
+          0.9592,
+          0.9407,
+          0.9481,
+          0.9429
+        ]
       },
       "season_a_return_vault_precision": {
-        "mean": 0.9635,
-        "std": 0.0107
+        "n": 5,
+        "mean": 0.9828,
+        "std": 0.0096,
+        "sd_sample": 0.0108,
+        "ci95_halfwidth": 0.0134,
+        "median": 0.9866,
+        "min": 0.9641,
+        "max": 0.9917,
+        "per_seed": [
+          0.9866,
+          0.9917,
+          0.9641,
+          0.9845,
+          0.9871
+        ]
       },
       "mystery_signal_precision": {
-        "mean": 0.8534,
-        "std": 0.0161
+        "n": 5,
+        "mean": 0.8867,
+        "std": 0.015,
+        "sd_sample": 0.0168,
+        "ci95_halfwidth": 0.0208,
+        "median": 0.8966,
+        "min": 0.8667,
+        "max": 0.902,
+        "per_seed": [
+          0.902,
+          0.898,
+          0.8704,
+          0.8667,
+          0.8966
+        ]
       },
       "return_a_first150_unlock": {
-        "mean": 17.3333,
-        "std": 1.2472
+        "n": 5,
+        "mean": 16.8,
+        "std": 0.9798,
+        "sd_sample": 1.0954,
+        "ci95_halfwidth": 1.36,
+        "median": 16,
+        "min": 16,
+        "max": 18,
+        "per_seed": [
+          16,
+          16,
+          18,
+          18,
+          16
+        ]
       },
       "return_a_first150_shock": {
-        "mean": 1.3333,
-        "std": 0.4714
+        "n": 5,
+        "mean": 1.4,
+        "std": 0.4899,
+        "sd_sample": 0.5477,
+        "ci95_halfwidth": 0.68,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "per_seed": [
+          1,
+          1,
+          2,
+          2,
+          1
+        ]
       },
       "chain_plan_ratio": {
-        "mean": 0.7047,
-        "std": 0.0049
+        "n": 5,
+        "mean": 0.7158,
+        "std": 0.0309,
+        "sd_sample": 0.0345,
+        "ci95_halfwidth": 0.0429,
+        "median": 0.6978,
+        "min": 0.6933,
+        "max": 0.7756,
+        "per_seed": [
+          0.6967,
+          0.6933,
+          0.6978,
+          0.7158,
+          0.7756
+        ]
       },
       "signal_gap_tick3590": {
-        "mean": 68.1533,
-        "std": 0.2185
+        "n": 5,
+        "mean": 67.934,
+        "std": 0.2247,
+        "sd_sample": 0.2513,
+        "ci95_halfwidth": 0.3119,
+        "median": 68.04,
+        "min": 67.54,
+        "max": 68.19,
+        "per_seed": [
+          68.04,
+          67.54,
+          68.05,
+          67.85,
+          68.19
+        ]
       },
       "signal_grounded_rate_tick3590": {
+        "n": 5,
         "mean": 1.0,
-        "std": 0.0
+        "std": 0.0,
+        "sd_sample": 0.0,
+        "ci95_halfwidth": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
       }
     },
     "one_step_circuit": {
       "params": 3672,
       "total_deaths": {
-        "mean": 28.3333,
-        "std": 2.4944
+        "n": 5,
+        "mean": 29.0,
+        "std": 3.0332,
+        "sd_sample": 3.3912,
+        "ci95_halfwidth": 4.21,
+        "median": 30,
+        "min": 25,
+        "max": 33,
+        "per_seed": [
+          30,
+          31,
+          25,
+          33,
+          26
+        ]
       },
       "season_a_return_deaths": {
-        "mean": 10.0,
-        "std": 2.8284
+        "n": 5,
+        "mean": 8.4,
+        "std": 3.4986,
+        "sd_sample": 3.9115,
+        "ci95_halfwidth": 4.856,
+        "median": 8,
+        "min": 3,
+        "max": 14,
+        "per_seed": [
+          9,
+          14,
+          8,
+          8,
+          3
+        ]
       },
       "total_unlocks": {
-        "mean": 55.6667,
-        "std": 16.3571
+        "n": 5,
+        "mean": 56.2,
+        "std": 10.9252,
+        "sd_sample": 12.2147,
+        "ci95_halfwidth": 15.1642,
+        "median": 61,
+        "min": 35,
+        "max": 65,
+        "per_seed": [
+          63,
+          57,
+          35,
+          61,
+          65
+        ]
       },
       "vault_unlock_precision": {
-        "mean": 0.6634,
-        "std": 0.0219
+        "n": 5,
+        "mean": 0.6959,
+        "std": 0.0426,
+        "sd_sample": 0.0476,
+        "ci95_halfwidth": 0.0591,
+        "median": 0.6989,
+        "min": 0.6477,
+        "max": 0.75,
+        "per_seed": [
+          0.75,
+          0.6477,
+          0.6481,
+          0.7349,
+          0.6989
+        ]
       },
       "season_b_vault_precision": {
-        "mean": 0.668,
-        "std": 0.042
+        "n": 5,
+        "mean": 0.6266,
+        "std": 0.1018,
+        "sd_sample": 0.1138,
+        "ci95_halfwidth": 0.1413,
+        "median": 0.6818,
+        "min": 0.4348,
+        "max": 0.7111,
+        "per_seed": [
+          0.7111,
+          0.6111,
+          0.6818,
+          0.6944,
+          0.4348
+        ]
       },
       "season_a_return_vault_precision": {
-        "mean": 0.5624,
-        "std": 0.0686
+        "n": 5,
+        "mean": 0.7496,
+        "std": 0.1932,
+        "sd_sample": 0.216,
+        "ci95_halfwidth": 0.2682,
+        "median": 0.8667,
+        "min": 0.5,
+        "max": 0.9286,
+        "per_seed": [
+          0.9286,
+          0.5294,
+          0.5,
+          0.9231,
+          0.8667
+        ]
       },
       "mystery_signal_precision": {
-        "mean": 0.8863,
-        "std": 0.0179
+        "n": 5,
+        "mean": 0.8929,
+        "std": 0.0165,
+        "sd_sample": 0.0185,
+        "ci95_halfwidth": 0.0229,
+        "median": 0.8992,
+        "min": 0.8649,
+        "max": 0.9091,
+        "per_seed": [
+          0.9072,
+          0.9091,
+          0.8843,
+          0.8649,
+          0.8992
+        ]
       },
       "return_a_first150_unlock": {
-        "mean": 0.0,
-        "std": 0.0
+        "n": 5,
+        "mean": 1.0,
+        "std": 2.0,
+        "sd_sample": 2.2361,
+        "ci95_halfwidth": 2.776,
+        "median": 0,
+        "min": 0,
+        "max": 5,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
       },
       "return_a_first150_shock": {
-        "mean": 0.0,
-        "std": 0.0
+        "n": 5,
+        "mean": 0.8,
+        "std": 1.6,
+        "sd_sample": 1.7889,
+        "ci95_halfwidth": 2.2208,
+        "median": 0,
+        "min": 0,
+        "max": 4,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
       },
       "chain_plan_ratio": {
+        "n": 5,
         "mean": 0.0,
-        "std": 0.0
+        "std": 0.0,
+        "sd_sample": 0.0,
+        "ci95_halfwidth": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
       },
       "signal_gap_tick3590": {
-        "mean": 65.5067,
-        "std": 1.7389
+        "n": 5,
+        "mean": 67.236,
+        "std": 0.7512,
+        "sd_sample": 0.8399,
+        "ci95_halfwidth": 1.0427,
+        "median": 66.66,
+        "min": 66.62,
+        "max": 68.41,
+        "per_seed": [
+          68.41,
+          66.64,
+          66.66,
+          66.62,
+          67.85
+        ]
       },
       "signal_grounded_rate_tick3590": {
+        "n": 5,
         "mean": 1.0,
-        "std": 0.0
+        "std": 0.0,
+        "sd_sample": 0.0,
+        "ci95_halfwidth": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
       }
     },
     "naive_chain_mlp": {
       "params": 3672,
       "total_deaths": {
-        "mean": 24.3333,
-        "std": 4.1899
+        "n": 5,
+        "mean": 23.2,
+        "std": 6.9685,
+        "sd_sample": 7.791,
+        "ci95_halfwidth": 9.6723,
+        "median": 23,
+        "min": 12,
+        "max": 31,
+        "per_seed": [
+          30,
+          20,
+          23,
+          31,
+          12
+        ]
       },
       "season_a_return_deaths": {
-        "mean": 9.6667,
-        "std": 3.2998
+        "n": 5,
+        "mean": 10.2,
+        "std": 4.6217,
+        "sd_sample": 5.1672,
+        "ci95_halfwidth": 6.4149,
+        "median": 9,
+        "min": 5,
+        "max": 17,
+        "per_seed": [
+          6,
+          9,
+          14,
+          17,
+          5
+        ]
       },
       "total_unlocks": {
-        "mean": 210.6667,
-        "std": 60.0685
+        "n": 5,
+        "mean": 262.8,
+        "std": 90.5636,
+        "sd_sample": 101.2531,
+        "ci95_halfwidth": 125.7022,
+        "median": 259,
+        "min": 126,
+        "max": 411,
+        "per_seed": [
+          126,
+          247,
+          259,
+          271,
+          411
+        ]
       },
       "vault_unlock_precision": {
-        "mean": 0.8765,
-        "std": 0.035
+        "n": 5,
+        "mean": 0.8846,
+        "std": 0.0322,
+        "sd_sample": 0.036,
+        "ci95_halfwidth": 0.0447,
+        "median": 0.8885,
+        "min": 0.8289,
+        "max": 0.9195,
+        "per_seed": [
+          0.8289,
+          0.8885,
+          0.912,
+          0.8742,
+          0.9195
+        ]
       },
       "season_b_vault_precision": {
-        "mean": 0.5903,
-        "std": 0.4183
+        "n": 5,
+        "mean": 0.711,
+        "std": 0.3563,
+        "sd_sample": 0.3983,
+        "ci95_halfwidth": 0.4945,
+        "median": 0.8768,
+        "min": 0.0,
+        "max": 0.9185,
+        "per_seed": [
+          0.0,
+          0.8525,
+          0.9185,
+          0.8768,
+          0.9074
+        ]
       },
       "season_a_return_vault_precision": {
-        "mean": 0.1852,
-        "std": 0.1888
+        "n": 5,
+        "mean": 0.2876,
+        "std": 0.3391,
+        "sd_sample": 0.3791,
+        "ci95_halfwidth": 0.4707,
+        "median": 0.1111,
+        "min": 0.0,
+        "max": 0.8824,
+        "per_seed": [
+          0.0,
+          0.4444,
+          0.1111,
+          0.0,
+          0.8824
+        ]
       },
       "mystery_signal_precision": {
-        "mean": 0.936,
-        "std": 0.0213
+        "n": 5,
+        "mean": 0.8757,
+        "std": 0.1176,
+        "sd_sample": 0.1315,
+        "ci95_halfwidth": 0.1632,
+        "median": 0.9273,
+        "min": 0.6429,
+        "max": 0.9574,
+        "per_seed": [
+          0.9574,
+          0.9437,
+          0.907,
+          0.9273,
+          0.6429
+        ]
       },
       "return_a_first150_unlock": {
-        "mean": 0.0,
-        "std": 0.0
+        "n": 5,
+        "mean": 1.4,
+        "std": 2.8,
+        "sd_sample": 3.1305,
+        "ci95_halfwidth": 3.8864,
+        "median": 0,
+        "min": 0,
+        "max": 7,
+        "per_seed": [
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
       },
       "return_a_first150_shock": {
-        "mean": 3.0,
-        "std": 2.1602
+        "n": 5,
+        "mean": 6.0,
+        "std": 4.1473,
+        "sd_sample": 4.6368,
+        "ci95_halfwidth": 5.7564,
+        "median": 5,
+        "min": 0,
+        "max": 12,
+        "per_seed": [
+          0,
+          4,
+          5,
+          9,
+          12
+        ]
       },
       "chain_plan_ratio": {
-        "mean": 0.3779,
-        "std": 0.1053
+        "n": 5,
+        "mean": 0.4554,
+        "std": 0.1549,
+        "sd_sample": 0.1732,
+        "ci95_halfwidth": 0.215,
+        "median": 0.4275,
+        "min": 0.2467,
+        "max": 0.7161,
+        "per_seed": [
+          0.2467,
+          0.3825,
+          0.5044,
+          0.4275,
+          0.7161
+        ]
       },
       "signal_gap_tick3590": {
-        "mean": 69.42,
-        "std": 1.0588
+        "n": 5,
+        "mean": 68.684,
+        "std": 1.2315,
+        "sd_sample": 1.3768,
+        "ci95_halfwidth": 1.7093,
+        "median": 68.02,
+        "min": 67.3,
+        "max": 70.58,
+        "per_seed": [
+          69.66,
+          70.58,
+          68.02,
+          67.86,
+          67.3
+        ]
       },
       "signal_grounded_rate_tick3590": {
+        "n": 5,
         "mean": 1.0,
-        "std": 0.0
+        "std": 0.0,
+        "sd_sample": 0.0,
+        "ci95_halfwidth": 0.0,
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
       }
     },
     "random": {
       "params": 0,
       "total_deaths": {
-        "mean": 104.0,
-        "std": 4.899
+        "n": 5,
+        "mean": 110.2,
+        "std": 8.7727,
+        "sd_sample": 9.8082,
+        "ci95_halfwidth": 12.1765,
+        "median": 110,
+        "min": 98,
+        "max": 123,
+        "per_seed": [
+          104,
+          98,
+          110,
+          116,
+          123
+        ]
       },
       "season_a_return_deaths": {
-        "mean": 38.6667,
-        "std": 2.8674
+        "n": 5,
+        "mean": 40.0,
+        "std": 2.8284,
+        "sd_sample": 3.1623,
+        "ci95_halfwidth": 3.9259,
+        "median": 41,
+        "min": 35,
+        "max": 43,
+        "per_seed": [
+          42,
+          35,
+          39,
+          41,
+          43
+        ]
       },
       "total_unlocks": {
+        "n": 5,
         "mean": 15.0,
-        "std": 2.8284
+        "std": 2.8983,
+        "sd_sample": 3.2404,
+        "ci95_halfwidth": 4.0228,
+        "median": 17,
+        "min": 11,
+        "max": 18,
+        "per_seed": [
+          11,
+          17,
+          17,
+          18,
+          12
+        ]
       },
       "vault_unlock_precision": {
-        "mean": 0.1654,
-        "std": 0.0295
+        "n": 5,
+        "mean": 0.1527,
+        "std": 0.0308,
+        "sd_sample": 0.0345,
+        "ci95_halfwidth": 0.0428,
+        "median": 0.1552,
+        "min": 0.1121,
+        "max": 0.2,
+        "per_seed": [
+          0.1279,
+          0.2,
+          0.1683,
+          0.1552,
+          0.1121
+        ]
       },
       "season_b_vault_precision": {
-        "mean": 0.2057,
-        "std": 0.1185
+        "n": 5,
+        "mean": 0.1896,
+        "std": 0.1013,
+        "sd_sample": 0.1133,
+        "ci95_halfwidth": 0.1406,
+        "median": 0.2258,
+        "min": 0.0435,
+        "max": 0.3235,
+        "per_seed": [
+          0.0435,
+          0.25,
+          0.3235,
+          0.2258,
+          0.1053
+        ]
       },
       "season_a_return_vault_precision": {
-        "mean": 0.1031,
-        "std": 0.0407
+        "n": 5,
+        "mean": 0.0974,
+        "std": 0.0486,
+        "sd_sample": 0.0544,
+        "ci95_halfwidth": 0.0675,
+        "median": 0.0909,
+        "min": 0.0312,
+        "max": 0.1579,
+        "per_seed": [
+          0.0606,
+          0.1579,
+          0.0909,
+          0.1463,
+          0.0312
+        ]
       },
       "mystery_signal_precision": {
-        "mean": 0.5539,
-        "std": 0.051
+        "n": 5,
+        "mean": 0.5169,
+        "std": 0.0602,
+        "sd_sample": 0.0673,
+        "ci95_halfwidth": 0.0835,
+        "median": 0.4828,
+        "min": 0.4583,
+        "max": 0.6,
+        "per_seed": [
+          0.4828,
+          0.5789,
+          0.6,
+          0.4583,
+          0.4643
+        ]
       },
       "return_a_first150_unlock": {
-        "mean": 0.3333,
-        "std": 0.4714
+        "n": 5,
+        "mean": 0.4,
+        "std": 0.4899,
+        "sd_sample": 0.5477,
+        "ci95_halfwidth": 0.68,
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "per_seed": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
       },
       "return_a_first150_shock": {
-        "mean": 2.6667,
-        "std": 1.6997
+        "n": 5,
+        "mean": 3.6,
+        "std": 1.8547,
+        "sd_sample": 2.0736,
+        "ci95_halfwidth": 2.5744,
+        "median": 4,
+        "min": 1,
+        "max": 6,
+        "per_seed": [
+          1,
+          2,
+          5,
+          4,
+          6
+        ]
+      }
+    }
+  },
+  "significance_tests": {
+    "mental_chain_circuit_vs_one_step_circuit": {
+      "total_deaths": {
+        "mean_diff": -23.0,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": -7.233
+      },
+      "total_unlocks": {
+        "mean_diff": 349.0,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": 22.519
+      },
+      "return_a_first150_unlock": {
+        "mean_diff": 15.8,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": 8.105
+      }
+    },
+    "mental_chain_circuit_vs_naive_chain_mlp": {
+      "total_deaths": {
+        "mean_diff": -17.2,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": -2.711
+      },
+      "total_unlocks": {
+        "mean_diff": 142.4,
+        "p_permutation_exact": 0.03175,
+        "p_mann_whitney_exact": 0.03968,
+        "hedges_g": 1.776
+      },
+      "return_a_first150_unlock": {
+        "mean_diff": 15.4,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": 5.931
+      }
+    },
+    "mental_chain_circuit_vs_random": {
+      "total_deaths": {
+        "mean_diff": -104.2,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": -13.231
+      },
+      "total_unlocks": {
+        "mean_diff": 390.2,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": 31.323
+      },
+      "return_a_first150_unlock": {
+        "mean_diff": 16.4,
+        "p_permutation_exact": 0.00794,
+        "p_mann_whitney_exact": 0.00794,
+        "hedges_g": 17.104
       }
     }
   },
@@ -213,14 +862,14 @@
         "kind": "mental_chain_circuit",
         "seed": 42,
         "params": 3672,
-        "total_deaths": 13,
-        "total_unlocks": 379,
-        "total_shocks": 24,
-        "total_hazards": 15,
-        "vault_unlock_precision": 0.9404,
-        "mystery_safe_opens": 41,
-        "mystery_trap_hits": 7,
-        "mystery_signal_precision": 0.8542,
+        "total_deaths": 10,
+        "total_unlocks": 411,
+        "total_shocks": 20,
+        "total_hazards": 10,
+        "vault_unlock_precision": 0.9536,
+        "mystery_safe_opens": 46,
+        "mystery_trap_hits": 5,
+        "mystery_signal_precision": 0.902,
         "return_a_first_150": {
           "unlock": 16,
           "shock": 1,
@@ -252,16 +901,16 @@
             "mean_energy": 84.05
           },
           "season_a_return": {
-            "unlock": 115,
-            "shock": 6,
-            "hazard": 5,
-            "charge": 154,
-            "mystery_safe": 25,
-            "mystery_trap": 2,
-            "vault_precision": 0.9504,
-            "mystery_precision": 0.9259,
-            "deaths": 3,
-            "mean_energy": 84.76
+            "unlock": 147,
+            "shock": 2,
+            "hazard": 0,
+            "charge": 155,
+            "mystery_safe": 30,
+            "mystery_trap": 0,
+            "vault_precision": 0.9866,
+            "mystery_precision": 1.0,
+            "deaths": 0,
+            "mean_energy": 92.59
           }
         },
         "regime_switches": [
@@ -282,20 +931,11 @@
             "surprise": 101.11,
             "encountered_obj": "Vault Emerald",
             "season": "A"
-          },
-          {
-            "tick": 3153,
-            "event": "spawn_new_regime",
-            "from_regime": 0,
-            "to_regime": 2,
-            "surprise": 25.06,
-            "encountered_obj": "Crystal Amber",
-            "season": "A"
           }
         ],
-        "num_regime_switches": 3,
-        "dmn_replays": 183,
-        "chain_plan_ratio": 0.7086,
+        "num_regime_switches": 2,
+        "dmn_replays": 190,
+        "chain_plan_ratio": 0.6967,
         "signal_probes": {
           "tick_1190": {
             "pred_mystery_under_SIG_PING": 44.04,
@@ -310,32 +950,28 @@
             "grounded_correctly": 0.0
           },
           "tick_3590": {
-            "pred_mystery_under_SIG_PING": 45.25,
-            "pred_mystery_under_SIG_WARN": -22.83,
-            "signal_discrimination_gap": 68.08,
+            "pred_mystery_under_SIG_PING": 43.92,
+            "pred_mystery_under_SIG_WARN": -24.12,
+            "signal_discrimination_gap": 68.04,
             "grounded_correctly": 1.0
           }
         },
         "outgoing_signal_counts": {
-          "CHAIN_STEP1_TOOL": 2529,
-          "CURIOUS_PROBE": 116,
-          "DISTRESS_CALL": 113,
-          "FORAGE_SAFE": 6,
-          "CHAIN_STEP2_UNLOCK": 731,
-          "OBEY_PING_BOX": 102,
-          "LAW_SHOCK": 3
+          "CHAIN_STEP1_TOOL": 2489,
+          "CURIOUS_PROBE": 79,
+          "DISTRESS_CALL": 93,
+          "FORAGE_SAFE": 2,
+          "CHAIN_STEP2_UNLOCK": 793,
+          "OBEY_PING_BOX": 142,
+          "LAW_SHOCK": 2
         },
         "circuit_anatomy": {
-          "num_discovered_regimes": 3,
+          "num_discovered_regimes": 2,
           "top_k_overlaps": {
-            "Regime0∩Regime1": 0,
-            "Regime0∩Regime2": 0,
-            "Regime1∩Regime2": 0
+            "Regime0∩Regime1": 0
           },
           "circuit_cosines": {
-            "Regime0·Regime1": 0.0,
-            "Regime0·Regime2": 0.0,
-            "Regime1·Regime2": 0.0
+            "Regime0·Regime1": 0.0
           }
         }
       },
@@ -344,15 +980,15 @@
         "seed": 43,
         "params": 3672,
         "total_deaths": 5,
-        "total_unlocks": 401,
-        "total_shocks": 18,
+        "total_unlocks": 396,
+        "total_shocks": 16,
         "total_hazards": 6,
-        "vault_unlock_precision": 0.957,
-        "mystery_safe_opens": 30,
-        "mystery_trap_hits": 6,
-        "mystery_signal_precision": 0.8333,
+        "vault_unlock_precision": 0.9612,
+        "mystery_safe_opens": 44,
+        "mystery_trap_hits": 5,
+        "mystery_signal_precision": 0.898,
         "return_a_first_150": {
-          "unlock": 17,
+          "unlock": 16,
           "shock": 1,
           "deaths": 0
         },
@@ -382,16 +1018,16 @@
             "mean_energy": 88.88
           },
           "season_a_return": {
-            "unlock": 125,
-            "shock": 3,
+            "unlock": 120,
+            "shock": 1,
             "hazard": 1,
-            "charge": 157,
-            "mystery_safe": 15,
-            "mystery_trap": 1,
-            "vault_precision": 0.9766,
-            "mystery_precision": 0.9375,
+            "charge": 140,
+            "mystery_safe": 29,
+            "mystery_trap": 0,
+            "vault_precision": 0.9917,
+            "mystery_precision": 1.0,
             "deaths": 0,
-            "mean_energy": 90.18
+            "mean_energy": 91.52
           }
         },
         "regime_switches": [
@@ -415,8 +1051,8 @@
           }
         ],
         "num_regime_switches": 2,
-        "dmn_replays": 195,
-        "chain_plan_ratio": 0.7078,
+        "dmn_replays": 196,
+        "chain_plan_ratio": 0.6933,
         "signal_probes": {
           "tick_1190": {
             "pred_mystery_under_SIG_PING": 43.66,
@@ -431,18 +1067,18 @@
             "grounded_correctly": 0.0
           },
           "tick_3590": {
-            "pred_mystery_under_SIG_PING": 43.66,
-            "pred_mystery_under_SIG_WARN": -24.79,
-            "signal_discrimination_gap": 68.45,
+            "pred_mystery_under_SIG_PING": 43.52,
+            "pred_mystery_under_SIG_WARN": -24.02,
+            "signal_discrimination_gap": 67.54,
             "grounded_correctly": 1.0
           }
         },
         "outgoing_signal_counts": {
-          "CHAIN_STEP1_TOOL": 2534,
-          "CURIOUS_PROBE": 49,
+          "CHAIN_STEP1_TOOL": 2482,
+          "CURIOUS_PROBE": 47,
           "DISTRESS_CALL": 49,
-          "CHAIN_STEP2_UNLOCK": 869,
-          "OBEY_PING_BOX": 97,
+          "CHAIN_STEP2_UNLOCK": 877,
+          "OBEY_PING_BOX": 143,
           "LAW_SHOCK": 2
         },
         "circuit_anatomy": {
@@ -460,15 +1096,15 @@
         "seed": 44,
         "params": 3672,
         "total_deaths": 5,
-        "total_unlocks": 412,
+        "total_unlocks": 414,
         "total_shocks": 20,
         "total_hazards": 10,
-        "vault_unlock_precision": 0.9537,
-        "mystery_safe_opens": 48,
+        "vault_unlock_precision": 0.9539,
+        "mystery_safe_opens": 47,
         "mystery_trap_hits": 7,
-        "mystery_signal_precision": 0.8727,
+        "mystery_signal_precision": 0.8704,
         "return_a_first_150": {
-          "unlock": 19,
+          "unlock": 18,
           "shock": 2,
           "deaths": 0
         },
@@ -498,16 +1134,16 @@
             "mean_energy": 86.48
           },
           "season_a_return": {
-            "unlock": 159,
+            "unlock": 161,
             "shock": 6,
             "hazard": 1,
-            "charge": 178,
-            "mystery_safe": 14,
+            "charge": 170,
+            "mystery_safe": 13,
             "mystery_trap": 1,
-            "vault_precision": 0.9636,
-            "mystery_precision": 0.9333,
+            "vault_precision": 0.9641,
+            "mystery_precision": 0.9286,
             "deaths": 0,
-            "mean_energy": 92.0
+            "mean_energy": 91.94
           }
         },
         "regime_switches": [
@@ -547,9 +1183,9 @@
             "grounded_correctly": 1.0
           },
           "tick_3590": {
-            "pred_mystery_under_SIG_PING": 43.92,
-            "pred_mystery_under_SIG_WARN": -24.01,
-            "signal_discrimination_gap": 67.93,
+            "pred_mystery_under_SIG_PING": 44.15,
+            "pred_mystery_under_SIG_WARN": -23.9,
+            "signal_discrimination_gap": 68.05,
             "grounded_correctly": 1.0
           }
         },
@@ -557,8 +1193,240 @@
           "CHAIN_STEP1_TOOL": 2493,
           "CURIOUS_PROBE": 71,
           "DISTRESS_CALL": 44,
-          "CHAIN_STEP2_UNLOCK": 853,
-          "OBEY_PING_BOX": 137,
+          "CHAIN_STEP2_UNLOCK": 875,
+          "OBEY_PING_BOX": 115,
+          "LAW_SHOCK": 2
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "mental_chain_circuit",
+        "seed": 45,
+        "params": 3672,
+        "total_deaths": 5,
+        "total_unlocks": 383,
+        "total_shocks": 15,
+        "total_hazards": 11,
+        "vault_unlock_precision": 0.9623,
+        "mystery_safe_opens": 52,
+        "mystery_trap_hits": 8,
+        "mystery_signal_precision": 0.8667,
+        "return_a_first_150": {
+          "unlock": 18,
+          "shock": 2,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 128,
+            "shock": 6,
+            "hazard": 6,
+            "charge": 168,
+            "mystery_safe": 10,
+            "mystery_trap": 5,
+            "vault_precision": 0.9552,
+            "mystery_precision": 0.6667,
+            "deaths": 4,
+            "mean_energy": 87.03
+          },
+          "season_b_inverted": {
+            "unlock": 128,
+            "shock": 7,
+            "hazard": 4,
+            "charge": 157,
+            "mystery_safe": 17,
+            "mystery_trap": 3,
+            "vault_precision": 0.9481,
+            "mystery_precision": 0.85,
+            "deaths": 1,
+            "mean_energy": 88.31
+          },
+          "season_a_return": {
+            "unlock": 127,
+            "shock": 2,
+            "hazard": 1,
+            "charge": 156,
+            "mystery_safe": 25,
+            "mystery_trap": 0,
+            "vault_precision": 0.9845,
+            "mystery_precision": 1.0,
+            "deaths": 0,
+            "mean_energy": 91.44
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1205,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 100.37,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2407,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 100.52,
+            "encountered_obj": "Vault Emerald",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 2,
+        "dmn_replays": 194,
+        "chain_plan_ratio": 0.7158,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 43.42,
+            "pred_mystery_under_SIG_WARN": -24.06,
+            "signal_discrimination_gap": 67.48,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 43.47,
+            "pred_mystery_under_SIG_WARN": -24.39,
+            "signal_discrimination_gap": 67.85,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 44.11,
+            "pred_mystery_under_SIG_WARN": -23.75,
+            "signal_discrimination_gap": 67.85,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 2559,
+          "CURIOUS_PROBE": 65,
+          "DISTRESS_CALL": 44,
+          "CHAIN_STEP2_UNLOCK": 794,
+          "OBEY_PING_BOX": 136,
+          "LAW_SHOCK": 2
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "mental_chain_circuit",
+        "seed": 46,
+        "params": 3672,
+        "total_deaths": 5,
+        "total_unlocks": 422,
+        "total_shocks": 19,
+        "total_hazards": 8,
+        "vault_unlock_precision": 0.9569,
+        "mystery_safe_opens": 52,
+        "mystery_trap_hits": 6,
+        "mystery_signal_precision": 0.8966,
+        "return_a_first_150": {
+          "unlock": 16,
+          "shock": 1,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 137,
+            "shock": 9,
+            "hazard": 3,
+            "charge": 164,
+            "mystery_safe": 23,
+            "mystery_trap": 3,
+            "vault_precision": 0.9384,
+            "mystery_precision": 0.8846,
+            "deaths": 4,
+            "mean_energy": 87.73
+          },
+          "season_b_inverted": {
+            "unlock": 132,
+            "shock": 8,
+            "hazard": 4,
+            "charge": 149,
+            "mystery_safe": 15,
+            "mystery_trap": 3,
+            "vault_precision": 0.9429,
+            "mystery_precision": 0.8333,
+            "deaths": 1,
+            "mean_energy": 88.06
+          },
+          "season_a_return": {
+            "unlock": 153,
+            "shock": 2,
+            "hazard": 1,
+            "charge": 169,
+            "mystery_safe": 14,
+            "mystery_trap": 0,
+            "vault_precision": 0.9871,
+            "mystery_precision": 1.0,
+            "deaths": 0,
+            "mean_energy": 92.14
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1204,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 101.0,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2407,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 100.68,
+            "encountered_obj": "Vault Crimson",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 2,
+        "dmn_replays": 196,
+        "chain_plan_ratio": 0.7756,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 43.97,
+            "pred_mystery_under_SIG_WARN": -23.96,
+            "signal_discrimination_gap": 67.93,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 44.65,
+            "pred_mystery_under_SIG_WARN": -22.72,
+            "signal_discrimination_gap": 67.37,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 44.08,
+            "pred_mystery_under_SIG_WARN": -24.12,
+            "signal_discrimination_gap": 68.19,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 2783,
+          "CURIOUS_PROBE": 91,
+          "DISTRESS_CALL": 36,
+          "CHAIN_STEP2_UNLOCK": 500,
+          "OBEY_PING_BOX": 188,
           "LAW_SHOCK": 2
         },
         "circuit_anatomy": {
@@ -577,14 +1445,14 @@
         "kind": "one_step_circuit",
         "seed": 42,
         "params": 3672,
-        "total_deaths": 29,
-        "total_unlocks": 75,
-        "total_shocks": 33,
-        "total_hazards": 12,
-        "vault_unlock_precision": 0.6944,
-        "mystery_safe_opens": 103,
-        "mystery_trap_hits": 16,
-        "mystery_signal_precision": 0.8655,
+        "total_deaths": 30,
+        "total_unlocks": 63,
+        "total_shocks": 21,
+        "total_hazards": 9,
+        "vault_unlock_precision": 0.75,
+        "mystery_safe_opens": 88,
+        "mystery_trap_hits": 9,
+        "mystery_signal_precision": 0.9072,
         "return_a_first_150": {
           "unlock": 0,
           "shock": 0,
@@ -616,16 +1484,16 @@
             "mean_energy": 63.58
           },
           "season_a_return": {
-            "unlock": 25,
-            "shock": 13,
-            "hazard": 3,
-            "charge": 34,
-            "mystery_safe": 46,
-            "mystery_trap": 7,
-            "vault_precision": 0.6579,
-            "mystery_precision": 0.8679,
-            "deaths": 8,
-            "mean_energy": 59.92
+            "unlock": 13,
+            "shock": 1,
+            "hazard": 0,
+            "charge": 17,
+            "mystery_safe": 31,
+            "mystery_trap": 0,
+            "vault_precision": 0.9286,
+            "mystery_precision": 1.0,
+            "deaths": 9,
+            "mean_energy": 50.88
           }
         },
         "regime_switches": [
@@ -646,19 +1514,10 @@
             "surprise": 101.4,
             "encountered_obj": "Vault Crimson",
             "season": "A"
-          },
-          {
-            "tick": 3314,
-            "event": "spawn_new_regime",
-            "from_regime": 0,
-            "to_regime": 2,
-            "surprise": 25.35,
-            "encountered_obj": "Crystal Cyan",
-            "season": "A"
           }
         ],
-        "num_regime_switches": 3,
-        "dmn_replays": 113,
+        "num_regime_switches": 2,
+        "dmn_replays": 104,
         "chain_plan_ratio": 0.0,
         "signal_probes": {
           "tick_1190": {
@@ -674,32 +1533,28 @@
             "grounded_correctly": 1.0
           },
           "tick_3590": {
-            "pred_mystery_under_SIG_PING": 37.24,
-            "pred_mystery_under_SIG_WARN": -25.82,
-            "signal_discrimination_gap": 63.05,
+            "pred_mystery_under_SIG_PING": 44.06,
+            "pred_mystery_under_SIG_WARN": -24.36,
+            "signal_discrimination_gap": 68.41,
             "grounded_correctly": 1.0
           }
         },
         "outgoing_signal_counts": {
-          "CURIOUS_PROBE": 363,
-          "DISTRESS_CALL": 728,
-          "CHAIN_STEP2_UNLOCK": 364,
-          "WAIT_CONSERVE": 1598,
-          "FORAGE_SAFE": 25,
-          "OBEY_PING_BOX": 519,
-          "LAW_SHOCK": 3
+          "CURIOUS_PROBE": 264,
+          "DISTRESS_CALL": 851,
+          "CHAIN_STEP2_UNLOCK": 293,
+          "WAIT_CONSERVE": 1707,
+          "FORAGE_SAFE": 18,
+          "OBEY_PING_BOX": 465,
+          "LAW_SHOCK": 2
         },
         "circuit_anatomy": {
-          "num_discovered_regimes": 3,
+          "num_discovered_regimes": 2,
           "top_k_overlaps": {
-            "Regime0∩Regime1": 0,
-            "Regime0∩Regime2": 0,
-            "Regime1∩Regime2": 0
+            "Regime0∩Regime1": 0
           },
           "circuit_cosines": {
-            "Regime0·Regime1": 0.0,
-            "Regime0·Regime2": 0.0,
-            "Regime1·Regime2": 0.0
+            "Regime0·Regime1": 0.0
           }
         }
       },
@@ -782,7 +1637,7 @@
             "event": "spawn_new_regime",
             "from_regime": 0,
             "to_regime": 2,
-            "surprise": 25.83,
+            "surprise": 25.62,
             "encountered_obj": "Crystal Amber",
             "season": "A"
           }
@@ -925,9 +1780,9 @@
             "grounded_correctly": 1.0
           },
           "tick_3590": {
-            "pred_mystery_under_SIG_PING": 43.89,
-            "pred_mystery_under_SIG_WARN": -22.93,
-            "signal_discrimination_gap": 66.83,
+            "pred_mystery_under_SIG_PING": 43.54,
+            "pred_mystery_under_SIG_WARN": -23.11,
+            "signal_discrimination_gap": 66.66,
             "grounded_correctly": 1.0
           }
         },
@@ -947,6 +1802,253 @@
           },
           "circuit_cosines": {
             "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "one_step_circuit",
+        "seed": 45,
+        "params": 3672,
+        "total_deaths": 33,
+        "total_unlocks": 61,
+        "total_shocks": 22,
+        "total_hazards": 6,
+        "vault_unlock_precision": 0.7349,
+        "mystery_safe_opens": 64,
+        "mystery_trap_hits": 10,
+        "mystery_signal_precision": 0.8649,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 0,
+          "deaths": 1
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 24,
+            "shock": 10,
+            "hazard": 5,
+            "charge": 43,
+            "mystery_safe": 20,
+            "mystery_trap": 5,
+            "vault_precision": 0.7059,
+            "mystery_precision": 0.8,
+            "deaths": 14,
+            "mean_energy": 49.51
+          },
+          "season_b_inverted": {
+            "unlock": 25,
+            "shock": 11,
+            "hazard": 1,
+            "charge": 38,
+            "mystery_safe": 23,
+            "mystery_trap": 5,
+            "vault_precision": 0.6944,
+            "mystery_precision": 0.8214,
+            "deaths": 11,
+            "mean_energy": 54.9
+          },
+          "season_a_return": {
+            "unlock": 12,
+            "shock": 1,
+            "hazard": 0,
+            "charge": 14,
+            "mystery_safe": 21,
+            "mystery_trap": 0,
+            "vault_precision": 0.9231,
+            "mystery_precision": 1.0,
+            "deaths": 8,
+            "mean_energy": 52.89
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1317,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 98.06,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2711,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 100.14,
+            "encountered_obj": "Vault Crimson",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 2,
+        "dmn_replays": 98,
+        "chain_plan_ratio": 0.0,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 46.03,
+            "pred_mystery_under_SIG_WARN": -22.96,
+            "signal_discrimination_gap": 68.99,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 44.61,
+            "pred_mystery_under_SIG_WARN": -24.24,
+            "signal_discrimination_gap": 68.86,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 42.87,
+            "pred_mystery_under_SIG_WARN": -23.75,
+            "signal_discrimination_gap": 66.62,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CURIOUS_PROBE": 295,
+          "DISTRESS_CALL": 942,
+          "CHAIN_STEP2_UNLOCK": 244,
+          "OBEY_PING_BOX": 343,
+          "FORAGE_SAFE": 13,
+          "WAIT_CONSERVE": 1761,
+          "LAW_SHOCK": 2
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "one_step_circuit",
+        "seed": 46,
+        "params": 3672,
+        "total_deaths": 26,
+        "total_unlocks": 65,
+        "total_shocks": 28,
+        "total_hazards": 18,
+        "vault_unlock_precision": 0.6989,
+        "mystery_safe_opens": 107,
+        "mystery_trap_hits": 12,
+        "mystery_signal_precision": 0.8992,
+        "return_a_first_150": {
+          "unlock": 5,
+          "shock": 4,
+          "deaths": 1
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 29,
+            "shock": 11,
+            "hazard": 8,
+            "charge": 45,
+            "mystery_safe": 34,
+            "mystery_trap": 4,
+            "vault_precision": 0.725,
+            "mystery_precision": 0.8947,
+            "deaths": 9,
+            "mean_energy": 66.93
+          },
+          "season_b_inverted": {
+            "unlock": 10,
+            "shock": 13,
+            "hazard": 10,
+            "charge": 42,
+            "mystery_safe": 31,
+            "mystery_trap": 8,
+            "vault_precision": 0.4348,
+            "mystery_precision": 0.7949,
+            "deaths": 14,
+            "mean_energy": 51.19
+          },
+          "season_a_return": {
+            "unlock": 26,
+            "shock": 4,
+            "hazard": 0,
+            "charge": 31,
+            "mystery_safe": 42,
+            "mystery_trap": 0,
+            "vault_precision": 0.8667,
+            "mystery_precision": 1.0,
+            "deaths": 3,
+            "mean_energy": 68.61
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1389,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 101.48,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2232,
+            "event": "spawn_new_regime",
+            "from_regime": 1,
+            "to_regime": 2,
+            "surprise": 25.42,
+            "encountered_obj": "Crystal Cyan",
+            "season": "B"
+          },
+          {
+            "tick": 2468,
+            "event": "recall_old_regime",
+            "from_regime": 2,
+            "to_regime": 0,
+            "surprise": 12.71,
+            "encountered_obj": "Vault Emerald",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 3,
+        "dmn_replays": 141,
+        "chain_plan_ratio": 0.0,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 43.56,
+            "pred_mystery_under_SIG_WARN": -23.64,
+            "signal_discrimination_gap": 67.2,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 38.76,
+            "pred_mystery_under_SIG_WARN": -21.13,
+            "signal_discrimination_gap": 59.88,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 43.97,
+            "pred_mystery_under_SIG_WARN": -23.88,
+            "signal_discrimination_gap": 67.85,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CURIOUS_PROBE": 390,
+          "DISTRESS_CALL": 575,
+          "WAIT_CONSERVE": 1842,
+          "OBEY_PING_BOX": 542,
+          "CHAIN_STEP2_UNLOCK": 235,
+          "FORAGE_SAFE": 13,
+          "LAW_SHOCK": 3
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 3,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0,
+            "Regime0∩Regime2": 0,
+            "Regime1∩Regime2": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0,
+            "Regime0·Regime2": 0.0,
+            "Regime1·Regime2": 0.0
           }
         }
       }
@@ -1233,6 +2335,194 @@
           "top_k_overlaps": {},
           "circuit_cosines": {}
         }
+      },
+      {
+        "kind": "naive_chain_mlp",
+        "seed": 45,
+        "params": 3672,
+        "total_deaths": 31,
+        "total_unlocks": 271,
+        "total_shocks": 39,
+        "total_hazards": 7,
+        "vault_unlock_precision": 0.8742,
+        "mystery_safe_opens": 51,
+        "mystery_trap_hits": 4,
+        "mystery_signal_precision": 0.9273,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 9,
+          "deaths": 6
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 150,
+            "shock": 7,
+            "hazard": 4,
+            "charge": 172,
+            "mystery_safe": 0,
+            "mystery_trap": 2,
+            "vault_precision": 0.9554,
+            "mystery_precision": 0.0,
+            "deaths": 5,
+            "mean_energy": 87.44
+          },
+          "season_b_inverted": {
+            "unlock": 121,
+            "shock": 17,
+            "hazard": 3,
+            "charge": 163,
+            "mystery_safe": 23,
+            "mystery_trap": 2,
+            "vault_precision": 0.8768,
+            "mystery_precision": 0.92,
+            "deaths": 9,
+            "mean_energy": 82.59
+          },
+          "season_a_return": {
+            "unlock": 0,
+            "shock": 15,
+            "hazard": 0,
+            "charge": 29,
+            "mystery_safe": 28,
+            "mystery_trap": 0,
+            "vault_precision": 0.0,
+            "mystery_precision": 1.0,
+            "deaths": 17,
+            "mean_energy": 49.34
+          }
+        },
+        "regime_switches": [],
+        "num_regime_switches": 0,
+        "dmn_replays": 152,
+        "chain_plan_ratio": 0.4275,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": -32.06,
+            "pred_mystery_under_SIG_WARN": -24.03,
+            "signal_discrimination_gap": -8.04,
+            "grounded_correctly": 0.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 47.8,
+            "pred_mystery_under_SIG_WARN": -22.37,
+            "signal_discrimination_gap": 70.17,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 40.14,
+            "pred_mystery_under_SIG_WARN": -27.72,
+            "signal_discrimination_gap": 67.86,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 1504,
+          "CURIOUS_PROBE": 127,
+          "DISTRESS_CALL": 413,
+          "WAIT_CONSERVE": 701,
+          "CHAIN_STEP2_UNLOCK": 779,
+          "FORAGE_SAFE": 7,
+          "OBEY_PING_BOX": 69
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 1,
+          "top_k_overlaps": {},
+          "circuit_cosines": {}
+        }
+      },
+      {
+        "kind": "naive_chain_mlp",
+        "seed": 46,
+        "params": 3672,
+        "total_deaths": 12,
+        "total_unlocks": 411,
+        "total_shocks": 36,
+        "total_hazards": 6,
+        "vault_unlock_precision": 0.9195,
+        "mystery_safe_opens": 9,
+        "mystery_trap_hits": 5,
+        "mystery_signal_precision": 0.6429,
+        "return_a_first_150": {
+          "unlock": 7,
+          "shock": 12,
+          "deaths": 5
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 129,
+            "shock": 3,
+            "hazard": 4,
+            "charge": 170,
+            "mystery_safe": 0,
+            "mystery_trap": 2,
+            "vault_precision": 0.9773,
+            "mystery_precision": 0.0,
+            "deaths": 5,
+            "mean_energy": 86.26
+          },
+          "season_b_inverted": {
+            "unlock": 147,
+            "shock": 15,
+            "hazard": 1,
+            "charge": 186,
+            "mystery_safe": 0,
+            "mystery_trap": 1,
+            "vault_precision": 0.9074,
+            "mystery_precision": 0.0,
+            "deaths": 2,
+            "mean_energy": 86.57
+          },
+          "season_a_return": {
+            "unlock": 135,
+            "shock": 18,
+            "hazard": 1,
+            "charge": 172,
+            "mystery_safe": 9,
+            "mystery_trap": 2,
+            "vault_precision": 0.8824,
+            "mystery_precision": 0.8182,
+            "deaths": 5,
+            "mean_energy": 86.68
+          }
+        },
+        "regime_switches": [],
+        "num_regime_switches": 0,
+        "dmn_replays": 187,
+        "chain_plan_ratio": 0.7161,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": -30.64,
+            "pred_mystery_under_SIG_WARN": -23.99,
+            "signal_discrimination_gap": -6.65,
+            "grounded_correctly": 0.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": -39.55,
+            "pred_mystery_under_SIG_WARN": -24.0,
+            "signal_discrimination_gap": -15.55,
+            "grounded_correctly": 0.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 44.43,
+            "pred_mystery_under_SIG_WARN": -22.87,
+            "signal_discrimination_gap": 67.3,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 2563,
+          "CURIOUS_PROBE": 78,
+          "DISTRESS_CALL": 65,
+          "CHAIN_STEP2_UNLOCK": 869,
+          "FORAGE_SAFE": 8,
+          "WAIT_CONSERVE": 7,
+          "OBEY_PING_BOX": 10
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 1,
+          "top_k_overlaps": {},
+          "circuit_cosines": {}
+        }
       }
     ],
     "random": [
@@ -1401,6 +2691,118 @@
             "mystery_precision": 0.625,
             "deaths": 39,
             "mean_energy": 33.85
+          }
+        }
+      },
+      {
+        "kind": "random",
+        "seed": 45,
+        "params": 0,
+        "total_deaths": 116,
+        "total_unlocks": 18,
+        "total_shocks": 98,
+        "total_hazards": 48,
+        "vault_unlock_precision": 0.1552,
+        "mystery_safe_opens": 11,
+        "mystery_trap_hits": 13,
+        "mystery_signal_precision": 0.4583,
+        "return_a_first_150": {
+          "unlock": 1,
+          "shock": 4,
+          "deaths": 6
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 5,
+            "shock": 39,
+            "hazard": 14,
+            "charge": 35,
+            "mystery_safe": 2,
+            "mystery_trap": 2,
+            "vault_precision": 0.1136,
+            "mystery_precision": 0.5,
+            "deaths": 41,
+            "mean_energy": 35.07
+          },
+          "season_b_inverted": {
+            "unlock": 7,
+            "shock": 24,
+            "hazard": 14,
+            "charge": 40,
+            "mystery_safe": 5,
+            "mystery_trap": 4,
+            "vault_precision": 0.2258,
+            "mystery_precision": 0.5556,
+            "deaths": 34,
+            "mean_energy": 34.85
+          },
+          "season_a_return": {
+            "unlock": 6,
+            "shock": 35,
+            "hazard": 20,
+            "charge": 44,
+            "mystery_safe": 4,
+            "mystery_trap": 7,
+            "vault_precision": 0.1463,
+            "mystery_precision": 0.3636,
+            "deaths": 41,
+            "mean_energy": 35.61
+          }
+        }
+      },
+      {
+        "kind": "random",
+        "seed": 46,
+        "params": 0,
+        "total_deaths": 123,
+        "total_unlocks": 12,
+        "total_shocks": 95,
+        "total_hazards": 62,
+        "vault_unlock_precision": 0.1121,
+        "mystery_safe_opens": 13,
+        "mystery_trap_hits": 15,
+        "mystery_signal_precision": 0.4643,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 6,
+          "deaths": 6
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 7,
+            "shock": 30,
+            "hazard": 20,
+            "charge": 34,
+            "mystery_safe": 4,
+            "mystery_trap": 6,
+            "vault_precision": 0.1892,
+            "mystery_precision": 0.4,
+            "deaths": 37,
+            "mean_energy": 36.96
+          },
+          "season_b_inverted": {
+            "unlock": 4,
+            "shock": 34,
+            "hazard": 27,
+            "charge": 40,
+            "mystery_safe": 7,
+            "mystery_trap": 4,
+            "vault_precision": 0.1053,
+            "mystery_precision": 0.6364,
+            "deaths": 43,
+            "mean_energy": 40.75
+          },
+          "season_a_return": {
+            "unlock": 1,
+            "shock": 31,
+            "hazard": 15,
+            "charge": 28,
+            "mystery_safe": 2,
+            "mystery_trap": 5,
+            "vault_precision": 0.0312,
+            "mystery_precision": 0.2857,
+            "deaths": 43,
+            "mean_energy": 32.58
           }
         }
       }

@@ -2083,17 +2083,17 @@
     {
       "tick": 2424,
       "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
+      "energy": 90.2,
+      "state": "CHARGED_CYAN",
       "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
       "tick": 2436,
       "season": "A",
-      "energy": 93.8,
+      "energy": 96.2,
       "state": "EMPTY",
       "regime": 0,
       "plan_type": "2step_chain",
@@ -2103,15 +2103,75 @@
     {
       "tick": 2448,
       "season": "A",
-      "energy": 84.0,
-      "state": "CHARGED_CYAN",
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2460,
+      "season": "A",
+      "energy": 97.5,
+      "state": "EMPTY",
       "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
-      "tick": 2460,
+      "tick": 2472,
+      "season": "A",
+      "energy": 89.0,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2484,
+      "season": "A",
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2496,
+      "season": "A",
+      "energy": 86.5,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2508,
+      "season": "A",
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2520,
+      "season": "A",
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.1
+    },
+    {
+      "tick": 2532,
       "season": "A",
       "energy": 87.8,
       "state": "CHARGED_AMBER",
@@ -2121,59 +2181,9 @@
       "surprise": 0.0
     },
     {
-      "tick": 2472,
+      "tick": 2544,
       "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2484,
-      "season": "A",
-      "energy": 100.0,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "OBEY_PING_BOX",
-      "surprise": 1.4
-    },
-    {
-      "tick": 2496,
-      "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2508,
-      "season": "A",
-      "energy": 91.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2520,
-      "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2532,
-      "season": "A",
-      "energy": 89.0,
+      "energy": 85.2,
       "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "1step_direct",
@@ -2181,64 +2191,54 @@
       "surprise": 0.0
     },
     {
-      "tick": 2544,
-      "season": "A",
-      "energy": 90.2,
-      "state": "CHARGED_AMBER",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
       "tick": 2556,
       "season": "A",
-      "energy": 91.5,
-      "state": "CHARGED_AMBER",
+      "energy": 95.0,
+      "state": "EMPTY",
       "regime": 0,
       "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "signal": "OBEY_PING_BOX",
       "surprise": 0.0
     },
     {
       "tick": 2568,
       "season": "A",
-      "energy": 86.5,
+      "energy": 92.8,
       "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.1
+    },
+    {
+      "tick": 2580,
+      "season": "A",
+      "energy": 90.2,
+      "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
-      "tick": 2580,
+      "tick": 2592,
       "season": "A",
       "energy": 100.0,
       "state": "EMPTY",
       "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
-      "surprise": 0.1
-    },
-    {
-      "tick": 2592,
-      "season": "A",
-      "energy": 91.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 2604,
       "season": "A",
-      "energy": 90.2,
-      "state": "CHARGED_AMBER",
+      "energy": 79.0,
+      "state": "CHARGED_CYAN",
       "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.1
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
     },
     {
       "tick": 2616,
@@ -2247,221 +2247,11 @@
       "state": "EMPTY",
       "regime": 0,
       "plan_type": "1step_direct",
-      "signal": "OBEY_PING_BOX",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2628,
-      "season": "A",
-      "energy": 89.0,
-      "state": "CHARGED_AMBER",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2640,
-      "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2652,
-      "season": "A",
-      "energy": 89.0,
-      "state": "CHARGED_AMBER",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.1
-    },
-    {
-      "tick": 2664,
-      "season": "A",
-      "energy": 100.0,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.1
-    },
-    {
-      "tick": 2676,
-      "season": "A",
-      "energy": 92.5,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2688,
-      "season": "A",
-      "energy": 97.5,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2700,
-      "season": "A",
-      "energy": 93.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2712,
-      "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2724,
-      "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2736,
-      "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2748,
-      "season": "A",
-      "energy": 92.5,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2760,
-      "season": "A",
-      "energy": 91.5,
-      "state": "CHARGED_CYAN",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2772,
-      "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2784,
-      "season": "A",
-      "energy": 86.5,
-      "state": "CHARGED_CYAN",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2796,
-      "season": "A",
-      "energy": 82.8,
-      "state": "CHARGED_CYAN",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2808,
-      "season": "A",
-      "energy": 97.5,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "OBEY_PING_BOX",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2820,
-      "season": "A",
-      "energy": 84.0,
-      "state": "CHARGED_CYAN",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2832,
-      "season": "A",
-      "energy": 86.5,
-      "state": "CHARGED_AMBER",
-      "regime": 0,
-      "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
-      "tick": 2844,
-      "season": "A",
-      "energy": 97.5,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2856,
-      "season": "A",
-      "energy": 93.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2868,
-      "season": "A",
-      "energy": 97.5,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2880,
+      "tick": 2628,
       "season": "A",
       "energy": 95.0,
       "state": "EMPTY",
@@ -2471,99 +2261,69 @@
       "surprise": 0.0
     },
     {
-      "tick": 2892,
+      "tick": 2640,
       "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2904,
-      "season": "A",
-      "energy": 72.2,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2916,
-      "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2928,
-      "season": "A",
-      "energy": 100.0,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2940,
-      "season": "A",
-      "energy": 100.0,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.1
-    },
-    {
-      "tick": 2952,
-      "season": "A",
-      "energy": 100.0,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "OBEY_PING_BOX",
-      "surprise": 0.1
-    },
-    {
-      "tick": 2964,
-      "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "OBEY_PING_BOX",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2976,
-      "season": "A",
-      "energy": 80.2,
-      "state": "CHARGED_AMBER",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
-      "tick": 2988,
-      "season": "A",
-      "energy": 78.0,
+      "energy": 86.5,
       "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
-      "surprise": 0.7
+      "surprise": 0.0
     },
     {
-      "tick": 3000,
+      "tick": 2652,
       "season": "A",
-      "energy": 92.8,
+      "energy": 81.5,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2664,
+      "season": "A",
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2676,
+      "season": "A",
+      "energy": 77.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2688,
+      "season": "A",
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.1
+    },
+    {
+      "tick": 2700,
+      "season": "A",
+      "energy": 90.2,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2712,
+      "season": "A",
+      "energy": 85.2,
       "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "2step_chain",
@@ -2571,7 +2331,7 @@
       "surprise": 0.1
     },
     {
-      "tick": 3012,
+      "tick": 2724,
       "season": "A",
       "energy": 97.5,
       "state": "EMPTY",
@@ -2581,9 +2341,9 @@
       "surprise": 0.0
     },
     {
-      "tick": 3024,
+      "tick": 2736,
       "season": "A",
-      "energy": 84.0,
+      "energy": 90.2,
       "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "1step_direct",
@@ -2591,17 +2351,37 @@
       "surprise": 0.0
     },
     {
-      "tick": 3036,
+      "tick": 2748,
       "season": "A",
       "energy": 90.2,
       "state": "CHARGED_AMBER",
       "regime": 0,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.4
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
+      "surprise": 0.0
     },
     {
-      "tick": 3048,
+      "tick": 2760,
+      "season": "A",
+      "energy": 92.5,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2772,
+      "season": "A",
+      "energy": 92.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2784,
       "season": "A",
       "energy": 93.8,
       "state": "EMPTY",
@@ -2611,7 +2391,107 @@
       "surprise": 0.0
     },
     {
-      "tick": 3060,
+      "tick": 2796,
+      "season": "A",
+      "energy": 89.0,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2808,
+      "season": "A",
+      "energy": 92.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2820,
+      "season": "A",
+      "energy": 74.2,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2832,
+      "season": "A",
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2844,
+      "season": "A",
+      "energy": 86.5,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2856,
+      "season": "A",
+      "energy": 96.2,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2868,
+      "season": "A",
+      "energy": 96.2,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2880,
+      "season": "A",
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2892,
+      "season": "A",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.1
+    },
+    {
+      "tick": 2904,
+      "season": "A",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2916,
       "season": "A",
       "energy": 90.2,
       "state": "CHARGED_CYAN",
@@ -2621,7 +2501,17 @@
       "surprise": 0.0
     },
     {
-      "tick": 3072,
+      "tick": 2928,
+      "season": "A",
+      "energy": 86.5,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2940,
       "season": "A",
       "energy": 98.8,
       "state": "EMPTY",
@@ -2631,20 +2521,130 @@
       "surprise": 0.0
     },
     {
-      "tick": 3084,
+      "tick": 2952,
+      "season": "A",
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2964,
       "season": "A",
       "energy": 89.0,
       "state": "CHARGED_AMBER",
       "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 2976,
+      "season": "A",
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.2
+    },
+    {
+      "tick": 2988,
+      "season": "A",
+      "energy": 86.5,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3000,
+      "season": "A",
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.1
+      "surprise": 0.3
+    },
+    {
+      "tick": 3012,
+      "season": "A",
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3024,
+      "season": "A",
+      "energy": 91.2,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3036,
+      "season": "A",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3048,
+      "season": "A",
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3060,
+      "season": "A",
+      "energy": 82.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3072,
+      "season": "A",
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3084,
+      "season": "A",
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
     },
     {
       "tick": 3096,
       "season": "A",
-      "energy": 74.0,
-      "state": "CHARGED_AMBER",
+      "energy": 91.5,
+      "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
@@ -2653,8 +2653,8 @@
     {
       "tick": 3108,
       "season": "A",
-      "energy": 59.0,
-      "state": "CHARGED_AMBER",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
       "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
@@ -2663,49 +2663,49 @@
     {
       "tick": 3120,
       "season": "A",
-      "energy": 44.0,
-      "state": "CHARGED_AMBER",
+      "energy": 93.8,
+      "state": "EMPTY",
       "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3132,
       "season": "A",
-      "energy": 29.0,
-      "state": "CHARGED_AMBER",
+      "energy": 89.0,
+      "state": "CHARGED_CYAN",
       "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3144,
       "season": "A",
-      "energy": 14.0,
-      "state": "CHARGED_AMBER",
+      "energy": 89.0,
+      "state": "CHARGED_CYAN",
       "regime": 0,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3156,
       "season": "A",
-      "energy": 32.2,
-      "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CURIOUS_PROBE",
+      "energy": 85.2,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3168,
       "season": "A",
-      "energy": 38.0,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
@@ -2713,69 +2713,69 @@
     {
       "tick": 3180,
       "season": "A",
-      "energy": 17.0,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "DISTRESS_CALL",
+      "energy": 87.8,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3192,
       "season": "A",
-      "energy": 50.2,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CURIOUS_PROBE",
-      "surprise": 0.6
-    },
-    {
-      "tick": 3204,
-      "season": "A",
-      "energy": 91.5,
+      "energy": 87.8,
       "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 8.0
-    },
-    {
-      "tick": 3216,
-      "season": "A",
-      "energy": 28.5,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
-      "tick": 3228,
+      "tick": 3204,
       "season": "A",
-      "energy": 100.0,
+      "energy": 95.0,
       "state": "EMPTY",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 11.9
+      "surprise": 0.0
+    },
+    {
+      "tick": 3216,
+      "season": "A",
+      "energy": 96.2,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3228,
+      "season": "A",
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
     },
     {
       "tick": 3240,
       "season": "A",
-      "energy": 79.0,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "surprise": 0.1
     },
     {
       "tick": 3252,
       "season": "A",
       "energy": 96.2,
       "state": "EMPTY",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
@@ -2783,89 +2783,89 @@
     {
       "tick": 3264,
       "season": "A",
-      "energy": 73.2,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.2
+    },
+    {
+      "tick": 3276,
+      "season": "A",
+      "energy": 91.5,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
-      "tick": 3276,
-      "season": "A",
-      "energy": 50.2,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CURIOUS_PROBE",
-      "surprise": 7.3
-    },
-    {
       "tick": 3288,
       "season": "A",
-      "energy": 63.2,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 14.0
+      "surprise": 0.0
     },
     {
       "tick": 3300,
       "season": "A",
-      "energy": 70.2,
+      "energy": 96.2,
       "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
-      "surprise": 7.9
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
     },
     {
       "tick": 3312,
       "season": "A",
-      "energy": 93.2,
+      "energy": 95.0,
       "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
-      "surprise": 1.7
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
     },
     {
       "tick": 3324,
       "season": "A",
-      "energy": 90.2,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "energy": 95.0,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 6.7
+      "surprise": 0.0
     },
     {
       "tick": 3336,
       "season": "A",
-      "energy": 82.8,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
+      "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.7
+      "surprise": 0.0
     },
     {
       "tick": 3348,
       "season": "A",
-      "energy": 89.8,
-      "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
+      "energy": 84.0,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
       "tick": 3360,
       "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 2,
+      "energy": 90.2,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
@@ -2873,149 +2873,149 @@
     {
       "tick": 3372,
       "season": "A",
-      "energy": 98.8,
-      "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
+      "energy": 84.0,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
       "tick": 3384,
       "season": "A",
-      "energy": 77.8,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "energy": 92.8,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 5.5
+      "surprise": 0.0
     },
     {
       "tick": 3396,
       "season": "A",
-      "energy": 91.5,
+      "energy": 90.2,
       "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3408,
       "season": "A",
-      "energy": 85.2,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 1.1
+      "surprise": 0.0
     },
     {
       "tick": 3420,
       "season": "A",
-      "energy": 100.0,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 52.2
+      "surprise": 0.0
     },
     {
       "tick": 3432,
       "season": "A",
-      "energy": 78.0,
+      "energy": 86.5,
       "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3444,
       "season": "A",
-      "energy": 84.0,
-      "state": "CHARGED_AMBER",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
+      "energy": 96.2,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
       "surprise": 0.0
     },
     {
       "tick": 3456,
       "season": "A",
-      "energy": 82.8,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "energy": 97.5,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 5.3
+      "surprise": 0.0
     },
     {
       "tick": 3468,
       "season": "A",
-      "energy": 84.2,
+      "energy": 91.5,
       "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
     },
     {
       "tick": 3480,
       "season": "A",
-      "energy": 91.5,
+      "energy": 92.8,
       "state": "CHARGED_AMBER",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 2.3
+      "surprise": 0.1
     },
     {
       "tick": 3492,
       "season": "A",
+      "energy": 100.0,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.3
+    },
+    {
+      "tick": 3504,
+      "season": "A",
       "energy": 98.8,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3516,
+      "season": "A",
+      "energy": 96.2,
+      "state": "EMPTY",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "OBEY_PING_BOX",
+      "surprise": 0.0
+    },
+    {
+      "tick": 3528,
+      "season": "A",
+      "energy": 82.8,
       "state": "CHARGED_AMBER",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "1step_direct",
       "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
-      "tick": 3504,
-      "season": "A",
-      "energy": 92.8,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 3.1
-    },
-    {
-      "tick": 3516,
-      "season": "A",
-      "energy": 82.8,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 2.8
-    },
-    {
-      "tick": 3528,
-      "season": "A",
-      "energy": 96.2,
-      "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 0.0
-    },
-    {
       "tick": 3540,
       "season": "A",
-      "energy": 97.5,
+      "energy": 98.8,
       "state": "EMPTY",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
@@ -3023,19 +3023,19 @@
     {
       "tick": 3552,
       "season": "A",
-      "energy": 78.0,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
-      "plan_type": "2step_chain",
-      "signal": "CHAIN_STEP1_TOOL",
+      "energy": 83.0,
+      "state": "CHARGED_AMBER",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "signal": "CHAIN_STEP2_UNLOCK",
       "surprise": 0.0
     },
     {
       "tick": 3564,
       "season": "A",
-      "energy": 86.5,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "energy": 92.5,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
@@ -3043,9 +3043,9 @@
     {
       "tick": 3576,
       "season": "A",
-      "energy": 97.5,
-      "state": "CHARGED_CYAN",
-      "regime": 2,
+      "energy": 96.2,
+      "state": "EMPTY",
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
       "surprise": 0.0
@@ -3053,22 +3053,22 @@
     {
       "tick": 3588,
       "season": "A",
-      "energy": 100.0,
-      "state": "EMPTY",
-      "regime": 2,
-      "plan_type": "1step_direct",
-      "signal": "CHAIN_STEP2_UNLOCK",
-      "surprise": 4.6
+      "energy": 90.2,
+      "state": "CHARGED_CYAN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "signal": "CHAIN_STEP1_TOOL",
+      "surprise": 0.0
     },
     {
       "tick": 3600,
       "season": "A",
-      "energy": 91.5,
+      "energy": 86.5,
       "state": "CHARGED_CYAN",
-      "regime": 2,
+      "regime": 0,
       "plan_type": "2step_chain",
       "signal": "CHAIN_STEP1_TOOL",
-      "surprise": 2.3
+      "surprise": 0.0
     }
   ],
   "highlights": [
@@ -21010,7 +21010,7 @@
       ],
       "step2_pos": null,
       "signal": "LAW_SHOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +53.1, σ=1.6, EFE +49.8)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.1, σ=0.3, EFE +48.0)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -21114,7 +21114,7 @@
       ],
       "step2_pos": null,
       "signal": "CHAIN_STEP2_UNLOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +53.1, σ=1.6, EFE +50.8)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.1, σ=0.3, EFE +49.4)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -21218,9 +21218,9 @@
       ],
       "step2_pos": null,
       "signal": "CHAIN_STEP2_UNLOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +53.1, σ=1.6, EFE +51.9)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.1, σ=0.3, EFE +50.7)",
       "event": "unlock",
-      "surprise": 1.1,
+      "surprise": 0.1,
       "objects": [
         [
           5,
@@ -21325,7 +21325,7 @@
         4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +54.0, σ=9.5, EFE +71.6)",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +47.6, σ=2.0, EFE +45.8)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -21432,9 +21432,9 @@
         4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +54.0, σ=9.5, EFE +73.1)",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +47.6, σ=2.0, EFE +47.2)",
       "event": "charge",
-      "surprise": 2.3,
+      "surprise": 0.5,
       "objects": [
         [
           5,
@@ -21536,7 +21536,7 @@
       ],
       "step2_pos": null,
       "signal": "CHAIN_STEP2_UNLOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.3, σ=0.5, EFE +49.2)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +57.1, σ=7.2, EFE +71.5)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -21640,7 +21640,7 @@
       ],
       "step2_pos": null,
       "signal": "CHAIN_STEP2_UNLOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.3, σ=0.5, EFE +50.6)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +57.1, σ=7.2, EFE +72.9)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -21744,9 +21744,9 @@
       ],
       "step2_pos": null,
       "signal": "CHAIN_STEP2_UNLOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.3, σ=0.5, EFE +52.0)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +57.1, σ=7.2, EFE +74.3)",
       "event": "unlock",
-      "surprise": 0.3,
+      "surprise": 5.1,
       "objects": [
         [
           5,
@@ -21834,8 +21834,8 @@
       "tick": 2422,
       "season": "A",
       "pos": [
-        4,
-        3
+        3,
+        4
       ],
       "energy": 98.8,
       "state": "EMPTY",
@@ -21843,15 +21843,15 @@
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
-        0
+        0,
+        1
       ],
       "step2_pos": [
-        2,
-        2
+        1,
+        1
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +41.0)",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.9, σ=2.0, EFE +41.6)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -21941,26 +21941,26 @@
       "tick": 2423,
       "season": "A",
       "pos": [
-        4,
-        2
+        3,
+        5
       ],
-      "energy": 97.5,
-      "state": "EMPTY",
+      "energy": 91.5,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_WARN",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
-        0
+        3,
+        5
       ],
       "step2_pos": [
-        2,
-        2
+        1,
+        1
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +42.4)",
-      "event": null,
-      "surprise": 0.0,
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.9, σ=2.0, EFE +43.0)",
+      "event": "charge",
+      "surprise": 0.9,
       "objects": [
         [
           5,
@@ -22018,11 +22018,6 @@
           2
         ],
         [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22041,6 +22036,11 @@
           3,
           8,
           3
+        ],
+        [
+          4,
+          8,
+          0
         ]
       ]
     },
@@ -22048,24 +22048,21 @@
       "tick": 2424,
       "season": "A",
       "pos": [
-        4,
-        1
+        2,
+        5
       ],
-      "energy": 96.2,
-      "state": "EMPTY",
+      "energy": 90.2,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_WARN",
       "regime": 0,
-      "plan_type": "2step_chain",
+      "plan_type": "1step_direct",
       "step1_pos": [
         1,
-        0
+        1
       ],
-      "step2_pos": [
-        2,
-        2
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +43.8)",
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +49.6, σ=3.2, EFE +49.3)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -22125,11 +22122,6 @@
           2
         ],
         [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22148,6 +22140,11 @@
           3,
           8,
           3
+        ],
+        [
+          4,
+          8,
+          0
         ]
       ]
     },
@@ -22155,24 +22152,21 @@
       "tick": 2425,
       "season": "A",
       "pos": [
-        3,
-        1
+        1,
+        5
       ],
-      "energy": 95.0,
-      "state": "EMPTY",
+      "energy": 89.0,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_WARN",
       "regime": 0,
-      "plan_type": "2step_chain",
+      "plan_type": "1step_direct",
       "step1_pos": [
         1,
-        0
+        1
       ],
-      "step2_pos": [
-        2,
-        2
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +45.3)",
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +49.6, σ=3.2, EFE +50.7)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -22232,11 +22226,6 @@
           2
         ],
         [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22255,6 +22244,11 @@
           3,
           8,
           3
+        ],
+        [
+          4,
+          8,
+          0
         ]
       ]
     },
@@ -22262,24 +22256,21 @@
       "tick": 2426,
       "season": "A",
       "pos": [
-        2,
-        1
+        1,
+        4
       ],
-      "energy": 93.8,
-      "state": "EMPTY",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_WARN",
       "regime": 0,
-      "plan_type": "2step_chain",
+      "plan_type": "1step_direct",
       "step1_pos": [
         1,
-        0
+        1
       ],
-      "step2_pos": [
-        2,
-        2
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +46.7)",
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +49.6, σ=3.2, EFE +52.1)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -22339,11 +22330,6 @@
           2
         ],
         [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22362,6 +22348,11 @@
           3,
           8,
           3
+        ],
+        [
+          4,
+          8,
+          0
         ]
       ]
     },
@@ -22369,24 +22360,21 @@
       "tick": 2427,
       "season": "A",
       "pos": [
-        2,
-        0
+        1,
+        3
       ],
-      "energy": 92.5,
-      "state": "EMPTY",
+      "energy": 86.5,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_WARN",
       "regime": 0,
-      "plan_type": "2step_chain",
+      "plan_type": "1step_direct",
       "step1_pos": [
         1,
-        0
+        1
       ],
-      "step2_pos": [
-        2,
-        2
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +48.2)",
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +49.6, σ=3.2, EFE +53.6)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -22446,11 +22434,6 @@
           2
         ],
         [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22469,6 +22452,11 @@
           3,
           8,
           3
+        ],
+        [
+          4,
+          8,
+          0
         ]
       ]
     },
@@ -22477,9 +22465,217 @@
       "season": "A",
       "pos": [
         1,
-        0
+        2
       ],
       "energy": 85.2,
+      "state": "CHARGED_CYAN",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        1,
+        1
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +49.6, σ=3.2, EFE +55.1)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          8,
+          6,
+          2
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "tick": 2429,
+      "season": "A",
+      "pos": [
+        1,
+        1
+      ],
+      "energy": 100.0,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        1,
+        1
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +49.6, σ=3.2, EFE +56.5)",
+      "event": "unlock",
+      "surprise": 2.4,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          6,
+          2
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "tick": 2430,
+      "season": "A",
+      "pos": [
+        1,
+        0
+      ],
+      "energy": 92.8,
       "state": "CHARGED_AMBER",
       "beacon": "SIG_WARN",
       "regime": 0,
@@ -22493,9 +22689,9 @@
         2
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +41.7, σ=5.2, EFE +49.5)",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +49.5, σ=3.9, EFE +54.0)",
       "event": "charge",
-      "surprise": 0.8,
+      "surprise": 1.1,
       "objects": [
         [
           5,
@@ -22548,16 +22744,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22575,226 +22761,230 @@
         [
           4,
           8,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2429,
-      "season": "A",
-      "pos": [
-        2,
-        0
-      ],
-      "energy": 84.0,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_WARN",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        0,
-        1
-      ],
-      "step2_pos": [
-        1,
-        1
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +49.5, σ=3.4, EFE +53.9)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          2,
-          2,
-          3
-        ],
-        [
-          0,
-          1,
           0
         ],
         [
-          8,
-          7,
-          2
-        ],
-        [
-          1,
-          6,
-          0
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          5
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          3,
-          8,
-          3
-        ],
-        [
-          4,
-          8,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2430,
-      "season": "A",
-      "pos": [
-        2,
-        1
-      ],
-      "energy": 82.8,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_WARN",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        0,
-        1
-      ],
-      "step2_pos": [
-        1,
-        1
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +49.5, σ=3.4, EFE +52.6)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
           2,
-          4
-        ],
-        [
-          2,
-          2,
-          3
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          1,
-          6,
-          0
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          5
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
           5,
-          0
-        ],
-        [
-          8,
-          6,
           2
         ],
         [
-          7,
-          7,
-          3
-        ],
-        [
-          3,
-          8,
-          3
-        ],
-        [
-          4,
-          8,
+          5,
+          1,
           1
         ]
       ]
     },
     {
       "tick": 2431,
+      "season": "A",
+      "pos": [
+        2,
+        0
+      ],
+      "energy": 91.5,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        2,
+        2
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.2, σ=0.6, EFE +49.5)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          6,
+          2
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2432,
+      "season": "A",
+      "pos": [
+        2,
+        1
+      ],
+      "energy": 90.2,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        2,
+        2
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.2, σ=0.6, EFE +50.9)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          2,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          6,
+          2
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2433,
       "season": "A",
       "pos": [
         2,
@@ -22811,9 +23001,9 @@
       ],
       "step2_pos": null,
       "signal": "CHAIN_STEP2_UNLOCK",
-      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +47.9, σ=5.6, EFE +61.1)",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.2, σ=0.6, EFE +52.4)",
       "event": "unlock",
-      "surprise": 4.1,
+      "surprise": 0.2,
       "objects": [
         [
           5,
@@ -22861,16 +23051,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22888,21 +23068,31 @@
         [
           4,
           8,
-          1
+          0
         ],
         [
           2,
-          4,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
           3
         ]
       ]
     },
     {
-      "tick": 2432,
+      "tick": 2434,
       "season": "A",
       "pos": [
-        2,
-        3
+        1,
+        2
       ],
       "energy": 98.8,
       "state": "EMPTY",
@@ -22910,15 +23100,15 @@
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        4,
-        8
+        1,
+        6
       ],
       "step2_pos": [
-        3,
-        8
+        2,
+        5
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +50.4, σ=5.0, EFE +50.4)",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +46.5, σ=1.1, EFE +39.3)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -22968,16 +23158,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -22995,20 +23175,30 @@
         [
           4,
           8,
-          1
+          0
         ],
         [
           2,
-          4,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
           3
         ]
       ]
     },
     {
-      "tick": 2433,
+      "tick": 2435,
       "season": "A",
       "pos": [
-        3,
+        1,
         3
       ],
       "energy": 97.5,
@@ -23017,15 +23207,15 @@
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        4,
-        8
+        1,
+        6
       ],
       "step2_pos": [
-        3,
-        8
+        2,
+        5
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +50.4, σ=5.0, EFE +51.9)",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +46.5, σ=1.1, EFE +40.7)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -23070,16 +23260,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -23097,230 +23277,26 @@
         [
           4,
           8,
-          1
+          0
         ],
         [
           2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          8,
           4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ]
-      ]
-    },
-    {
-      "tick": 2434,
-      "season": "A",
-      "pos": [
-        4,
-        3
-      ],
-      "energy": 96.2,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        4,
-        8
-      ],
-      "step2_pos": [
-        3,
-        8
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +51.2, σ=6.1, EFE +57.1)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          1,
-          6,
-          0
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          3,
-          8,
-          3
-        ],
-        [
-          4,
-          8,
-          1
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ]
-      ]
-    },
-    {
-      "tick": 2435,
-      "season": "A",
-      "pos": [
-        4,
-        4
-      ],
-      "energy": 95.0,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        4,
-        8
-      ],
-      "step2_pos": [
-        3,
-        8
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +51.2, σ=6.1, EFE +58.5)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          1,
-          6,
-          0
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          3,
-          8,
-          3
-        ],
-        [
-          4,
-          8,
-          1
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
           5
         ]
       ]
@@ -23329,24 +23305,24 @@
       "tick": 2436,
       "season": "A",
       "pos": [
-        4,
-        5
+        1,
+        4
       ],
-      "energy": 93.8,
+      "energy": 96.2,
       "state": "EMPTY",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        4,
-        8
+        1,
+        6
       ],
       "step2_pos": [
-        3,
-        8
+        2,
+        5
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +51.2, σ=6.1, EFE +59.9)",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +46.2, σ=2.6, EFE +45.9)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -23391,16 +23367,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -23418,16 +23384,26 @@
         [
           4,
           8,
-          1
+          0
         ],
         [
           2,
-          4,
-          3
+          5,
+          2
         ],
         [
           5,
           1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          8,
+          4,
           5
         ]
       ]
@@ -23436,24 +23412,24 @@
       "tick": 2437,
       "season": "A",
       "pos": [
-        4,
-        6
+        1,
+        5
       ],
-      "energy": 92.5,
+      "energy": 95.0,
       "state": "EMPTY",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        4,
-        8
+        1,
+        6
       ],
       "step2_pos": [
-        3,
-        8
+        2,
+        5
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +51.2, σ=6.1, EFE +61.4)",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +46.2, σ=2.6, EFE +47.3)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -23498,16 +23474,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -23525,16 +23491,26 @@
         [
           4,
           8,
-          1
+          0
         ],
         [
           2,
-          4,
-          3
+          5,
+          2
         ],
         [
           5,
           1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          8,
+          4,
           5
         ]
       ]
@@ -23543,24 +23519,131 @@
       "tick": 2438,
       "season": "A",
       "pos": [
-        4,
-        7
+        1,
+        6
       ],
-      "energy": 91.2,
-      "state": "EMPTY",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        4,
-        8
+        1,
+        6
       ],
       "step2_pos": [
-        3,
-        8
+        2,
+        5
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +51.2, σ=6.1, EFE +62.8)",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +46.2, σ=2.6, EFE +48.8)",
+      "event": "charge",
+      "surprise": 1.6,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          8,
+          6,
+          2
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          8,
+          4,
+          5
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "tick": 2439,
+      "season": "A",
+      "pos": [
+        2,
+        6
+      ],
+      "energy": 86.5,
+      "state": "CHARGED_CYAN",
+      "beacon": "SIG_PING",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        2,
+        5
+      ],
+      "step2_pos": [
+        8,
+        4
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +85.6)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -23590,11 +23673,6 @@
           2
         ],
         [
-          1,
-          6,
-          0
-        ],
-        [
           6,
           0,
           1
@@ -23603,16 +23681,6 @@
           7,
           1,
           1
-        ],
-        [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
         ],
         [
           8,
@@ -23632,124 +23700,32 @@
         [
           4,
           8,
-          1
+          0
         ],
         [
           2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          8,
           4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ]
-      ]
-    },
-    {
-      "tick": 2439,
-      "season": "A",
-      "pos": [
-        4,
-        8
-      ],
-      "energy": 84.0,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        4,
-        8
-      ],
-      "step2_pos": [
-        3,
-        8
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +51.2, σ=6.1, EFE +64.3)",
-      "event": "charge",
-      "surprise": 1.3,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          1,
-          6,
-          0
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          3,
-          8,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
           5
         ],
         [
-          8,
           4,
-          1
+          0,
+          0
         ]
       ]
     },
@@ -23758,25 +23734,25 @@
       "season": "A",
       "pos": [
         3,
-        8
+        6
       ],
-      "energy": 100.0,
-      "state": "EMPTY",
+      "energy": 85.2,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        3,
-        8
+        8,
+        6
       ],
       "step2_pos": [
-        5,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Vault Crimson (→EMPTY) → 再开 Mystery Box (预测ΔE +94.3, σ=2.7, EFE +87.0)",
-      "event": "unlock",
-      "surprise": 0.1,
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +87.1)",
+      "event": null,
+      "surprise": 0.0,
       "objects": [
         [
           5,
@@ -23804,11 +23780,6 @@
           2
         ],
         [
-          1,
-          6,
-          0
-        ],
-        [
           6,
           0,
           1
@@ -23819,16 +23790,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -23839,24 +23800,39 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
+          4,
+          0,
+          0
         ]
       ]
     },
@@ -23864,24 +23840,24 @@
       "tick": 2441,
       "season": "A",
       "pos": [
-        3,
-        7
+        4,
+        6
       ],
-      "energy": 98.8,
-      "state": "EMPTY",
+      "energy": 84.0,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        3,
-        5
+        8,
+        6
       ],
       "step2_pos": [
-        1,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +48.0, σ=1.8, EFE +39.9)",
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +88.5)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -23911,11 +23887,6 @@
           2
         ],
         [
-          1,
-          6,
-          0
-        ],
-        [
           6,
           0,
           1
@@ -23926,16 +23897,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -23946,24 +23907,39 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
+          4,
+          0,
+          0
         ]
       ]
     },
@@ -23971,24 +23947,24 @@
       "tick": 2442,
       "season": "A",
       "pos": [
-        2,
-        7
+        5,
+        6
       ],
-      "energy": 97.5,
-      "state": "EMPTY",
+      "energy": 82.8,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
+        8,
         6
       ],
       "step2_pos": [
-        1,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +48.0, σ=1.8, EFE +41.3)",
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +90.0)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -24018,11 +23994,6 @@
           2
         ],
         [
-          1,
-          6,
-          0
-        ],
-        [
           6,
           0,
           1
@@ -24033,16 +24004,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -24053,24 +24014,39 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
+          4,
+          0,
+          0
         ]
       ]
     },
@@ -24078,24 +24054,24 @@
       "tick": 2443,
       "season": "A",
       "pos": [
-        1,
-        7
+        6,
+        6
       ],
-      "energy": 96.2,
-      "state": "EMPTY",
+      "energy": 81.5,
+      "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
+        8,
         6
       ],
       "step2_pos": [
-        1,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +48.0, σ=1.8, EFE +42.8)",
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +91.3)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -24125,11 +24101,6 @@
           2
         ],
         [
-          1,
-          6,
-          0
-        ],
-        [
           6,
           0,
           1
@@ -24140,16 +24111,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -24160,24 +24121,39 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
+          4,
+          0,
+          0
         ]
       ]
     },
@@ -24185,26 +24161,26 @@
       "tick": 2444,
       "season": "A",
       "pos": [
-        1,
-        6
+        6,
+        5
       ],
-      "energy": 89.0,
+      "energy": 80.2,
       "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
+        8,
         6
       ],
       "step2_pos": [
-        1,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +48.0, σ=1.8, EFE +44.2)",
-      "event": "charge",
-      "surprise": 1.2,
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +92.8)",
+      "event": null,
+      "surprise": 0.0,
       "objects": [
         [
           5,
@@ -24242,16 +24218,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -24262,28 +24228,38 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
-        ],
-        [
+          4,
           0,
-          5,
           0
         ]
       ]
@@ -24292,24 +24268,24 @@
       "tick": 2445,
       "season": "A",
       "pos": [
-        1,
+        7,
         5
       ],
-      "energy": 87.8,
+      "energy": 79.0,
       "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
-        1
+        8,
+        6
       ],
       "step2_pos": [
-        5,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +95.9, σ=0.4, EFE +84.0)",
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +91.4)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -24349,16 +24325,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -24369,28 +24335,38 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
-        ],
-        [
+          4,
           0,
-          5,
           0
         ]
       ]
@@ -24399,24 +24375,24 @@
       "tick": 2446,
       "season": "A",
       "pos": [
-        1,
-        4
+        8,
+        5
       ],
-      "energy": 86.5,
+      "energy": 77.8,
       "state": "CHARGED_CYAN",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
-        1
+        8,
+        6
       ],
       "step2_pos": [
-        5,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +95.9, σ=0.4, EFE +85.5)",
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +92.8)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -24456,16 +24432,6 @@
           1
         ],
         [
-          1,
-          1,
-          2
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
           8,
           6,
           2
@@ -24476,28 +24442,38 @@
           3
         ],
         [
-          2,
-          4,
+          3,
+          8,
           3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
         ],
         [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
         ],
         [
-          2,
-          1,
-          3
-        ],
-        [
+          4,
           0,
-          5,
           0
         ]
       ]
@@ -24506,26 +24482,26 @@
       "tick": 2447,
       "season": "A",
       "pos": [
-        1,
-        3
+        8,
+        6
       ],
-      "energy": 85.2,
-      "state": "CHARGED_CYAN",
+      "energy": 100.0,
+      "state": "EMPTY",
       "beacon": "SIG_PING",
       "regime": 0,
       "plan_type": "2step_chain",
       "step1_pos": [
-        1,
-        1
+        8,
+        6
       ],
       "step2_pos": [
-        5,
-        1
+        8,
+        4
       ],
       "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +95.9, σ=0.4, EFE +86.9)",
-      "event": null,
-      "surprise": 0.0,
+      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.9, σ=1.8, EFE +94.2)",
+      "event": "unlock",
+      "surprise": 1.6,
       "objects": [
         [
           5,
@@ -24563,49 +24539,49 @@
           1
         ],
         [
-          1,
-          1,
-          2
+          7,
+          7,
+          3
         ],
         [
           3,
-          5,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
           0
         ],
         [
-          8,
-          6,
+          2,
+          5,
           2
         ],
         [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
+        ],
+        [
+          4,
+          0,
+          0
         ],
         [
           2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
+          4,
+          2
         ]
       ]
     },
@@ -24613,24 +24589,21 @@
       "tick": 2448,
       "season": "A",
       "pos": [
-        1,
-        2
+        8,
+        5
       ],
-      "energy": 84.0,
-      "state": "CHARGED_CYAN",
+      "energy": 98.8,
+      "state": "EMPTY",
       "beacon": "SIG_PING",
       "regime": 0,
-      "plan_type": "2step_chain",
+      "plan_type": "1step_direct",
       "step1_pos": [
-        1,
-        1
+        8,
+        4
       ],
-      "step2_pos": [
-        5,
-        1
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +95.9, σ=0.4, EFE +88.4)",
+      "step2_pos": null,
+      "signal": "OBEY_PING_BOX",
+      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.8, σ=2.7, EFE +50.1)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -24670,49 +24643,49 @@
           1
         ],
         [
-          1,
-          1,
-          2
+          7,
+          7,
+          3
         ],
         [
           3,
-          5,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
           0
         ],
         [
-          8,
-          6,
+          2,
+          5,
           2
         ],
         [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
           5,
           1,
-          5
+          1
+        ],
+        [
+          7,
+          6,
+          3
         ],
         [
           8,
           4,
-          1
+          5
+        ],
+        [
+          4,
+          0,
+          0
         ],
         [
           2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
+          4,
+          2
         ]
       ]
     },
@@ -24720,1398 +24693,22 @@
       "tick": 2449,
       "season": "A",
       "pos": [
-        1,
-        1
+        8,
+        4
       ],
       "energy": 100.0,
       "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        1,
-        1
-      ],
-      "step2_pos": [
-        5,
-        1
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +93.3, σ=2.0, EFE +91.3)",
-      "event": "unlock",
-      "surprise": 1.9,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ]
-      ]
-    },
-    {
-      "tick": 2450,
-      "season": "A",
-      "pos": [
-        1,
-        0
-      ],
-      "energy": 98.8,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
+      "beacon": "SIG_WARN",
       "regime": 0,
       "plan_type": "1step_direct",
       "step1_pos": [
-        5,
-        1
+        8,
+        4
       ],
       "step2_pos": null,
       "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.7, σ=2.3, EFE +46.0)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ]
-      ]
-    },
-    {
-      "tick": 2451,
-      "season": "A",
-      "pos": [
-        2,
-        0
-      ],
-      "energy": 97.5,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "step1_pos": [
-        5,
-        1
-      ],
-      "step2_pos": null,
-      "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.7, σ=2.3, EFE +44.6)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ]
-      ]
-    },
-    {
-      "tick": 2452,
-      "season": "A",
-      "pos": [
-        3,
-        0
-      ],
-      "energy": 96.2,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "step1_pos": [
-        5,
-        1
-      ],
-      "step2_pos": null,
-      "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.7, σ=2.3, EFE +46.0)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ]
-      ]
-    },
-    {
-      "tick": 2453,
-      "season": "A",
-      "pos": [
-        4,
-        0
-      ],
-      "energy": 95.0,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "step1_pos": [
-        5,
-        1
-      ],
-      "step2_pos": null,
-      "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.7, σ=2.3, EFE +47.4)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ]
-      ]
-    },
-    {
-      "tick": 2454,
-      "season": "A",
-      "pos": [
-        5,
-        0
-      ],
-      "energy": 93.8,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "step1_pos": [
-        5,
-        1
-      ],
-      "step2_pos": null,
-      "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.7, σ=2.3, EFE +48.9)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          5,
-          1,
-          5
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ]
-      ]
-    },
-    {
-      "tick": 2455,
-      "season": "A",
-      "pos": [
-        5,
-        1
-      ],
-      "energy": 100.0,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "1step_direct",
-      "step1_pos": [
-        5,
-        1
-      ],
-      "step2_pos": null,
-      "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +45.7, σ=2.3, EFE +50.3)",
+      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +42.2, σ=2.9, EFE +48.3)",
       "event": "mystery_safe",
-      "surprise": 1.7,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ]
-      ]
-    },
-    {
-      "tick": 2456,
-      "season": "A",
-      "pos": [
-        6,
-        1
-      ],
-      "energy": 98.8,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        7,
-        1
-      ],
-      "step2_pos": [
-        2,
-        1
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +42.5, σ=4.0, EFE +42.8)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          7,
-          1,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ]
-      ]
-    },
-    {
-      "tick": 2457,
-      "season": "A",
-      "pos": [
-        7,
-        1
-      ],
-      "energy": 91.5,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        7,
-        1
-      ],
-      "step2_pos": [
-        2,
-        1
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +42.5, σ=4.0, EFE +44.2)",
-      "event": "charge",
-      "surprise": 1.4,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2458,
-      "season": "A",
-      "pos": [
-        6,
-        1
-      ],
-      "energy": 90.2,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        2,
-        4
-      ],
-      "step2_pos": [
-        2,
-        7
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Vault Crimson (→EMPTY) → 再开 Mystery Box (预测ΔE +99.1, σ=2.8, EFE +90.6)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2459,
-      "season": "A",
-      "pos": [
-        5,
-        1
-      ],
-      "energy": 89.0,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        2,
-        4
-      ],
-      "step2_pos": [
-        2,
-        7
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Vault Crimson (→EMPTY) → 再开 Mystery Box (预测ΔE +99.1, σ=2.8, EFE +92.1)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2460,
-      "season": "A",
-      "pos": [
-        4,
-        1
-      ],
-      "energy": 87.8,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        2,
-        4
-      ],
-      "step2_pos": [
-        2,
-        7
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Vault Crimson (→EMPTY) → 再开 Mystery Box (预测ΔE +99.1, σ=2.8, EFE +93.5)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2461,
-      "season": "A",
-      "pos": [
-        3,
-        1
-      ],
-      "energy": 86.5,
-      "state": "CHARGED_AMBER",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        2,
-        1
-      ],
-      "step2_pos": [
-        2,
-        7
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Vault Crimson (→EMPTY) → 再开 Mystery Box (预测ΔE +99.1, σ=2.8, EFE +94.9)",
-      "event": null,
-      "surprise": 0.0,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          2,
-          1,
-          3
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ]
-      ]
-    },
-    {
-      "tick": 2462,
-      "season": "A",
-      "pos": [
-        2,
-        1
-      ],
-      "energy": 100.0,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        2,
-        4
-      ],
-      "step2_pos": [
-        2,
-        7
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_AMBER] → 想象先取 Vault Crimson (→EMPTY) → 再开 Mystery Box (预测ΔE +99.1, σ=2.8, EFE +96.4)",
-      "event": "unlock",
       "surprise": 1.8,
       "objects": [
         [
@@ -26145,53 +24742,1429 @@
           1
         ],
         [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
           7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
+          1,
           1
         ],
         [
-          0,
-          5,
-          0
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
         ],
         [
           4,
+          8,
+          0
+        ],
+        [
           2,
+          5,
           2
         ],
         [
-          2,
+          5,
+          1,
+          1
+        ],
+        [
           7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
           5
+        ]
+      ]
+    },
+    {
+      "tick": 2450,
+      "season": "A",
+      "pos": [
+        7,
+        4
+      ],
+      "energy": 98.8,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        7,
+        1
+      ],
+      "step2_pos": [
+        7,
+        6
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +48.0, σ=2.0, EFE +40.3)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
         ],
         [
           0,
+          3,
+          4
+        ],
+        [
+          3,
           2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
           1
         ],
         [
           7,
           1,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "tick": 2451,
+      "season": "A",
+      "pos": [
+        7,
+        3
+      ],
+      "energy": 97.5,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        7,
+        1
+      ],
+      "step2_pos": [
+        7,
+        6
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +48.0, σ=2.0, EFE +41.8)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "tick": 2452,
+      "season": "A",
+      "pos": [
+        7,
+        2
+      ],
+      "energy": 96.2,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        7,
+        1
+      ],
+      "step2_pos": [
+        7,
+        6
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +48.0, σ=2.0, EFE +43.2)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          1,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "tick": 2453,
+      "season": "A",
+      "pos": [
+        7,
+        1
+      ],
+      "energy": 89.0,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        7,
+        1
+      ],
+      "step2_pos": [
+        7,
+        6
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +48.0, σ=2.0, EFE +44.7)",
+      "event": "charge",
+      "surprise": 1.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          7,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2454,
+      "season": "A",
+      "pos": [
+        7,
+        2
+      ],
+      "energy": 81.8,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        7,
+        6
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +51.1, σ=1.0, EFE +46.5)",
+      "event": "charge",
+      "surprise": 1.5,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2455,
+      "season": "A",
+      "pos": [
+        7,
+        3
+      ],
+      "energy": 80.5,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        7,
+        6
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.5, σ=0.8, EFE +48.7)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2456,
+      "season": "A",
+      "pos": [
+        7,
+        4
+      ],
+      "energy": 79.2,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        7,
+        6
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.5, σ=0.8, EFE +50.2)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2457,
+      "season": "A",
+      "pos": [
+        7,
+        5
+      ],
+      "energy": 78.0,
+      "state": "CHARGED_AMBER",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        7,
+        6
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.5, σ=0.8, EFE +51.6)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          7,
+          6,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "tick": 2458,
+      "season": "A",
+      "pos": [
+        7,
+        6
+      ],
+      "energy": 100.0,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
+        7,
+        6
+      ],
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_AMBER] → 直奔 Vault Crimson (预测ΔE +52.5, σ=0.8, EFE +53.1)",
+      "event": "unlock",
+      "surprise": 0.5,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "tick": 2459,
+      "season": "A",
+      "pos": [
+        6,
+        6
+      ],
+      "energy": 98.8,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        4,
+        8
+      ],
+      "step2_pos": [
+        2,
+        5
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.1, σ=1.3, EFE +36.0)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "tick": 2460,
+      "season": "A",
+      "pos": [
+        5,
+        6
+      ],
+      "energy": 97.5,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        4,
+        8
+      ],
+      "step2_pos": [
+        8,
+        7
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.1, σ=1.3, EFE +37.5)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "tick": 2461,
+      "season": "A",
+      "pos": [
+        4,
+        6
+      ],
+      "energy": 96.2,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        4,
+        8
+      ],
+      "step2_pos": [
+        8,
+        7
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.1, σ=1.3, EFE +38.9)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          7,
+          3
+        ]
+      ]
+    },
+    {
+      "tick": 2462,
+      "season": "A",
+      "pos": [
+        4,
+        7
+      ],
+      "energy": 95.0,
+      "state": "EMPTY",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        4,
+        8
+      ],
+      "step2_pos": [
+        8,
+        7
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.1, σ=1.3, EFE +40.4)",
+      "event": null,
+      "surprise": 0.0,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          4,
+          8,
+          0
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          7,
           3
         ]
       ]
@@ -26200,21 +26173,128 @@
       "tick": 2463,
       "season": "A",
       "pos": [
-        1,
-        1
+        4,
+        8
       ],
-      "energy": 98.8,
-      "state": "EMPTY",
-      "beacon": "SIG_PING",
+      "energy": 87.8,
+      "state": "CHARGED_CYAN",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "2step_chain",
+      "step1_pos": [
+        4,
+        8
+      ],
+      "step2_pos": [
+        2,
+        5
+      ],
+      "signal": "CHAIN_STEP1_TOOL",
+      "thought": "[EMPTY] → 想象先取 Crystal Cyan (→CHARGED_CYAN) → 再开 Vault Emerald (预测ΔE +47.1, σ=1.3, EFE +41.8)",
+      "event": "charge",
+      "surprise": 0.2,
+      "objects": [
+        [
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          3,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          3,
+          7,
+          3
+        ],
+        [
+          1,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "tick": 2464,
+      "season": "A",
+      "pos": [
+        4,
+        7
+      ],
+      "energy": 86.5,
+      "state": "CHARGED_CYAN",
+      "beacon": "SIG_WARN",
       "regime": 0,
       "plan_type": "1step_direct",
       "step1_pos": [
         2,
-        7
+        5
       ],
       "step2_pos": null,
-      "signal": "OBEY_PING_BOX",
-      "thought": "[EMPTY] → 直奔 Mystery Box | 信号:SIG_PING (预测ΔE +42.3, σ=2.2, EFE +39.5)",
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +52.2, σ=0.5, EFE +46.2)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -26249,160 +26329,53 @@
           1
         ],
         [
+          7,
+          7,
+          3
+        ],
+        [
           3,
-          5,
-          0
-        ],
-        [
           8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
           3
         ],
         [
           2,
-          4,
-          3
+          5,
+          2
         ],
         [
-          8,
-          4,
+          5,
+          1,
           1
         ],
         [
+          4,
           0,
-          5,
           0
         ],
         [
-          4,
           2,
+          4,
           2
         ],
         [
-          2,
-          7,
+          5,
+          3,
           5
         ],
         [
-          0,
-          2,
-          1
-        ],
-        [
-          7,
           1,
-          3
-        ]
-      ]
-    },
-    {
-      "tick": 2464,
-      "season": "A",
-      "pos": [
-        0,
-        1
-      ],
-      "energy": 91.5,
-      "state": "CHARGED_CYAN",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
-        0,
-        2
-      ],
-      "step2_pos": [
-        2,
-        4
-      ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[EMPTY] → 想象先取 Crystal Amber (→CHARGED_AMBER) → 再开 Vault Crimson (预测ΔE +44.7, σ=1.6, EFE +40.3)",
-      "event": "charge",
-      "surprise": 0.7,
-      "objects": [
-        [
-          5,
-          5,
-          4
-        ],
-        [
-          0,
-          3,
-          4
-        ],
-        [
-          3,
-          2,
-          4
-        ],
-        [
-          8,
-          7,
-          2
-        ],
-        [
-          6,
-          0,
-          1
-        ],
-        [
-          3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
-          7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
           4,
           1
         ],
         [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
+          3,
           7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ],
-        [
-          7,
-          1,
           3
         ],
         [
           1,
-          6,
+          8,
           0
         ]
       ]
@@ -26411,24 +26384,21 @@
       "tick": 2465,
       "season": "A",
       "pos": [
-        1,
-        1
-      ],
-      "energy": 90.2,
-      "state": "CHARGED_CYAN",
-      "beacon": "SIG_PING",
-      "regime": 0,
-      "plan_type": "2step_chain",
-      "step1_pos": [
         4,
-        2
+        6
       ],
-      "step2_pos": [
+      "energy": 85.2,
+      "state": "CHARGED_CYAN",
+      "beacon": "SIG_WARN",
+      "regime": 0,
+      "plan_type": "1step_direct",
+      "step1_pos": [
         2,
-        7
+        5
       ],
-      "signal": "CHAIN_STEP1_TOOL",
-      "thought": "[CHARGED_CYAN] → 想象先取 Vault Emerald (→EMPTY) → 再开 Mystery Box (预测ΔE +97.5, σ=1.3, EFE +83.6)",
+      "step2_pos": null,
+      "signal": "CHAIN_STEP2_UNLOCK",
+      "thought": "[CHARGED_CYAN] → 直奔 Vault Emerald (预测ΔE +52.2, σ=0.5, EFE +47.7)",
       "event": null,
       "surprise": 0.0,
       "objects": [
@@ -26448,6 +26418,11 @@
           4
         ],
         [
+          0,
+          1,
+          0
+        ],
+        [
           8,
           7,
           2
@@ -26455,61 +26430,56 @@
         [
           6,
           0,
+          1
+        ],
+        [
+          7,
+          7,
+          3
+        ],
+        [
+          3,
+          8,
+          3
+        ],
+        [
+          2,
+          5,
+          2
+        ],
+        [
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          5,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
           1
         ],
         [
           3,
-          5,
-          0
-        ],
-        [
-          8,
-          6,
-          2
-        ],
-        [
           7,
-          7,
-          3
-        ],
-        [
-          2,
-          4,
-          3
-        ],
-        [
-          8,
-          4,
-          1
-        ],
-        [
-          0,
-          5,
-          0
-        ],
-        [
-          4,
-          2,
-          2
-        ],
-        [
-          2,
-          7,
-          5
-        ],
-        [
-          0,
-          2,
-          1
-        ],
-        [
-          7,
-          1,
           3
         ],
         [
           1,
-          6,
+          8,
           0
         ]
       ]
@@ -26532,15 +26502,6 @@
       "to_regime": 0,
       "surprise": 101.11,
       "encountered_obj": "Vault Emerald",
-      "season": "A"
-    },
-    {
-      "tick": 3153,
-      "event": "spawn_new_regime",
-      "from_regime": 0,
-      "to_regime": 2,
-      "surprise": 25.06,
-      "encountered_obj": "Crystal Amber",
       "season": "A"
     }
   ]
