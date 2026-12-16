@@ -1,0 +1,1409 @@
+{
+  "version": "v5.5",
+  "total_ticks": 3600,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "elapsed_seconds": 113.63,
+  "schedule": {
+    "season_a_init": "1..1200 (Cyan->Emerald, Amber->Crimson)",
+    "season_b_inverted": "1201..2400 (Amber->Emerald, Cyan->Crimson)",
+    "season_a_return": "2401..3600 (Cyan->Emerald, Amber->Crimson)",
+    "mystery_signal_law": "SIG_PING -> +44, SIG_WARN -> -24 (zero hardcoded meaning)"
+  },
+  "aggregate_3seeds": {
+    "mental_chain_circuit": {
+      "params": 3672,
+      "total_deaths": {
+        "mean": 7.6667,
+        "std": 3.7712
+      },
+      "season_a_return_deaths": {
+        "mean": 1.0,
+        "std": 1.4142
+      },
+      "total_unlocks": {
+        "mean": 397.3333,
+        "std": 13.7194
+      },
+      "vault_unlock_precision": {
+        "mean": 0.9504,
+        "std": 0.0072
+      },
+      "season_b_vault_precision": {
+        "mean": 0.9467,
+        "std": 0.0088
+      },
+      "season_a_return_vault_precision": {
+        "mean": 0.9635,
+        "std": 0.0107
+      },
+      "mystery_signal_precision": {
+        "mean": 0.8534,
+        "std": 0.0161
+      },
+      "return_a_first150_unlock": {
+        "mean": 17.3333,
+        "std": 1.2472
+      },
+      "return_a_first150_shock": {
+        "mean": 1.3333,
+        "std": 0.4714
+      },
+      "chain_plan_ratio": {
+        "mean": 0.7047,
+        "std": 0.0049
+      },
+      "signal_gap_tick3590": {
+        "mean": 68.1533,
+        "std": 0.2185
+      },
+      "signal_grounded_rate_tick3590": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "one_step_circuit": {
+      "params": 3672,
+      "total_deaths": {
+        "mean": 28.3333,
+        "std": 2.4944
+      },
+      "season_a_return_deaths": {
+        "mean": 10.0,
+        "std": 2.8284
+      },
+      "total_unlocks": {
+        "mean": 55.6667,
+        "std": 16.3571
+      },
+      "vault_unlock_precision": {
+        "mean": 0.6634,
+        "std": 0.0219
+      },
+      "season_b_vault_precision": {
+        "mean": 0.668,
+        "std": 0.042
+      },
+      "season_a_return_vault_precision": {
+        "mean": 0.5624,
+        "std": 0.0686
+      },
+      "mystery_signal_precision": {
+        "mean": 0.8863,
+        "std": 0.0179
+      },
+      "return_a_first150_unlock": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "return_a_first150_shock": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "chain_plan_ratio": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "signal_gap_tick3590": {
+        "mean": 65.5067,
+        "std": 1.7389
+      },
+      "signal_grounded_rate_tick3590": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "naive_chain_mlp": {
+      "params": 3672,
+      "total_deaths": {
+        "mean": 24.3333,
+        "std": 4.1899
+      },
+      "season_a_return_deaths": {
+        "mean": 9.6667,
+        "std": 3.2998
+      },
+      "total_unlocks": {
+        "mean": 210.6667,
+        "std": 60.0685
+      },
+      "vault_unlock_precision": {
+        "mean": 0.8765,
+        "std": 0.035
+      },
+      "season_b_vault_precision": {
+        "mean": 0.5903,
+        "std": 0.4183
+      },
+      "season_a_return_vault_precision": {
+        "mean": 0.1852,
+        "std": 0.1888
+      },
+      "mystery_signal_precision": {
+        "mean": 0.936,
+        "std": 0.0213
+      },
+      "return_a_first150_unlock": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "return_a_first150_shock": {
+        "mean": 3.0,
+        "std": 2.1602
+      },
+      "chain_plan_ratio": {
+        "mean": 0.3779,
+        "std": 0.1053
+      },
+      "signal_gap_tick3590": {
+        "mean": 69.42,
+        "std": 1.0588
+      },
+      "signal_grounded_rate_tick3590": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "random": {
+      "params": 0,
+      "total_deaths": {
+        "mean": 104.0,
+        "std": 4.899
+      },
+      "season_a_return_deaths": {
+        "mean": 38.6667,
+        "std": 2.8674
+      },
+      "total_unlocks": {
+        "mean": 15.0,
+        "std": 2.8284
+      },
+      "vault_unlock_precision": {
+        "mean": 0.1654,
+        "std": 0.0295
+      },
+      "season_b_vault_precision": {
+        "mean": 0.2057,
+        "std": 0.1185
+      },
+      "season_a_return_vault_precision": {
+        "mean": 0.1031,
+        "std": 0.0407
+      },
+      "mystery_signal_precision": {
+        "mean": 0.5539,
+        "std": 0.051
+      },
+      "return_a_first150_unlock": {
+        "mean": 0.3333,
+        "std": 0.4714
+      },
+      "return_a_first150_shock": {
+        "mean": 2.6667,
+        "std": 1.6997
+      }
+    }
+  },
+  "per_seed_runs": {
+    "mental_chain_circuit": [
+      {
+        "kind": "mental_chain_circuit",
+        "seed": 42,
+        "params": 3672,
+        "total_deaths": 13,
+        "total_unlocks": 379,
+        "total_shocks": 24,
+        "total_hazards": 15,
+        "vault_unlock_precision": 0.9404,
+        "mystery_safe_opens": 41,
+        "mystery_trap_hits": 7,
+        "mystery_signal_precision": 0.8542,
+        "return_a_first_150": {
+          "unlock": 16,
+          "shock": 1,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 138,
+            "shock": 10,
+            "hazard": 7,
+            "charge": 162,
+            "mystery_safe": 16,
+            "mystery_trap": 3,
+            "vault_precision": 0.9324,
+            "mystery_precision": 0.8421,
+            "deaths": 5,
+            "mean_energy": 87.76
+          },
+          "season_b_inverted": {
+            "unlock": 126,
+            "shock": 8,
+            "hazard": 3,
+            "charge": 170,
+            "mystery_safe": 0,
+            "mystery_trap": 2,
+            "vault_precision": 0.9403,
+            "mystery_precision": 0.0,
+            "deaths": 5,
+            "mean_energy": 84.05
+          },
+          "season_a_return": {
+            "unlock": 115,
+            "shock": 6,
+            "hazard": 5,
+            "charge": 154,
+            "mystery_safe": 25,
+            "mystery_trap": 2,
+            "vault_precision": 0.9504,
+            "mystery_precision": 0.9259,
+            "deaths": 3,
+            "mean_energy": 84.76
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1206,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 100.99,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2413,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 101.11,
+            "encountered_obj": "Vault Emerald",
+            "season": "A"
+          },
+          {
+            "tick": 3153,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 2,
+            "surprise": 25.06,
+            "encountered_obj": "Crystal Amber",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 3,
+        "dmn_replays": 183,
+        "chain_plan_ratio": 0.7086,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 44.04,
+            "pred_mystery_under_SIG_WARN": -24.01,
+            "signal_discrimination_gap": 68.05,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": -21.14,
+            "pred_mystery_under_SIG_WARN": -21.1,
+            "signal_discrimination_gap": -0.04,
+            "grounded_correctly": 0.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 45.25,
+            "pred_mystery_under_SIG_WARN": -22.83,
+            "signal_discrimination_gap": 68.08,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 2529,
+          "CURIOUS_PROBE": 116,
+          "DISTRESS_CALL": 113,
+          "FORAGE_SAFE": 6,
+          "CHAIN_STEP2_UNLOCK": 731,
+          "OBEY_PING_BOX": 102,
+          "LAW_SHOCK": 3
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 3,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0,
+            "Regime0∩Regime2": 0,
+            "Regime1∩Regime2": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0,
+            "Regime0·Regime2": 0.0,
+            "Regime1·Regime2": 0.0
+          }
+        }
+      },
+      {
+        "kind": "mental_chain_circuit",
+        "seed": 43,
+        "params": 3672,
+        "total_deaths": 5,
+        "total_unlocks": 401,
+        "total_shocks": 18,
+        "total_hazards": 6,
+        "vault_unlock_precision": 0.957,
+        "mystery_safe_opens": 30,
+        "mystery_trap_hits": 6,
+        "mystery_signal_precision": 0.8333,
+        "return_a_first_150": {
+          "unlock": 17,
+          "shock": 1,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 135,
+            "shock": 9,
+            "hazard": 3,
+            "charge": 170,
+            "mystery_safe": 14,
+            "mystery_trap": 2,
+            "vault_precision": 0.9375,
+            "mystery_precision": 0.875,
+            "deaths": 3,
+            "mean_energy": 87.11
+          },
+          "season_b_inverted": {
+            "unlock": 141,
+            "shock": 6,
+            "hazard": 2,
+            "charge": 159,
+            "mystery_safe": 1,
+            "mystery_trap": 3,
+            "vault_precision": 0.9592,
+            "mystery_precision": 0.25,
+            "deaths": 2,
+            "mean_energy": 88.88
+          },
+          "season_a_return": {
+            "unlock": 125,
+            "shock": 3,
+            "hazard": 1,
+            "charge": 157,
+            "mystery_safe": 15,
+            "mystery_trap": 1,
+            "vault_precision": 0.9766,
+            "mystery_precision": 0.9375,
+            "deaths": 0,
+            "mean_energy": 90.18
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1208,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 98.4,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2401,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 101.01,
+            "encountered_obj": "Vault Emerald",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 2,
+        "dmn_replays": 195,
+        "chain_plan_ratio": 0.7078,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 43.66,
+            "pred_mystery_under_SIG_WARN": -23.94,
+            "signal_discrimination_gap": 67.6,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": -18.23,
+            "pred_mystery_under_SIG_WARN": -24.15,
+            "signal_discrimination_gap": 5.92,
+            "grounded_correctly": 0.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 43.66,
+            "pred_mystery_under_SIG_WARN": -24.79,
+            "signal_discrimination_gap": 68.45,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 2534,
+          "CURIOUS_PROBE": 49,
+          "DISTRESS_CALL": 49,
+          "CHAIN_STEP2_UNLOCK": 869,
+          "OBEY_PING_BOX": 97,
+          "LAW_SHOCK": 2
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      },
+      {
+        "kind": "mental_chain_circuit",
+        "seed": 44,
+        "params": 3672,
+        "total_deaths": 5,
+        "total_unlocks": 412,
+        "total_shocks": 20,
+        "total_hazards": 10,
+        "vault_unlock_precision": 0.9537,
+        "mystery_safe_opens": 48,
+        "mystery_trap_hits": 7,
+        "mystery_signal_precision": 0.8727,
+        "return_a_first_150": {
+          "unlock": 19,
+          "shock": 2,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 142,
+            "shock": 7,
+            "hazard": 4,
+            "charge": 165,
+            "mystery_safe": 19,
+            "mystery_trap": 3,
+            "vault_precision": 0.953,
+            "mystery_precision": 0.8636,
+            "deaths": 2,
+            "mean_energy": 89.06
+          },
+          "season_b_inverted": {
+            "unlock": 111,
+            "shock": 7,
+            "hazard": 5,
+            "charge": 147,
+            "mystery_safe": 15,
+            "mystery_trap": 3,
+            "vault_precision": 0.9407,
+            "mystery_precision": 0.8333,
+            "deaths": 3,
+            "mean_energy": 86.48
+          },
+          "season_a_return": {
+            "unlock": 159,
+            "shock": 6,
+            "hazard": 1,
+            "charge": 178,
+            "mystery_safe": 14,
+            "mystery_trap": 1,
+            "vault_precision": 0.9636,
+            "mystery_precision": 0.9333,
+            "deaths": 0,
+            "mean_energy": 92.0
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1208,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 100.97,
+            "encountered_obj": "Vault Crimson",
+            "season": "B"
+          },
+          {
+            "tick": 2409,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 101.01,
+            "encountered_obj": "Vault Emerald",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 2,
+        "dmn_replays": 195,
+        "chain_plan_ratio": 0.6978,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 44.03,
+            "pred_mystery_under_SIG_WARN": -24.08,
+            "signal_discrimination_gap": 68.11,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 43.59,
+            "pred_mystery_under_SIG_WARN": -24.09,
+            "signal_discrimination_gap": 67.68,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 43.92,
+            "pred_mystery_under_SIG_WARN": -24.01,
+            "signal_discrimination_gap": 67.93,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 2493,
+          "CURIOUS_PROBE": 71,
+          "DISTRESS_CALL": 44,
+          "CHAIN_STEP2_UNLOCK": 853,
+          "OBEY_PING_BOX": 137,
+          "LAW_SHOCK": 2
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      }
+    ],
+    "one_step_circuit": [
+      {
+        "kind": "one_step_circuit",
+        "seed": 42,
+        "params": 3672,
+        "total_deaths": 29,
+        "total_unlocks": 75,
+        "total_shocks": 33,
+        "total_hazards": 12,
+        "vault_unlock_precision": 0.6944,
+        "mystery_safe_opens": 103,
+        "mystery_trap_hits": 16,
+        "mystery_signal_precision": 0.8655,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 0,
+          "deaths": 2
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 18,
+            "shock": 7,
+            "hazard": 5,
+            "charge": 32,
+            "mystery_safe": 24,
+            "mystery_trap": 6,
+            "vault_precision": 0.72,
+            "mystery_precision": 0.8,
+            "deaths": 13,
+            "mean_energy": 49.56
+          },
+          "season_b_inverted": {
+            "unlock": 32,
+            "shock": 13,
+            "hazard": 4,
+            "charge": 43,
+            "mystery_safe": 33,
+            "mystery_trap": 3,
+            "vault_precision": 0.7111,
+            "mystery_precision": 0.9167,
+            "deaths": 8,
+            "mean_energy": 63.58
+          },
+          "season_a_return": {
+            "unlock": 25,
+            "shock": 13,
+            "hazard": 3,
+            "charge": 34,
+            "mystery_safe": 46,
+            "mystery_trap": 7,
+            "vault_precision": 0.6579,
+            "mystery_precision": 0.8679,
+            "deaths": 8,
+            "mean_energy": 59.92
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1405,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 102.02,
+            "encountered_obj": "Vault Crimson",
+            "season": "B"
+          },
+          {
+            "tick": 2788,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 101.4,
+            "encountered_obj": "Vault Crimson",
+            "season": "A"
+          },
+          {
+            "tick": 3314,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 2,
+            "surprise": 25.35,
+            "encountered_obj": "Crystal Cyan",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 3,
+        "dmn_replays": 113,
+        "chain_plan_ratio": 0.0,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 44.01,
+            "pred_mystery_under_SIG_WARN": -24.17,
+            "signal_discrimination_gap": 68.19,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 44.83,
+            "pred_mystery_under_SIG_WARN": -24.53,
+            "signal_discrimination_gap": 69.36,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 37.24,
+            "pred_mystery_under_SIG_WARN": -25.82,
+            "signal_discrimination_gap": 63.05,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CURIOUS_PROBE": 363,
+          "DISTRESS_CALL": 728,
+          "CHAIN_STEP2_UNLOCK": 364,
+          "WAIT_CONSERVE": 1598,
+          "FORAGE_SAFE": 25,
+          "OBEY_PING_BOX": 519,
+          "LAW_SHOCK": 3
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 3,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0,
+            "Regime0∩Regime2": 0,
+            "Regime1∩Regime2": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0,
+            "Regime0·Regime2": 0.0,
+            "Regime1·Regime2": 0.0
+          }
+        }
+      },
+      {
+        "kind": "one_step_circuit",
+        "seed": 43,
+        "params": 3672,
+        "total_deaths": 31,
+        "total_unlocks": 57,
+        "total_shocks": 31,
+        "total_hazards": 11,
+        "vault_unlock_precision": 0.6477,
+        "mystery_safe_opens": 100,
+        "mystery_trap_hits": 10,
+        "mystery_signal_precision": 0.9091,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 0,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 26,
+            "shock": 9,
+            "hazard": 3,
+            "charge": 35,
+            "mystery_safe": 28,
+            "mystery_trap": 3,
+            "vault_precision": 0.7429,
+            "mystery_precision": 0.9032,
+            "deaths": 9,
+            "mean_energy": 57.77
+          },
+          "season_b_inverted": {
+            "unlock": 22,
+            "shock": 14,
+            "hazard": 5,
+            "charge": 29,
+            "mystery_safe": 43,
+            "mystery_trap": 4,
+            "vault_precision": 0.6111,
+            "mystery_precision": 0.9149,
+            "deaths": 8,
+            "mean_energy": 62.47
+          },
+          "season_a_return": {
+            "unlock": 9,
+            "shock": 8,
+            "hazard": 3,
+            "charge": 19,
+            "mystery_safe": 29,
+            "mystery_trap": 3,
+            "vault_precision": 0.5294,
+            "mystery_precision": 0.9062,
+            "deaths": 14,
+            "mean_energy": 49.46
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1212,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 101.45,
+            "encountered_obj": "Vault Emerald",
+            "season": "B"
+          },
+          {
+            "tick": 2747,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 100.31,
+            "encountered_obj": "Vault Crimson",
+            "season": "A"
+          },
+          {
+            "tick": 3268,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 2,
+            "surprise": 25.83,
+            "encountered_obj": "Crystal Amber",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 3,
+        "dmn_replays": 113,
+        "chain_plan_ratio": 0.0,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 41.94,
+            "pred_mystery_under_SIG_WARN": -23.24,
+            "signal_discrimination_gap": 65.19,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 43.62,
+            "pred_mystery_under_SIG_WARN": -23.37,
+            "signal_discrimination_gap": 66.99,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 43.55,
+            "pred_mystery_under_SIG_WARN": -23.09,
+            "signal_discrimination_gap": 66.64,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CURIOUS_PROBE": 237,
+          "DISTRESS_CALL": 807,
+          "CHAIN_STEP2_UNLOCK": 232,
+          "FORAGE_SAFE": 17,
+          "WAIT_CONSERVE": 1771,
+          "OBEY_PING_BOX": 533,
+          "LAW_SHOCK": 3
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 3,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0,
+            "Regime0∩Regime2": 0,
+            "Regime1∩Regime2": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0,
+            "Regime0·Regime2": 0.0,
+            "Regime1·Regime2": 0.0
+          }
+        }
+      },
+      {
+        "kind": "one_step_circuit",
+        "seed": 44,
+        "params": 3672,
+        "total_deaths": 25,
+        "total_unlocks": 35,
+        "total_shocks": 19,
+        "total_hazards": 4,
+        "vault_unlock_precision": 0.6481,
+        "mystery_safe_opens": 107,
+        "mystery_trap_hits": 14,
+        "mystery_signal_precision": 0.8843,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 0,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 19,
+            "shock": 11,
+            "hazard": 4,
+            "charge": 31,
+            "mystery_safe": 38,
+            "mystery_trap": 11,
+            "vault_precision": 0.6333,
+            "mystery_precision": 0.7755,
+            "deaths": 11,
+            "mean_energy": 58.28
+          },
+          "season_b_inverted": {
+            "unlock": 15,
+            "shock": 7,
+            "hazard": 0,
+            "charge": 34,
+            "mystery_safe": 36,
+            "mystery_trap": 3,
+            "vault_precision": 0.6818,
+            "mystery_precision": 0.9231,
+            "deaths": 6,
+            "mean_energy": 58.26
+          },
+          "season_a_return": {
+            "unlock": 1,
+            "shock": 1,
+            "hazard": 0,
+            "charge": 8,
+            "mystery_safe": 33,
+            "mystery_trap": 0,
+            "vault_precision": 0.5,
+            "mystery_precision": 1.0,
+            "deaths": 8,
+            "mean_energy": 51.59
+          }
+        },
+        "regime_switches": [
+          {
+            "tick": 1491,
+            "event": "spawn_new_regime",
+            "from_regime": 0,
+            "to_regime": 1,
+            "surprise": 100.86,
+            "encountered_obj": "Vault Crimson",
+            "season": "B"
+          },
+          {
+            "tick": 3178,
+            "event": "recall_old_regime",
+            "from_regime": 1,
+            "to_regime": 0,
+            "surprise": 101.03,
+            "encountered_obj": "Vault Emerald",
+            "season": "A"
+          }
+        ],
+        "num_regime_switches": 2,
+        "dmn_replays": 109,
+        "chain_plan_ratio": 0.0,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 42.84,
+            "pred_mystery_under_SIG_WARN": -22.21,
+            "signal_discrimination_gap": 65.05,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 44.26,
+            "pred_mystery_under_SIG_WARN": -24.39,
+            "signal_discrimination_gap": 68.65,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 43.89,
+            "pred_mystery_under_SIG_WARN": -22.93,
+            "signal_discrimination_gap": 66.83,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CURIOUS_PROBE": 269,
+          "DISTRESS_CALL": 752,
+          "CHAIN_STEP2_UNLOCK": 333,
+          "WAIT_CONSERVE": 1822,
+          "OBEY_PING_BOX": 421,
+          "LAW_SHOCK": 2,
+          "FORAGE_SAFE": 1
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 2,
+          "top_k_overlaps": {
+            "Regime0∩Regime1": 0
+          },
+          "circuit_cosines": {
+            "Regime0·Regime1": 0.0
+          }
+        }
+      }
+    ],
+    "naive_chain_mlp": [
+      {
+        "kind": "naive_chain_mlp",
+        "seed": 42,
+        "params": 3672,
+        "total_deaths": 30,
+        "total_unlocks": 126,
+        "total_shocks": 26,
+        "total_hazards": 4,
+        "vault_unlock_precision": 0.8289,
+        "mystery_safe_opens": 90,
+        "mystery_trap_hits": 4,
+        "mystery_signal_precision": 0.9574,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 0,
+          "deaths": 0
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 126,
+            "shock": 11,
+            "hazard": 4,
+            "charge": 164,
+            "mystery_safe": 19,
+            "mystery_trap": 3,
+            "vault_precision": 0.9197,
+            "mystery_precision": 0.8636,
+            "deaths": 5,
+            "mean_energy": 85.21
+          },
+          "season_b_inverted": {
+            "unlock": 0,
+            "shock": 14,
+            "hazard": 0,
+            "charge": 38,
+            "mystery_safe": 29,
+            "mystery_trap": 1,
+            "vault_precision": 0.0,
+            "mystery_precision": 0.9667,
+            "deaths": 19,
+            "mean_energy": 47.64
+          },
+          "season_a_return": {
+            "unlock": 0,
+            "shock": 1,
+            "hazard": 0,
+            "charge": 9,
+            "mystery_safe": 42,
+            "mystery_trap": 0,
+            "vault_precision": 0.0,
+            "mystery_precision": 1.0,
+            "deaths": 6,
+            "mean_energy": 59.49
+          }
+        },
+        "regime_switches": [],
+        "num_regime_switches": 0,
+        "dmn_replays": 131,
+        "chain_plan_ratio": 0.2467,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 44.21,
+            "pred_mystery_under_SIG_WARN": -23.69,
+            "signal_discrimination_gap": 67.9,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 41.07,
+            "pred_mystery_under_SIG_WARN": -25.7,
+            "signal_discrimination_gap": 66.77,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 45.3,
+            "pred_mystery_under_SIG_WARN": -24.37,
+            "signal_discrimination_gap": 69.66,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 848,
+          "CURIOUS_PROBE": 75,
+          "DISTRESS_CALL": 564,
+          "FORAGE_SAFE": 15,
+          "CHAIN_STEP2_UNLOCK": 594,
+          "OBEY_PING_BOX": 150,
+          "WAIT_CONSERVE": 1354
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 1,
+          "top_k_overlaps": {},
+          "circuit_cosines": {}
+        }
+      },
+      {
+        "kind": "naive_chain_mlp",
+        "seed": 43,
+        "params": 3672,
+        "total_deaths": 20,
+        "total_unlocks": 247,
+        "total_shocks": 31,
+        "total_hazards": 6,
+        "vault_unlock_precision": 0.8885,
+        "mystery_safe_opens": 67,
+        "mystery_trap_hits": 4,
+        "mystery_signal_precision": 0.9437,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 4,
+          "deaths": 4
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 139,
+            "shock": 8,
+            "hazard": 5,
+            "charge": 174,
+            "mystery_safe": 20,
+            "mystery_trap": 2,
+            "vault_precision": 0.9456,
+            "mystery_precision": 0.9091,
+            "deaths": 4,
+            "mean_energy": 84.98
+          },
+          "season_b_inverted": {
+            "unlock": 104,
+            "shock": 18,
+            "hazard": 0,
+            "charge": 146,
+            "mystery_safe": 15,
+            "mystery_trap": 2,
+            "vault_precision": 0.8525,
+            "mystery_precision": 0.8824,
+            "deaths": 7,
+            "mean_energy": 82.88
+          },
+          "season_a_return": {
+            "unlock": 4,
+            "shock": 5,
+            "hazard": 1,
+            "charge": 17,
+            "mystery_safe": 32,
+            "mystery_trap": 0,
+            "vault_precision": 0.4444,
+            "mystery_precision": 1.0,
+            "deaths": 9,
+            "mean_energy": 52.21
+          }
+        },
+        "regime_switches": [],
+        "num_regime_switches": 0,
+        "dmn_replays": 152,
+        "chain_plan_ratio": 0.3825,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": 44.09,
+            "pred_mystery_under_SIG_WARN": -24.13,
+            "signal_discrimination_gap": 68.22,
+            "grounded_correctly": 1.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 39.59,
+            "pred_mystery_under_SIG_WARN": -25.12,
+            "signal_discrimination_gap": 64.71,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 48.53,
+            "pred_mystery_under_SIG_WARN": -22.04,
+            "signal_discrimination_gap": 70.58,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 1341,
+          "CURIOUS_PROBE": 126,
+          "DISTRESS_CALL": 362,
+          "FORAGE_SAFE": 16,
+          "CHAIN_STEP2_UNLOCK": 830,
+          "OBEY_PING_BOX": 156,
+          "WAIT_CONSERVE": 769
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 1,
+          "top_k_overlaps": {},
+          "circuit_cosines": {}
+        }
+      },
+      {
+        "kind": "naive_chain_mlp",
+        "seed": 44,
+        "params": 3672,
+        "total_deaths": 23,
+        "total_unlocks": 259,
+        "total_shocks": 25,
+        "total_hazards": 6,
+        "vault_unlock_precision": 0.912,
+        "mystery_safe_opens": 39,
+        "mystery_trap_hits": 4,
+        "mystery_signal_precision": 0.907,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 5,
+          "deaths": 3
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 134,
+            "shock": 6,
+            "hazard": 4,
+            "charge": 162,
+            "mystery_safe": 0,
+            "mystery_trap": 2,
+            "vault_precision": 0.9571,
+            "mystery_precision": 0.0,
+            "deaths": 4,
+            "mean_energy": 87.98
+          },
+          "season_b_inverted": {
+            "unlock": 124,
+            "shock": 11,
+            "hazard": 2,
+            "charge": 157,
+            "mystery_safe": 17,
+            "mystery_trap": 2,
+            "vault_precision": 0.9185,
+            "mystery_precision": 0.8947,
+            "deaths": 5,
+            "mean_energy": 87.33
+          },
+          "season_a_return": {
+            "unlock": 1,
+            "shock": 8,
+            "hazard": 0,
+            "charge": 9,
+            "mystery_safe": 22,
+            "mystery_trap": 0,
+            "vault_precision": 0.1111,
+            "mystery_precision": 1.0,
+            "deaths": 14,
+            "mean_energy": 45.17
+          }
+        },
+        "regime_switches": [],
+        "num_regime_switches": 0,
+        "dmn_replays": 151,
+        "chain_plan_ratio": 0.5044,
+        "signal_probes": {
+          "tick_1190": {
+            "pred_mystery_under_SIG_PING": -23.42,
+            "pred_mystery_under_SIG_WARN": -24.0,
+            "signal_discrimination_gap": 0.58,
+            "grounded_correctly": 0.0
+          },
+          "tick_2390": {
+            "pred_mystery_under_SIG_PING": 42.73,
+            "pred_mystery_under_SIG_WARN": -24.42,
+            "signal_discrimination_gap": 67.14,
+            "grounded_correctly": 1.0
+          },
+          "tick_3590": {
+            "pred_mystery_under_SIG_PING": 44.62,
+            "pred_mystery_under_SIG_WARN": -23.4,
+            "signal_discrimination_gap": 68.02,
+            "grounded_correctly": 1.0
+          }
+        },
+        "outgoing_signal_counts": {
+          "CHAIN_STEP1_TOOL": 1783,
+          "CURIOUS_PROBE": 85,
+          "DISTRESS_CALL": 456,
+          "CHAIN_STEP2_UNLOCK": 527,
+          "FORAGE_SAFE": 8,
+          "WAIT_CONSERVE": 655,
+          "OBEY_PING_BOX": 86
+        },
+        "circuit_anatomy": {
+          "num_discovered_regimes": 1,
+          "top_k_overlaps": {},
+          "circuit_cosines": {}
+        }
+      }
+    ],
+    "random": [
+      {
+        "kind": "random",
+        "seed": 42,
+        "params": 0,
+        "total_deaths": 104,
+        "total_unlocks": 11,
+        "total_shocks": 75,
+        "total_hazards": 36,
+        "vault_unlock_precision": 0.1279,
+        "mystery_safe_opens": 14,
+        "mystery_trap_hits": 15,
+        "mystery_signal_precision": 0.4828,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 1,
+          "deaths": 5
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 8,
+            "shock": 22,
+            "hazard": 12,
+            "charge": 45,
+            "mystery_safe": 6,
+            "mystery_trap": 7,
+            "vault_precision": 0.2667,
+            "mystery_precision": 0.4615,
+            "deaths": 31,
+            "mean_energy": 39.02
+          },
+          "season_b_inverted": {
+            "unlock": 1,
+            "shock": 22,
+            "hazard": 9,
+            "charge": 15,
+            "mystery_safe": 7,
+            "mystery_trap": 5,
+            "vault_precision": 0.0435,
+            "mystery_precision": 0.5833,
+            "deaths": 31,
+            "mean_energy": 35.84
+          },
+          "season_a_return": {
+            "unlock": 2,
+            "shock": 31,
+            "hazard": 15,
+            "charge": 30,
+            "mystery_safe": 1,
+            "mystery_trap": 3,
+            "vault_precision": 0.0606,
+            "mystery_precision": 0.25,
+            "deaths": 42,
+            "mean_energy": 34.26
+          }
+        }
+      },
+      {
+        "kind": "random",
+        "seed": 43,
+        "params": 0,
+        "total_deaths": 98,
+        "total_unlocks": 17,
+        "total_shocks": 68,
+        "total_hazards": 37,
+        "vault_unlock_precision": 0.2,
+        "mystery_safe_opens": 11,
+        "mystery_trap_hits": 8,
+        "mystery_signal_precision": 0.5789,
+        "return_a_first_150": {
+          "unlock": 1,
+          "shock": 2,
+          "deaths": 3
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 5,
+            "shock": 18,
+            "hazard": 15,
+            "charge": 19,
+            "mystery_safe": 0,
+            "mystery_trap": 5,
+            "vault_precision": 0.2174,
+            "mystery_precision": 0.0,
+            "deaths": 34,
+            "mean_energy": 33.71
+          },
+          "season_b_inverted": {
+            "unlock": 6,
+            "shock": 18,
+            "hazard": 9,
+            "charge": 40,
+            "mystery_safe": 6,
+            "mystery_trap": 1,
+            "vault_precision": 0.25,
+            "mystery_precision": 0.8571,
+            "deaths": 29,
+            "mean_energy": 37.6
+          },
+          "season_a_return": {
+            "unlock": 6,
+            "shock": 32,
+            "hazard": 13,
+            "charge": 37,
+            "mystery_safe": 5,
+            "mystery_trap": 2,
+            "vault_precision": 0.1579,
+            "mystery_precision": 0.7143,
+            "deaths": 35,
+            "mean_energy": 35.34
+          }
+        }
+      },
+      {
+        "kind": "random",
+        "seed": 44,
+        "params": 0,
+        "total_deaths": 110,
+        "total_unlocks": 17,
+        "total_shocks": 84,
+        "total_hazards": 44,
+        "vault_unlock_precision": 0.1683,
+        "mystery_safe_opens": 12,
+        "mystery_trap_hits": 8,
+        "mystery_signal_precision": 0.6,
+        "return_a_first_150": {
+          "unlock": 0,
+          "shock": 5,
+          "deaths": 6
+        },
+        "phases": {
+          "season_a_init": {
+            "unlock": 3,
+            "shock": 31,
+            "hazard": 11,
+            "charge": 36,
+            "mystery_safe": 2,
+            "mystery_trap": 1,
+            "vault_precision": 0.0882,
+            "mystery_precision": 0.6667,
+            "deaths": 38,
+            "mean_energy": 35.65
+          },
+          "season_b_inverted": {
+            "unlock": 11,
+            "shock": 23,
+            "hazard": 20,
+            "charge": 46,
+            "mystery_safe": 5,
+            "mystery_trap": 4,
+            "vault_precision": 0.3235,
+            "mystery_precision": 0.5556,
+            "deaths": 33,
+            "mean_energy": 40.31
+          },
+          "season_a_return": {
+            "unlock": 3,
+            "shock": 30,
+            "hazard": 13,
+            "charge": 31,
+            "mystery_safe": 5,
+            "mystery_trap": 3,
+            "vault_precision": 0.0909,
+            "mystery_precision": 0.625,
+            "deaths": 39,
+            "mean_energy": 33.85
+          }
+        }
+      }
+    ]
+  }
+}
