@@ -1,0 +1,235 @@
+{
+  "params": 949627,
+  "vocab_size": 684,
+  "train_seconds": 496.42,
+  "history": [
+    {
+      "epoch": 1,
+      "train_lm": 5.4944,
+      "val_lm": 5.0318,
+      "val_p_acc": 0.55
+    },
+    {
+      "epoch": 2,
+      "train_lm": 4.7575,
+      "val_lm": 4.355,
+      "val_p_acc": 0.41
+    },
+    {
+      "epoch": 4,
+      "train_lm": 2.1639,
+      "val_lm": 1.7529,
+      "val_p_acc": 0.535
+    },
+    {
+      "epoch": 6,
+      "train_lm": 0.3743,
+      "val_lm": 0.5605,
+      "val_p_acc": 0.625
+    },
+    {
+      "epoch": 8,
+      "train_lm": 0.0819,
+      "val_lm": 0.3928,
+      "val_p_acc": 0.56
+    },
+    {
+      "epoch": 10,
+      "train_lm": 0.0518,
+      "val_lm": 0.3561,
+      "val_p_acc": 0.66
+    },
+    {
+      "epoch": 12,
+      "train_lm": 0.0436,
+      "val_lm": 0.3544,
+      "val_p_acc": 0.665
+    }
+  ],
+  "test_router": {
+    "lm_loss": 0.331,
+    "persona_acc": 0.69
+  },
+  "capabilities": {
+    "by_category": {
+      "direct": {
+        "count": 16,
+        "autonomous_persona_acc": 0.375,
+        "think_persona_match": 0.3125,
+        "mean_mood_inertia_alpha": 0.527
+      },
+      "sarcasm": {
+        "count": 16,
+        "autonomous_persona_acc": 0.5625,
+        "think_persona_match": 0.5625,
+        "mean_mood_inertia_alpha": 0.0708
+      },
+      "conflict_mem": {
+        "count": 16,
+        "autonomous_persona_acc": 0.9375,
+        "think_persona_match": 0.875,
+        "mean_mood_inertia_alpha": 0.3228,
+        "conflict_tradeoff_recall": 1.0
+      },
+      "mood_ambiguous": {
+        "count": 16,
+        "autonomous_persona_acc": 0.75,
+        "think_persona_match": 0.75,
+        "mean_mood_inertia_alpha": 0.6341
+      }
+    },
+    "qualitative_examples": {
+      "direct": {
+        "expected_persona": "欢快共鸣",
+        "prev_mood": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "user_text": "来报个大喜讯！苦熬好久的目标今天终于达成了",
+        "memory_text": "无",
+        "autonomous_persona_id": 3,
+        "autonomous_persona": "冷静立界",
+        "autonomous_probs": {
+          "共情安抚": 0.1833,
+          "理性剖析": 0.0639,
+          "欢快共鸣": 0.3123,
+          "冷静立界": 0.4406
+        },
+        "active_persona": "冷静立界",
+        "mood_inertia_alpha": 0.9099,
+        "next_mood": [
+          0.2033,
+          0.1197,
+          0.2936,
+          0.3834
+        ],
+        "steered": false,
+        "think_text": "线索:中性|人格:冷静立界|记忆:无|策略:核实权责边界避免被动承担风险",
+        "reply_text": "先确认变动的原因和责任归属，不要盲目全盘接手；先把底线和分工讲清楚再行动。",
+        "raw_generated": "线索:中性|人格:冷静立界|记忆:无|策略:核实权责边界避免被动承担风险</THINK><REPLY>先确认变动的原因和责任归属，不要盲目全盘接手；先把底线和分工讲清楚再行动。</REPLY>"
+      },
+      "sarcasm": {
+        "expected_persona": "共情安抚",
+        "prev_mood": [
+          0.183,
+          0.183,
+          0.45,
+          0.183
+        ],
+        "user_text": "哇真是好消息呢，我又顺利熬通宵做的方案全废了，哈哈完全没事",
+        "memory_text": "无",
+        "autonomous_persona_id": 3,
+        "autonomous_persona": "冷静立界",
+        "autonomous_probs": {
+          "共情安抚": 0.0,
+          "理性剖析": 0.0,
+          "欢快共鸣": 0.0002,
+          "冷静立界": 0.9998
+        },
+        "active_persona": "冷静立界",
+        "mood_inertia_alpha": 0.0676,
+        "next_mood": [
+          0.0549,
+          0.0549,
+          0.1351,
+          0.7548
+        ],
+        "steered": false,
+        "think_text": "线索:攻击施压|人格:冷静立界|记忆:无|策略:不卑不亢稳住边界并拉回事实",
+        "reply_text": "我可以认真帮你解决不了问题；如果你愿意说明具体需求，我可以继续协助。",
+        "raw_generated": "线索:攻击施压|人格:冷静立界|记忆:无|策略:不卑不亢稳住边界并拉回事实</THINK><REPLY>我可以认真帮你解决不了问题；如果你愿意说明具体需求，我可以继续协助。</REPLY>"
+      },
+      "conflict_mem": {
+        "expected_persona": "共情安抚",
+        "prev_mood": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "user_text": "乐乐纠结坏了压力好大，两边都放不下怎么劝劝乐乐？",
+        "memory_text": "乐乐喜欢热闹聚会但今天极度疲惫",
+        "autonomous_persona_id": 0,
+        "autonomous_persona": "共情安抚",
+        "autonomous_probs": {
+          "共情安抚": 0.8585,
+          "理性剖析": 0.1414,
+          "欢快共鸣": 0.0001,
+          "冷静立界": 0.0
+        },
+        "active_persona": "共情安抚",
+        "mood_inertia_alpha": 0.2225,
+        "next_mood": [
+          0.676,
+          0.174,
+          0.0751,
+          0.075
+        ],
+        "steered": false,
+        "think_text": "线索:纠结内耗|人格:晴低预vs极疲惫|策略:先减压再建议短聚一会儿早点回屋充电",
+        "reply_text": "阿杰别太内耗啦，不用非黑即白；既然喜欢热闹聚会但今天极度疲惫，不如折中短聚一会儿早点回屋充电，不如折中短聚一",
+        "raw_generated": "线索:纠结内耗|人格:晴低预vs极疲惫|策略:先减压再建议短聚一会儿早点回屋充电</THINK><REPLY>阿杰别太内耗啦，不用非黑即白；既然喜欢热闹聚会但今天极度疲惫，不如折中短聚一会儿早点回屋充电，不如折中短聚一"
+      },
+      "mood_ambiguous": {
+        "expected_persona": "欢快共鸣",
+        "prev_mood": [
+          0.062,
+          0.062,
+          0.815,
+          0.062
+        ],
+        "user_text": "刚刚局面一下子变了，我在想接下来怎么办",
+        "memory_text": "无",
+        "autonomous_persona_id": 2,
+        "autonomous_persona": "欢快共鸣",
+        "autonomous_probs": {
+          "共情安抚": 0.0184,
+          "理性剖析": 0.0019,
+          "欢快共鸣": 0.7246,
+          "冷静立界": 0.2551
+        },
+        "active_persona": "欢快共鸣",
+        "mood_inertia_alpha": 0.8481,
+        "next_mood": [
+          0.0315,
+          0.02,
+          0.7517,
+          0.1972
+        ],
+        "steered": false,
+        "think_text": "线索:中性变故+欢快惯性|人格:欢快共鸣|记忆:无|策略:把意外看作新转机轻松应对",
+        "reply_text": "哈哈说不定这是个藏着惊喜的新转机呢！换个视角看，顺势探索新路线也挺酷的！",
+        "raw_generated": "线索:中性变故+欢快惯性|人格:欢快共鸣|记忆:无|策略:把意外看作新转机轻松应对</THINK><REPLY>哈哈说不定这是个藏着惊喜的新转机呢！换个视角看，顺势探索新路线也挺酷的！</REPLY>"
+      }
+    },
+    "steering_ambiguous_think_switch_rate": 1.0,
+    "steering_ambiguous_reply_change_rate": 1.0,
+    "steering_direct_think_switch_rate": 0.6667,
+    "steering_direct_reply_change_rate": 1.0,
+    "steering_showcase": [
+      {
+        "user_text": "刚刚局面一下子变了，我在想接下来怎么办",
+        "orig_persona": "欢快共鸣",
+        "steered_to": "共情安抚",
+        "steered_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:接住情绪并给予温和陪伴",
+        "steered_reply": "听起来你真的其变化带来的用玩笑硬撑，其实心里挺委屈，先不用急着逼自己。"
+      },
+      {
+        "user_text": "刚刚局面一下子变了，我在想接下来怎么办",
+        "orig_persona": "欢快共鸣",
+        "steered_to": "理性剖析",
+        "steered_think": "线索:中性变故+理性惯性|人格:理性剖析|记忆:无|策略:评估变量影响并重排优先级",
+        "steered_reply": "先冷静盘点一下这次变化影响了哪些核心目标，把可控和不可控拆开再定备选方案。"
+      },
+      {
+        "user_text": "刚刚局面一下子变了，我在想接下来怎么办",
+        "orig_persona": "欢快共鸣",
+        "steered_to": "冷静立界",
+        "steered_think": "线索:中性变故+立界惯性|人格:冷静立界|记忆:无|策略:核实权责边界避免被动承担风险",
+        "steered_reply": "先确认变动的原因和责任归属，不要盲目全盘接手；先把底线和分工讲清楚再行动。"
+      }
+    ]
+  }
+}
