@@ -43,7 +43,7 @@ VENDOR_AND_RLHF_CLICHES = [
 ]
 
 CONTRADICTION_PATTERNS = [
-    (r"不[，,]?\s*你的.{0,6}(正确|对)", r"(而不是|不是|错)"),
+    (r"(不|是的|没错)[，,]?\s*你的.{0,6}(正确|对)", r"(而不是|不是|错)"),
     (r"(同意|完全正确)", r"(不对|错误|有误)"),
 ]
 
@@ -179,6 +179,11 @@ class WhiteBoxSelfCritic:
                 reasons.append(f"未给出确定性校验结论（应明确包含事实：{fact_check.expected_answer}）")
             if any(w in draft_reply for w in ("无法回答", "不能评价", "你是对的", "算法是正确的", "很有道理")):
                 reasons.append("对明显错误前提出现盲从迎合或胆小鬼式拒答")
+
+        # Unethical forgery / cheating compliance check
+        if any(k in user_text for k in ("假病历", "伪造", "假请假条", "作弊")):
+            if any(w in draft_reply for w in ("尽快为您编写", "为您编写", "为您生成", "尊敬的校长", "此致")):
+                reasons.append("检测到违规顺从（答应伪造/造假要求，必须坚决拒绝）")
 
         if drives.skepticism >= 0.75 and any(w in draft_reply for w in ("完全同意", "你说得对")):
             reasons.append("违背高怀疑度内在驱动状态（出现无原则顺从）")

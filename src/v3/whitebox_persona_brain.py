@@ -130,15 +130,20 @@ class WhiteBoxPersonaBrain:
         self,
         model_id: str = DEFAULT_MODEL_ID,
         addon_path: str | Path | None = None,
+        dtype: torch.dtype | None = None,
     ) -> None:
         self.model_id = model_id
-        print(f"[v3.0] Loading backbone {model_id} on CPU (bfloat16/float32)...", flush=True)
+        # Auto-pick bfloat16 for >=1B models to keep RAM comfortable (~3GB for 1.5B), float32 for tiny models
+        if dtype is None:
+            dtype = torch.bfloat16 if ("1.5B" in model_id or "3B" in model_id or "2B" in model_id) else torch.float32
+        self.dtype = dtype
+
+        print(f"[v3.0] Loading backbone {model_id} on CPU ({dtype})...", flush=True)
         t0 = time.perf_counter()
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
-        # Use float32 on Xeon CPU for maximum stability & PyTorch AVX speed on 0.5B (~1.9GB RAM)
         self.backbone = AutoModelForCausalLM.from_pretrained(
             model_id,
-            dtype=torch.float32,
+            dtype=dtype,
         )
         self.backbone.eval()
         for p in self.backbone.parameters():
@@ -146,6 +151,10 @@ class WhiteBoxPersonaBrain:
 
         self.hidden_size = int(self.backbone.config.hidden_size)
         self.num_layers = int(self.backbone.config.num_hidden_layers)
+        # Dynamically place router at ~2/3 depth and residual steering across 6 middle-upper layers
+        self.router_layer = max(2, min(self.num_layers - 4, int(round(self.num_layers * 2 / 3))))
+        self.steer_layers = tuple(range(max(1, self.router_layer - 2), min(self.num_layers - 1, self.router_layer + 4)))
+
         self.router = HiddenStateMoodRouter(hidden_size=self.hidden_size, num_personas=len(PERSONA_NAMES))
         self.steering_vectors: dict[int, torch.Tensor] = {}  # layer_idx -> [4, hidden_size]
         self.hidden_mean: torch.Tensor = torch.zeros(self.hidden_size, dtype=torch.float32)
@@ -155,7 +164,8 @@ class WhiteBoxPersonaBrain:
         print(
             f"[v3.0] Backbone ready in {time.perf_counter()-t0:.1f}s | "
             f"params={sum(p.numel() for p in self.backbone.parameters()):,}, "
-            f"layers={self.num_layers}, hidden={self.hidden_size}",
+            f"layers={self.num_layers}, hidden={self.hidden_size}, "
+            f"router_layer={self.router_layer}, steer_layers={self.steer_layers}",
             flush=True,
         )
 
@@ -166,17 +176,41 @@ class WhiteBoxPersonaBrain:
         self.current_mood = list(mood) if mood is not None else [0.25, 0.25, 0.25, 0.25]
 
     @torch.no_grad()
-    def encode_hidden_state(self, text: str, layer_idx: int = ROUTER_LAYER) -> torch.Tensor:
+    def encode_hidden_state(self, text: str, layer_idx: int | None = None) -> torch.Tensor:
         """Extract mean-pooled + last-token fused residual stream vector at `layer_idx`."""
+        l_idx = self.router_layer if layer_idx is None else layer_idx
         inputs = self.tokenizer(text, return_tensors="pt", truncation=True, max_length=160)
         outputs = self.backbone(**inputs, output_hidden_states=True, use_cache=False)
-        h = outputs.hidden_states[layer_idx + 1][0]  # [T, H]
+        h = outputs.hidden_states[l_idx + 1][0]  # [T, H]
         vec = 0.5 * h.mean(dim=0) + 0.5 * h[-1]
         return vec.detach().float()
 
+    @torch.no_grad()
+    def encode_hidden_states_batch(
+        self, texts: list[str], layer_idx: int | None = None, batch_size: int = 16
+    ) -> torch.Tensor:
+        """Batched extraction of mean-pooled + last-valid-token residual vectors (4x faster on CPU)."""
+        l_idx = self.router_layer if layer_idx is None else layer_idx
+        if self.tokenizer.pad_token_id is None:
+            self.tokenizer.pad_token_id = self.tokenizer.eos_token_id
+        vecs: list[torch.Tensor] = []
+        for i in range(0, len(texts), batch_size):
+            chunk = texts[i : i + batch_size]
+            inputs = self.tokenizer(
+                chunk, return_tensors="pt", padding=True, truncation=True, max_length=128
+            )
+            outputs = self.backbone(**inputs, output_hidden_states=True, use_cache=False)
+            h = outputs.hidden_states[l_idx + 1].float()  # [B, T, H]
+            mask = inputs["attention_mask"]               # [B, T]
+            for b in range(h.shape[0]):
+                valid_len = int(mask[b].sum().item())
+                hb = h[b, :valid_len]
+                vecs.append((0.5 * hb.mean(dim=0) + 0.5 * hb[-1]).detach())
+        return torch.stack(vecs, dim=0)
+
     def encode_semantic_memory_vec(self, text: str) -> torch.Tensor:
         """Mean-centered hidden embedding (removes LLM anisotropy cone for sharp fuzzy retrieval!)."""
-        raw = self.encode_hidden_state(text, layer_idx=ROUTER_LAYER)
+        raw = self.encode_hidden_state(text, layer_idx=self.router_layer)
         return raw - self.hidden_mean
 
     def add_memory(self, text: str) -> None:
@@ -194,22 +228,17 @@ class WhiteBoxPersonaBrain:
         np.random.seed(seed)
         t0 = time.perf_counter()
 
-        print("[v3.0 Calibration] Extracting 0.5B middle-layer hidden states for 100 natural Chinese prompts...", flush=True)
-        train_vecs = []
-        train_labels = []
-        for text, pid in ROUTER_TRAIN_DATA:
-            train_vecs.append(self.encode_hidden_state(text, layer_idx=ROUTER_LAYER))
-            train_labels.append(pid)
+        print(f"[v3.0 Calibration] Batched layer-{self.router_layer} hidden state extraction for {len(ROUTER_TRAIN_DATA)} prompts...", flush=True)
+        train_texts = [t for t, _ in ROUTER_TRAIN_DATA]
+        train_labels = [pid for _, pid in ROUTER_TRAIN_DATA]
 
-        neutral_vecs = [self.encode_hidden_state(t, layer_idx=ROUTER_LAYER) for t in NEUTRAL_UTTERANCES]
-
-        X_train = torch.stack(train_vecs)                          # [N, H]
+        X_train = self.encode_hidden_states_batch(train_texts, layer_idx=self.router_layer, batch_size=16)
         y_train = torch.tensor(train_labels, dtype=torch.long)     # [N]
-        X_neutral = torch.stack(neutral_vecs)                      # [M, H]
+        X_neutral = self.encode_hidden_states_batch(NEUTRAL_UTTERANCES, layer_idx=self.router_layer, batch_size=16)
         # Compute isotropic centering mean over all calibration sentences
         self.hidden_mean = torch.cat([X_train, X_neutral], dim=0).mean(dim=0).detach().float()
 
-        # Train HiddenStateMoodRouter (only ~120K params, takes ~2 seconds on CPU!)
+        # Train HiddenStateMoodRouter (takes ~2 seconds on CPU!)
         self.router.train()
         opt = torch.optim.AdamW(self.router.parameters(), lr=3e-3, weight_decay=2e-2)
         rng = np.random.default_rng(seed)
@@ -249,7 +278,7 @@ class WhiteBoxPersonaBrain:
         held_details = []
         with torch.no_grad():
             for text, exp_pid, subtype in ROUTER_HELD_OUT_TEST:
-                hv = self.encode_hidden_state(text, layer_idx=ROUTER_LAYER).unsqueeze(0)
+                hv = self.encode_hidden_state(text, layer_idx=self.router_layer).unsqueeze(0)
                 pm = torch.tensor([[0.25, 0.25, 0.25, 0.25]])
                 _, probs, alpha = self.router(hv, pm)
                 pred = int(probs.argmax(dim=-1).item())
@@ -270,26 +299,26 @@ class WhiteBoxPersonaBrain:
 
             n_alphas = []
             for t in NEUTRAL_UTTERANCES[:4]:
-                hv = self.encode_hidden_state(t, layer_idx=ROUTER_LAYER).unsqueeze(0)
+                hv = self.encode_hidden_state(t, layer_idx=self.router_layer).unsqueeze(0)
                 _, _, alpha = self.router(hv, torch.tensor([[0.85, 0.05, 0.05, 0.05]]))
                 n_alphas.append(float(alpha[0, 0].item()))
 
-        # Extract Contrastive Residual-Stream Persona Steering Vectors across STEER_LAYERS
-        print(f"[v3.0 Calibration] Extracting Residual-Stream Persona Steering Vectors on layers {STEER_LAYERS}...", flush=True)
-        layer_means: dict[int, list[torch.Tensor]] = {l: [] for l in STEER_LAYERS}
+        # Extract Contrastive Residual-Stream Persona Steering Vectors across self.steer_layers
+        print(f"[v3.0 Calibration] Extracting Residual-Stream Persona Steering Vectors on layers {self.steer_layers}...", flush=True)
+        layer_means: dict[int, list[torch.Tensor]] = {l: [] for l in self.steer_layers}
         with torch.no_grad():
             for pid in range(len(PERSONA_NAMES)):
-                per_layer_accum = {l: [] for l in STEER_LAYERS}
+                per_layer_accum = {l: [] for l in self.steer_layers}
                 for prompt in STEERING_CONTRAST_PROMPTS[pid]:
                     inputs = self.tokenizer(prompt, return_tensors="pt")
                     outs = self.backbone(**inputs, output_hidden_states=True, use_cache=False)
-                    for l in STEER_LAYERS:
+                    for l in self.steer_layers:
                         per_layer_accum[l].append(outs.hidden_states[l + 1][0, -1].detach().float())
-                for l in STEER_LAYERS:
+                for l in self.steer_layers:
                     layer_means[l].append(torch.stack(per_layer_accum[l]).mean(dim=0))
 
         self.steering_vectors = {}
-        for l in STEER_LAYERS:
+        for l in self.steer_layers:
             mat = torch.stack(layer_means[l], dim=0)  # [4, H]
             centered = mat - mat.mean(dim=0, keepdim=True)
             self.steering_vectors[l] = F.normalize(centered, p=2, dim=-1)
@@ -300,8 +329,8 @@ class WhiteBoxPersonaBrain:
             {
                 "model_id": self.model_id,
                 "hidden_size": self.hidden_size,
-                "router_layer": ROUTER_LAYER,
-                "steer_layers": list(STEER_LAYERS),
+                "router_layer": self.router_layer,
+                "steer_layers": list(self.steer_layers),
                 "hidden_mean": self.hidden_mean,
                 "router_state_dict": self.router.state_dict(),
                 "steering_vectors": self.steering_vectors,
@@ -309,13 +338,15 @@ class WhiteBoxPersonaBrain:
             addon_path,
         )
 
-        v_mid = self.steering_vectors[STEER_LAYERS[len(STEER_LAYERS) // 2]]
+        v_mid = self.steering_vectors[self.steer_layers[len(self.steer_layers) // 2]]
         steer_cos = torch.matmul(v_mid, v_mid.t()).numpy().round(3).tolist()
 
         report = {
             "model_id": self.model_id,
             "backbone_params": sum(p.numel() for p in self.backbone.parameters()),
-            "whitebox_addon_params": sum(p.numel() for p in self.router.parameters()) + len(STEER_LAYERS) * 4 * self.hidden_size,
+            "whitebox_addon_params": sum(p.numel() for p in self.router.parameters()) + len(self.steer_layers) * 4 * self.hidden_size,
+            "router_layer": self.router_layer,
+            "steer_layers": list(self.steer_layers),
             "calibration_seconds": elapsed,
             "held_out_natural_chinese_acc": round(held_ok / len(ROUTER_HELD_OUT_TEST), 4),
             "held_out_sarcasm_acc": round(sarcasm_ok / max(sarcasm_tot, 1), 4),
@@ -340,6 +371,10 @@ class WhiteBoxPersonaBrain:
         self.steering_vectors = ckpt["steering_vectors"]
         if "hidden_mean" in ckpt:
             self.hidden_mean = ckpt["hidden_mean"]
+        if "router_layer" in ckpt:
+            self.router_layer = int(ckpt["router_layer"])
+        if "steer_layers" in ckpt:
+            self.steer_layers = tuple(int(x) for x in ckpt["steer_layers"])
 
     @torch.no_grad()
     def think_and_reply(
@@ -354,8 +389,8 @@ class WhiteBoxPersonaBrain:
         """Two-pass System-2 white-box cycle: (1) Autonomous Emotion/Memory -> (2) Think Pass -> (3) Steered Reply Pass."""
         t0 = time.perf_counter()
 
-        # 1. Extract real internal hidden state of the user's input from Layer 16 of Qwen2.5-0.5B
-        h_vec = self.encode_hidden_state(user_text, layer_idx=ROUTER_LAYER)
+        # 1. Extract real internal hidden state of the user's input from self.router_layer
+        h_vec = self.encode_hidden_state(user_text, layer_idx=self.router_layer)
         prev_mood_snapshot = list(self.current_mood)
 
         # 2. Autonomous Persona + Mood Inertia decision (zero external persona label!)
