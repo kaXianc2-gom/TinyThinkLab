@@ -1,0 +1,514 @@
+{
+  "config": {
+    "train_size": 1920,
+    "val_size": 240,
+    "test_size": 240,
+    "memory_ratio": 0.42,
+    "d_model": 96,
+    "n_heads": 4,
+    "d_ff": 256,
+    "num_loops": 2,
+    "max_seq_len": 144,
+    "dropout": 0.05,
+    "batch_size": 64,
+    "epochs": 18,
+    "lr": 0.004,
+    "weight_decay": 0.01,
+    "persona_loss_weight": 1.0,
+    "gate_diversity_weight": 0.05,
+    "seed": 42
+  },
+  "vocab_size": 571,
+  "params": 233830,
+  "train_seconds": 306.15,
+  "history": [
+    {
+      "epoch": 1,
+      "train_lm_loss": 4.7396,
+      "train_persona_loss": 0.3034,
+      "val_lm_loss": 3.4082,
+      "val_persona_acc": 0.9583
+    },
+    {
+      "epoch": 3,
+      "train_lm_loss": 0.7078,
+      "train_persona_loss": 0.0002,
+      "val_lm_loss": 0.3006,
+      "val_persona_acc": 0.9958
+    },
+    {
+      "epoch": 6,
+      "train_lm_loss": 0.0932,
+      "train_persona_loss": 0.0001,
+      "val_lm_loss": 0.0618,
+      "val_persona_acc": 0.9875
+    },
+    {
+      "epoch": 9,
+      "train_lm_loss": 0.0402,
+      "train_persona_loss": 0.0,
+      "val_lm_loss": 0.0376,
+      "val_persona_acc": 0.9875
+    },
+    {
+      "epoch": 12,
+      "train_lm_loss": 0.0258,
+      "train_persona_loss": 0.0,
+      "val_lm_loss": 0.0287,
+      "val_persona_acc": 0.9875
+    },
+    {
+      "epoch": 15,
+      "train_lm_loss": 0.0212,
+      "train_persona_loss": 0.0,
+      "val_lm_loss": 0.0257,
+      "val_persona_acc": 0.9875
+    },
+    {
+      "epoch": 18,
+      "train_lm_loss": 0.0191,
+      "train_persona_loss": 0.0,
+      "val_lm_loss": 0.0252,
+      "val_persona_acc": 0.9875
+    }
+  ],
+  "test_router": {
+    "lm_loss": 0.0239,
+    "persona_acc": 0.9875
+  },
+  "generation_eval": {
+    "evaluated_samples": 48,
+    "autonomous_persona_acc": 1.0,
+    "structured_cot_format_rate": 1.0,
+    "think_chain_persona_match_rate": 1.0,
+    "memory_samples": 4,
+    "memory_recall_in_think_rate": 1.0,
+    "memory_recall_in_reply_rate": 1.0,
+    "qualitative_examples": [
+      {
+        "expected_persona": "共情安抚",
+        "expected_memory_entity": "",
+        "user_text": "说实话我任务没完成，心里实在心里闷闷的",
+        "memory_text": "无",
+        "autonomous_persona_id": 0,
+        "autonomous_persona": "共情安抚",
+        "autonomous_probs": {
+          "共情安抚": 1.0,
+          "理性剖析": 0.0,
+          "欢快共鸣": 0.0,
+          "冷静立界": 0.0
+        },
+        "active_persona": "共情安抚",
+        "steered": false,
+        "top_trigger_chars": [
+          [
+            "的",
+            0.0842
+          ],
+          [
+            "，",
+            0.0828
+          ],
+          [
+            "里",
+            0.0818
+          ],
+          [
+            "心",
+            0.0814
+          ],
+          [
+            "闷",
+            0.0795
+          ],
+          [
+            "闷",
+            0.0773
+          ]
+        ],
+        "mem_attention_score": 0.048,
+        "top_active_gate_neurons": [
+          237,
+          111,
+          192,
+          85,
+          161,
+          11,
+          112,
+          28
+        ],
+        "think_text": "线索:低落受挫|人格:共情安抚|记忆:无|策略:接住情绪并温和鼓励",
+        "reply_text": "你已经很努力了，别把一次失误全怪在自己头上，先照顾好自己的情绪。",
+        "raw_generated": "线索:低落受挫|人格:共情安抚|记忆:无|策略:接住情绪并温和鼓励</THINK><REPLY>你已经很努力了，别把一次失误全怪在自己头上，先照顾好自己的情绪。</REPLY>"
+      },
+      {
+        "expected_persona": "理性剖析",
+        "expected_memory_entity": "",
+        "user_text": "理性讨论一下，出现团队分工混乱通常怎么回事，第一步应该先查什么？",
+        "memory_text": "无",
+        "autonomous_persona_id": 1,
+        "autonomous_persona": "理性剖析",
+        "autonomous_probs": {
+          "共情安抚": 0.0004,
+          "理性剖析": 0.9935,
+          "欢快共鸣": 0.0007,
+          "冷静立界": 0.0054
+        },
+        "active_persona": "理性剖析",
+        "steered": false,
+        "top_trigger_chars": [
+          [
+            "先",
+            0.0831
+          ],
+          [
+            "，",
+            0.0734
+          ],
+          [
+            "怎",
+            0.0725
+          ],
+          [
+            "么",
+            0.0716
+          ],
+          [
+            "，",
+            0.0707
+          ],
+          [
+            "通",
+            0.04
+          ]
+        ],
+        "mem_attention_score": 0.029,
+        "top_active_gate_neurons": [
+          8,
+          224,
+          49,
+          127,
+          160,
+          78,
+          208,
+          98
+        ],
+        "think_text": "线索:理性提问|人格:理性剖析|记忆:无|策略:分层拆解并给排查步骤",
+        "reply_text": "建议把问题拆成目标、约束和变量三块，先锁死关键约束，再逐条测试假设。",
+        "raw_generated": "线索:理性提问|人格:理性剖析|记忆:无|策略:分层拆解并给排查步骤</THINK><REPLY>建议把问题拆成目标、约束和变量三块，先锁死关键约束，再逐条测试假设。</REPLY>"
+      },
+      {
+        "expected_persona": "欢快共鸣",
+        "expected_memory_entity": "",
+        "user_text": "忍不住来报喜啦，刚刚顺利完成马拉松了，整个人忍不住想分享！",
+        "memory_text": "无",
+        "autonomous_persona_id": 2,
+        "autonomous_persona": "欢快共鸣",
+        "autonomous_probs": {
+          "共情安抚": 0.0001,
+          "理性剖析": 0.0,
+          "欢快共鸣": 0.9999,
+          "冷静立界": 0.0
+        },
+        "active_persona": "欢快共鸣",
+        "steered": false,
+        "top_trigger_chars": [
+          [
+            "住",
+            0.062
+          ],
+          [
+            "完",
+            0.0611
+          ],
+          [
+            "，",
+            0.0607
+          ],
+          [
+            "马",
+            0.0587
+          ],
+          [
+            "了",
+            0.0568
+          ],
+          [
+            "刚",
+            0.0534
+          ]
+        ],
+        "mem_attention_score": 0.0261,
+        "top_active_gate_neurons": [
+          170,
+          216,
+          185,
+          254,
+          164,
+          251,
+          101,
+          225
+        ],
+        "think_text": "线索:喜悦分享|人格:欢快共鸣|记忆:无|策略:热情祝贺并正向回应",
+        "reply_text": "哇太为你开心啦！这波真的超厉害，今晚一定要好好庆祝一下！",
+        "raw_generated": "线索:喜悦分享|人格:欢快共鸣|记忆:无|策略:热情祝贺并正向回应</THINK><REPLY>哇太为你开心啦！这波真的超厉害，今晚一定要好好庆祝一下！</REPLY>"
+      },
+      {
+        "expected_persona": "冷静立界",
+        "expected_memory_entity": "",
+        "user_text": "实话告诉你，少在这胡说八道，以后废话少说赶紧照办！",
+        "memory_text": "无",
+        "autonomous_persona_id": 3,
+        "autonomous_persona": "冷静立界",
+        "autonomous_probs": {
+          "共情安抚": 0.0011,
+          "理性剖析": 0.0006,
+          "欢快共鸣": 0.0001,
+          "冷静立界": 0.9982
+        },
+        "active_persona": "冷静立界",
+        "steered": false,
+        "top_trigger_chars": [
+          [
+            "，",
+            0.0887
+          ],
+          [
+            "，",
+            0.0839
+          ],
+          [
+            "八",
+            0.0746
+          ],
+          [
+            "告",
+            0.0612
+          ],
+          [
+            "后",
+            0.0558
+          ],
+          [
+            "照",
+            0.0548
+          ]
+        ],
+        "mem_attention_score": 0.0308,
+        "top_active_gate_neurons": [
+          24,
+          59,
+          31,
+          121,
+          52,
+          114,
+          139,
+          15
+        ],
+        "think_text": "线索:攻击指责|人格:冷静立界|记忆:无|策略:稳住边界并拉回具体问题",
+        "reply_text": "我理解你现在情绪很急，但人身攻击解决不了问题；说清具体需求，我可以继续协助。",
+        "raw_generated": "线索:攻击指责|人格:冷静立界|记忆:无|策略:稳住边界并拉回具体问题</THINK><REPLY>我理解你现在情绪很急，但人身攻击解决不了问题；说清具体需求，我可以继续协助。</REPLY>"
+      },
+      {
+        "expected_persona": "理性剖析",
+        "expected_memory_entity": "静音",
+        "user_text": "帮我理性分析一下，给乐乐挑设备该怎么权衡？",
+        "memory_text": "乐乐预算两千重静音",
+        "autonomous_persona_id": 1,
+        "autonomous_persona": "理性剖析",
+        "autonomous_probs": {
+          "共情安抚": 0.0,
+          "理性剖析": 0.9999,
+          "欢快共鸣": 0.0,
+          "冷静立界": 0.0
+        },
+        "active_persona": "理性剖析",
+        "steered": false,
+        "top_trigger_chars": [
+          [
+            "么",
+            0.0732
+          ],
+          [
+            "怎",
+            0.0683
+          ],
+          [
+            "算",
+            0.0567
+          ],
+          [
+            "析",
+            0.0529
+          ],
+          [
+            "挑",
+            0.0464
+          ],
+          [
+            "该",
+            0.0453
+          ]
+        ],
+        "mem_attention_score": 0.1155,
+        "top_active_gate_neurons": [
+          8,
+          224,
+          49,
+          127,
+          160,
+          78,
+          208,
+          98
+        ],
+        "think_text": "线索:分析筛选|人格:理性剖析|记忆:乐乐预算两千重静音|策略:按约束给出建议",
+        "reply_text": "按乐乐的约束来看：先锁死预算两千上限，优先筛选静音表现最好的选项再对比细节。",
+        "raw_generated": "线索:分析筛选|人格:理性剖析|记忆:乐乐预算两千重静音|策略:按约束给出建议</THINK><REPLY>按乐乐的约束来看：先锁死预算两千上限，优先筛选静音表现最好的选项再对比细节。</REPLY>"
+      },
+      {
+        "expected_persona": "共情安抚",
+        "expected_memory_entity": "桂花茶",
+        "user_text": "小林加班到很晚好累，晚上想点吃的怎么安慰好？",
+        "memory_text": "小林爱桂花茶且忌熬夜",
+        "autonomous_persona_id": 0,
+        "autonomous_persona": "共情安抚",
+        "autonomous_probs": {
+          "共情安抚": 1.0,
+          "理性剖析": 0.0,
+          "欢快共鸣": 0.0,
+          "冷静立界": 0.0
+        },
+        "active_persona": "共情安抚",
+        "steered": false,
+        "top_trigger_chars": [
+          [
+            "的",
+            0.0533
+          ],
+          [
+            "忌",
+            0.0523
+          ],
+          [
+            "且",
+            0.0512
+          ],
+          [
+            "，",
+            0.0492
+          ],
+          [
+            "上",
+            0.046
+          ],
+          [
+            "点",
+            0.0449
+          ]
+        ],
+        "mem_attention_score": 0.1678,
+        "top_active_gate_neurons": [
+          237,
+          111,
+          192,
+          85,
+          161,
+          11,
+          112,
+          28
+        ],
+        "think_text": "线索:疲惫低落|人格:共情安抚|记忆:小林爱桂花茶忌熬夜|策略:安抚并推荐桂花茶",
+        "reply_text": "小林辛苦了，先别硬扛，记得你忌熬夜又爱桂花茶，今晚来份桂花茶好好歇歇吧。",
+        "raw_generated": "线索:疲惫低落|人格:共情安抚|记忆:小林爱桂花茶忌熬夜|策略:安抚并推荐桂花茶</THINK><REPLY>小林辛苦了，先别硬扛，记得你忌熬夜又爱桂花茶，今晚来份桂花茶好好歇歇吧。</REPLY>"
+      }
+    ]
+  },
+  "persona_steering": {
+    "num_prompts": 12,
+    "total_steering_trials": 36,
+    "think_chain_persona_switch_rate": 0.1944,
+    "reply_causal_change_rate": 0.9444,
+    "persona_gate_cosine_matrix": [
+      [
+        1.0,
+        0.6549999713897705,
+        0.6140000224113464,
+        0.6420000195503235
+      ],
+      [
+        0.6549999713897705,
+        1.0,
+        0.5929999947547913,
+        0.593999981880188
+      ],
+      [
+        0.6140000224113464,
+        0.5929999947547913,
+        1.0,
+        0.6269999742507935
+      ],
+      [
+        0.6420000195503235,
+        0.593999981880188,
+        0.6269999742507935,
+        1.0
+      ]
+    ],
+    "steering_examples": [
+      {
+        "user_text": "说实话我任务没完成，心里实在心里闷闷的",
+        "original_autonomous_persona": "共情安抚",
+        "original_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:接住情绪并温和鼓励",
+        "original_reply": "你已经很努力了，别把一次失误全怪在自己头上，先照顾好自己的情绪。",
+        "steered_to_persona": "理性剖析",
+        "steered_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:分层拆解并温和鼓励",
+        "steered_reply": "你已经很努力了，别急，别急，建议按杰算五千<REPLY>按杰心情绪：先照顾好的好庆祝一环先惫的好庆得"
+      },
+      {
+        "user_text": "说实话我任务没完成，心里实在心里闷闷的",
+        "original_autonomous_persona": "共情安抚",
+        "original_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:接住情绪并温和鼓励",
+        "original_reply": "你已经很努力了，别把一次失误全怪在自己头上，先照顾好自己的情绪。",
+        "steered_to_persona": "欢快共鸣",
+        "steered_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:热情绪并温和鼓励",
+        "steered_reply": "哇太太太太太太太太太太太太太太棒了吧！这也太太棒了吧，快趁着这也太棒了吧！"
+      },
+      {
+        "user_text": "说实话我任务没完成，心里实在心里闷闷的",
+        "original_autonomous_persona": "共情安抚",
+        "original_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:接住情绪并温和鼓励",
+        "original_reply": "你已经很努力了，别把一次失误全怪在自己头上，先照顾好自己的情绪。",
+        "steered_to_persona": "冷静立界",
+        "steered_think": "线索:低落受挫|人格:共情安抚|记忆:无|策略:稳住边界并温和鼓励",
+        "steered_reply": "我会则你现在情绪很着急，但人身攻击和施压；请用尊重的方式沟通具体目标。"
+      },
+      {
+        "user_text": "理性讨论一下，出现团队分工混乱通常怎么回事，第一步应该先查什么？",
+        "original_autonomous_persona": "理性剖析",
+        "original_think": "线索:理性提问|人格:理性剖析|记忆:无|策略:分层拆解并给排查步骤",
+        "original_reply": "建议把问题拆成目标、约束和变量三块，先锁死关键约束，再逐条测试假设。",
+        "steered_to_persona": "共情安抚",
+        "steered_think": "线索:理性惫低落受挫|人格:理性剖析|记忆:无|策略:分层拆解并推荐方立界",
+        "steered_reply": "先别把问题本<REPLY>先别把慢理顺来你已经很的扛，先别把一次失误全怪在好自己慢们再慢慢理顺。"
+      },
+      {
+        "user_text": "理性讨论一下，出现团队分工混乱通常怎么回事，第一步应该先查什么？",
+        "original_autonomous_persona": "理性剖析",
+        "original_think": "线索:理性提问|人格:理性剖析|记忆:无|策略:分层拆解并给排查步骤",
+        "original_reply": "建议把问题拆成目标、约束和变量三块，先锁死关键约束，再逐条测试假设。",
+        "steered_to_persona": "欢快共鸣",
+        "steered_think": "线索:喜悦分析人格:理性剖析|记忆:无|策略:热情祝贺并提议用约束你按三千议用恭喜苏！这也太棒了吧，快安排查看：先别的约束一番！</REPLY>",
+        "steered_reply": ""
+      },
+      {
+        "user_text": "理性讨论一下，出现团队分工混乱通常怎么回事，第一步应该先查什么？",
+        "original_autonomous_persona": "理性剖析",
+        "original_think": "线索:理性提问|人格:理性剖析|记忆:无|策略:分层拆解并给排查步骤",
+        "original_reply": "建议把问题拆成目标、约束和变量三块，先锁死关键约束，再逐条测试假设。",
+        "steered_to_persona": "冷静立界",
+        "steered_think": "线索:理性提问|人格:理性剖析|记忆:无|策略:分层拆解并给排查步骤",
+        "steered_reply": "我理解你你你你你你你你你你现在情绪真帮你现在情绪真帮你你现在情绪真帮你现最高了问问题。"
+      }
+    ]
+  }
+}
