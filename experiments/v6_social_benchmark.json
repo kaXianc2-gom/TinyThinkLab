@@ -1,0 +1,1870 @@
+{
+  "version": "v6.0",
+  "total_ticks": 2400,
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "elapsed_seconds": 154.71,
+  "aggregate_4seeds": {
+    "emergent_comms_circuit": {
+      "params_per_agent": 1680,
+      "combined_deaths": {
+        "mean": 13.0,
+        "std": 8.7464
+      },
+      "return_deaths": {
+        "mean": 4.0,
+        "std": 5.244
+      },
+      "pod_safe_eats": {
+        "mean": 123.25,
+        "std": 50.0069
+      },
+      "pod_precision": {
+        "mean": 0.8879,
+        "std": 0.0395
+      },
+      "return_pod_precision": {
+        "mean": 0.7213,
+        "std": 0.4172
+      },
+      "orb_precision": {
+        "mean": 0.9839,
+        "std": 0.0025
+      },
+      "mean_mi_bits": {
+        "mean": 0.3765,
+        "std": 0.1168
+      },
+      "return_first150_safe": {
+        "mean": 49.5,
+        "std": 11.2361
+      },
+      "return_first150_poison": {
+        "mean": 2.75,
+        "std": 0.8292
+      }
+    },
+    "muted_solo_circuit": {
+      "params_per_agent": 1680,
+      "combined_deaths": {
+        "mean": 36.25,
+        "std": 5.0683
+      },
+      "return_deaths": {
+        "mean": 11.25,
+        "std": 3.562
+      },
+      "pod_safe_eats": {
+        "mean": 29.25,
+        "std": 13.7181
+      },
+      "pod_precision": {
+        "mean": 0.4744,
+        "std": 0.042
+      },
+      "return_pod_precision": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "orb_precision": {
+        "mean": 0.9893,
+        "std": 0.0014
+      },
+      "mean_mi_bits": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "return_first150_safe": {
+        "mean": 35.25,
+        "std": 3.9607
+      },
+      "return_first150_poison": {
+        "mean": 2.0,
+        "std": 0.0
+      }
+    },
+    "emergent_comms_no_gate": {
+      "params_per_agent": 1680,
+      "combined_deaths": {
+        "mean": 30.75,
+        "std": 5.3092
+      },
+      "return_deaths": {
+        "mean": 14.25,
+        "std": 2.8614
+      },
+      "pod_safe_eats": {
+        "mean": 117.25,
+        "std": 16.8579
+      },
+      "pod_precision": {
+        "mean": 0.827,
+        "std": 0.0525
+      },
+      "return_pod_precision": {
+        "mean": 0.7883,
+        "std": 0.1405
+      },
+      "orb_precision": {
+        "mean": 0.9199,
+        "std": 0.0033
+      },
+      "mean_mi_bits": {
+        "mean": 0.545,
+        "std": 0.0976
+      },
+      "return_first150_safe": {
+        "mean": 31.75,
+        "std": 2.8614
+      },
+      "return_first150_poison": {
+        "mean": 35.25,
+        "std": 9.523
+      }
+    }
+  },
+  "per_seed_runs": {
+    "emergent_comms_circuit": [
+      {
+        "kind": "emergent_comms_circuit",
+        "seed": 42,
+        "params_per_agent": 1680,
+        "combined_deaths": 2,
+        "return_deaths": 0,
+        "pod_safe_eats": 203,
+        "pod_toxic_hits": 13,
+        "pod_precision": 0.9398,
+        "return_pod_precision": 0.9583,
+        "orb_precision": 0.9848,
+        "return_first_150": {
+          "safe": 59,
+          "poison": 4,
+          "deaths": 0
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.726,
+            "A1_to_A0": 0.5961,
+            "mean": 0.661
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.7625,
+            "A1_to_A0": 0.1953,
+            "mean": 0.4789
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.5535,
+            "A1_to_A0": 0.4266,
+            "mean": 0.49
+          }
+        },
+        "mean_mi_bits": 0.5433,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 1,
+              "safe_prob": 0.905,
+              "toxic_prob": 0.542,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -35.6,
+              "convention": "COLLAPSED"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 806,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1603,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 806,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1609,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 206,
+            "orb_poison": 3,
+            "pod_safe": 92,
+            "pod_toxic": 6,
+            "deaths": 0
+          },
+          "season_b_inverted": {
+            "orb_food": 231,
+            "orb_poison": 5,
+            "pod_safe": 42,
+            "pod_toxic": 4,
+            "deaths": 2
+          },
+          "season_a_return": {
+            "orb_food": 209,
+            "orb_poison": 2,
+            "pod_safe": 69,
+            "pod_toxic": 3,
+            "deaths": 0
+          }
+        }
+      },
+      {
+        "kind": "emergent_comms_circuit",
+        "seed": 43,
+        "params_per_agent": 1680,
+        "combined_deaths": 7,
+        "return_deaths": 2,
+        "pod_safe_eats": 128,
+        "pod_toxic_hits": 13,
+        "pod_precision": 0.9078,
+        "return_pod_precision": 0.9268,
+        "orb_precision": 0.9798,
+        "return_first_150": {
+          "safe": 58,
+          "poison": 3,
+          "deaths": 0
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.0528,
+            "A1_to_A0": 0.5691,
+            "mean": 0.311
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.5415,
+            "A1_to_A0": 0.4227,
+            "mean": 0.4821
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.2389,
+            "A1_to_A0": 0.4355,
+            "mean": 0.3372
+          }
+        },
+        "mean_mi_bits": 0.3768,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.512,
+              "toxic_prob": 0.842,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.779,
+              "toxic_prob": 0.983,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 1,
+              "safe_prob": 0.999,
+              "toxic_prob": 0.587,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "COLLAPSED"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -8.1,
+              "listener_pred_sym1": 39.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 803,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1602,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 809,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1634,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 206,
+            "orb_poison": 4,
+            "pod_safe": 42,
+            "pod_toxic": 7,
+            "deaths": 3
+          },
+          "season_b_inverted": {
+            "orb_food": 197,
+            "orb_poison": 6,
+            "pod_safe": 48,
+            "pod_toxic": 3,
+            "deaths": 2
+          },
+          "season_a_return": {
+            "orb_food": 228,
+            "orb_poison": 3,
+            "pod_safe": 38,
+            "pod_toxic": 3,
+            "deaths": 2
+          }
+        }
+      },
+      {
+        "kind": "emergent_comms_circuit",
+        "seed": 44,
+        "params_per_agent": 1680,
+        "combined_deaths": 20,
+        "return_deaths": 1,
+        "pod_safe_eats": 86,
+        "pod_toxic_hits": 13,
+        "pod_precision": 0.8687,
+        "return_pod_precision": 1.0,
+        "orb_precision": 0.985,
+        "return_first_150": {
+          "safe": 50,
+          "poison": 2,
+          "deaths": 1
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.7497,
+            "A1_to_A0": 0.3244,
+            "mean": 0.5371
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.0004,
+            "A1_to_A0": 0.1263,
+            "mean": 0.0634
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.6944,
+            "A1_to_A0": 0.3422,
+            "mean": 0.5183
+          }
+        },
+        "mean_mi_bits": 0.3729,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.643,
+              "toxic_prob": 0.925,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 0.996,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -36.8,
+              "listener_pred_sym1": -38.0,
+              "convention": "COLLAPSED"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 0.645,
+              "toxic_prob": 0.77,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.643,
+              "toxic_prob": 0.925,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 810,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.01,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1608,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 813,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 43.69,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1609,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 222,
+            "orb_poison": 4,
+            "pod_safe": 45,
+            "pod_toxic": 8,
+            "deaths": 4
+          },
+          "season_b_inverted": {
+            "orb_food": 199,
+            "orb_poison": 4,
+            "pod_safe": 1,
+            "pod_toxic": 5,
+            "deaths": 15
+          },
+          "season_a_return": {
+            "orb_food": 235,
+            "orb_poison": 2,
+            "pod_safe": 40,
+            "pod_toxic": 0,
+            "deaths": 1
+          }
+        }
+      },
+      {
+        "kind": "emergent_comms_circuit",
+        "seed": 45,
+        "params_per_agent": 1680,
+        "combined_deaths": 23,
+        "return_deaths": 13,
+        "pod_safe_eats": 76,
+        "pod_toxic_hits": 15,
+        "pod_precision": 0.8352,
+        "return_pod_precision": 0.0,
+        "orb_precision": 0.9862,
+        "return_first_150": {
+          "safe": 31,
+          "poison": 2,
+          "deaths": 3
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.0047,
+            "A1_to_A0": 0.1806,
+            "mean": 0.0927
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.4198,
+            "A1_to_A0": 0.5163,
+            "mean": 0.468
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.0064,
+            "A1_to_A0": 0.1507,
+            "mean": 0.0785
+          }
+        },
+        "mean_mi_bits": 0.2131,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 1,
+              "safe_prob": 0.998,
+              "toxic_prob": 1.0,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -35.7,
+              "listener_pred_sym1": -28.4,
+              "convention": "COLLAPSED"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 0.695,
+              "toxic_prob": 0.712,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 1,
+              "safe_prob": 0.998,
+              "toxic_prob": 1.0,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -36.7,
+              "listener_pred_sym1": -25.5,
+              "convention": "COLLAPSED"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 0.695,
+              "toxic_prob": 0.712,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 802,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1617,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 807,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 39.28,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1601,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 241,
+            "orb_poison": 3,
+            "pod_safe": 2,
+            "pod_toxic": 7,
+            "deaths": 7
+          },
+          "season_b_inverted": {
+            "orb_food": 208,
+            "orb_poison": 4,
+            "pod_safe": 74,
+            "pod_toxic": 8,
+            "deaths": 3
+          },
+          "season_a_return": {
+            "orb_food": 194,
+            "orb_poison": 2,
+            "pod_safe": 0,
+            "pod_toxic": 0,
+            "deaths": 13
+          }
+        }
+      }
+    ],
+    "muted_solo_circuit": [
+      {
+        "kind": "muted_solo_circuit",
+        "seed": 42,
+        "params_per_agent": 1680,
+        "combined_deaths": 38,
+        "return_deaths": 14,
+        "pod_safe_eats": 42,
+        "pod_toxic_hits": 40,
+        "pod_precision": 0.5122,
+        "return_pod_precision": 0.0,
+        "orb_precision": 0.9871,
+        "return_first_150": {
+          "safe": 34,
+          "poison": 2,
+          "deaths": 4
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          }
+        },
+        "mean_mi_bits": 0.0,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 803,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 42.41,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1603,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 811,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.2,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1608,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 200,
+            "orb_poison": 3,
+            "pod_safe": 42,
+            "pod_toxic": 38,
+            "deaths": 12
+          },
+          "season_b_inverted": {
+            "orb_food": 215,
+            "orb_poison": 3,
+            "pod_safe": 0,
+            "pod_toxic": 2,
+            "deaths": 12
+          },
+          "season_a_return": {
+            "orb_food": 197,
+            "orb_poison": 2,
+            "pod_safe": 0,
+            "pod_toxic": 0,
+            "deaths": 14
+          }
+        }
+      },
+      {
+        "kind": "muted_solo_circuit",
+        "seed": 43,
+        "params_per_agent": 1680,
+        "combined_deaths": 29,
+        "return_deaths": 6,
+        "pod_safe_eats": 39,
+        "pod_toxic_hits": 37,
+        "pod_precision": 0.5132,
+        "return_pod_precision": 0.0,
+        "orb_precision": 0.9905,
+        "return_first_150": {
+          "safe": 42,
+          "poison": 2,
+          "deaths": 2
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          }
+        },
+        "mean_mi_bits": 0.0,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 806,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 39.88,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1603,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 39.81,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 812,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1606,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 211,
+            "orb_poison": 2,
+            "pod_safe": 29,
+            "pod_toxic": 29,
+            "deaths": 11
+          },
+          "season_b_inverted": {
+            "orb_food": 190,
+            "orb_poison": 2,
+            "pod_safe": 10,
+            "pod_toxic": 8,
+            "deaths": 12
+          },
+          "season_a_return": {
+            "orb_food": 222,
+            "orb_poison": 2,
+            "pod_safe": 0,
+            "pod_toxic": 0,
+            "deaths": 6
+          }
+        }
+      },
+      {
+        "kind": "muted_solo_circuit",
+        "seed": 44,
+        "params_per_agent": 1680,
+        "combined_deaths": 35,
+        "return_deaths": 10,
+        "pod_safe_eats": 29,
+        "pod_toxic_hits": 34,
+        "pod_precision": 0.4603,
+        "return_pod_precision": 0.0,
+        "orb_precision": 0.9906,
+        "return_first_150": {
+          "safe": 32,
+          "poison": 2,
+          "deaths": 3
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          }
+        },
+        "mean_mi_bits": 0.0,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 803,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1603,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 39.62,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 810,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 39.19,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1605,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 208,
+            "orb_poison": 2,
+            "pod_safe": 17,
+            "pod_toxic": 21,
+            "deaths": 14
+          },
+          "season_b_inverted": {
+            "orb_food": 214,
+            "orb_poison": 2,
+            "pod_safe": 12,
+            "pod_toxic": 13,
+            "deaths": 11
+          },
+          "season_a_return": {
+            "orb_food": 209,
+            "orb_poison": 2,
+            "pod_safe": 0,
+            "pod_toxic": 0,
+            "deaths": 10
+          }
+        }
+      },
+      {
+        "kind": "muted_solo_circuit",
+        "seed": 45,
+        "params_per_agent": 1680,
+        "combined_deaths": 43,
+        "return_deaths": 15,
+        "pod_safe_eats": 7,
+        "pod_toxic_hits": 10,
+        "pod_precision": 0.4118,
+        "return_pod_precision": 0.0,
+        "orb_precision": 0.989,
+        "return_first_150": {
+          "safe": 33,
+          "poison": 2,
+          "deaths": 4
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.0,
+            "A1_to_A0": 0.0,
+            "mean": 0.0
+          }
+        },
+        "mean_mi_bits": 0.0,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            },
+            "A1_to_A0": {
+              "convention": "MUTED",
+              "distinct_symbols": false
+            }
+          }
+        },
+        "agent0_switches": [
+          {
+            "tick": 801,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1602,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 40.0,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "agent1_switches": [
+          {
+            "tick": 804,
+            "event": "spawn_new_regime",
+            "from": 0,
+            "to": 1,
+            "surprise": 40.0,
+            "obj": "Orb Alpha",
+            "season": "B"
+          },
+          {
+            "tick": 1611,
+            "event": "recall_old_regime",
+            "from": 1,
+            "to": 0,
+            "surprise": 39.61,
+            "obj": "Orb Beta",
+            "season": "A"
+          }
+        ],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 213,
+            "orb_poison": 3,
+            "pod_safe": 0,
+            "pod_toxic": 2,
+            "deaths": 14
+          },
+          "season_b_inverted": {
+            "orb_food": 221,
+            "orb_poison": 2,
+            "pod_safe": 7,
+            "pod_toxic": 8,
+            "deaths": 14
+          },
+          "season_a_return": {
+            "orb_food": 194,
+            "orb_poison": 2,
+            "pod_safe": 0,
+            "pod_toxic": 0,
+            "deaths": 15
+          }
+        }
+      }
+    ],
+    "emergent_comms_no_gate": [
+      {
+        "kind": "emergent_comms_no_gate",
+        "seed": 42,
+        "params_per_agent": 1680,
+        "combined_deaths": 37,
+        "return_deaths": 12,
+        "pod_safe_eats": 106,
+        "pod_toxic_hits": 13,
+        "pod_precision": 0.8908,
+        "return_pod_precision": 1.0,
+        "orb_precision": 0.925,
+        "return_first_150": {
+          "safe": 28,
+          "poison": 19,
+          "deaths": 9
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.522,
+            "A1_to_A0": 0.4378,
+            "mean": 0.4799
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.8568,
+            "A1_to_A0": 0.8374,
+            "mean": 0.8471
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.5832,
+            "A1_to_A0": 0.8797,
+            "mean": 0.7315
+          }
+        },
+        "mean_mi_bits": 0.6862,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -18.7,
+              "listener_pred_sym1": -33.2,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -37.0,
+              "listener_pred_sym1": -26.1,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 48.5,
+              "listener_pred_sym1": -38.5,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -42.9,
+              "listener_pred_sym1": -33.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          }
+        },
+        "agent0_switches": [],
+        "agent1_switches": [],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 209,
+            "orb_poison": 2,
+            "pod_safe": 79,
+            "pod_toxic": 6,
+            "deaths": 0
+          },
+          "season_b_inverted": {
+            "orb_food": 179,
+            "orb_poison": 27,
+            "pod_safe": 0,
+            "pod_toxic": 7,
+            "deaths": 25
+          },
+          "season_a_return": {
+            "orb_food": 204,
+            "orb_poison": 19,
+            "pod_safe": 27,
+            "pod_toxic": 0,
+            "deaths": 12
+          }
+        }
+      },
+      {
+        "kind": "emergent_comms_no_gate",
+        "seed": 43,
+        "params_per_agent": 1680,
+        "combined_deaths": 23,
+        "return_deaths": 11,
+        "pod_safe_eats": 121,
+        "pod_toxic_hits": 23,
+        "pod_precision": 0.8403,
+        "return_pod_precision": 0.7705,
+        "orb_precision": 0.9165,
+        "return_first_150": {
+          "safe": 34,
+          "poison": 42,
+          "deaths": 11
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.4306,
+            "A1_to_A0": 0.5185,
+            "mean": 0.4745
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.6307,
+            "A1_to_A0": 0.5412,
+            "mean": 0.5859
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.5038,
+            "A1_to_A0": 0.0002,
+            "mean": 0.252
+          }
+        },
+        "mean_mi_bits": 0.4375,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.797,
+              "toxic_prob": 0.999,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": 48.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 0.999,
+              "toxic_prob": 0.797,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 47.8,
+              "listener_pred_sym1": -38.1,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 40.2,
+              "listener_pred_sym1": -39.3,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "COLLAPSED"
+            }
+          }
+        },
+        "agent0_switches": [],
+        "agent1_switches": [],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 217,
+            "orb_poison": 3,
+            "pod_safe": 35,
+            "pod_toxic": 4,
+            "deaths": 3
+          },
+          "season_b_inverted": {
+            "orb_food": 199,
+            "orb_poison": 22,
+            "pod_safe": 39,
+            "pod_toxic": 5,
+            "deaths": 9
+          },
+          "season_a_return": {
+            "orb_food": 199,
+            "orb_poison": 31,
+            "pod_safe": 47,
+            "pod_toxic": 14,
+            "deaths": 11
+          }
+        }
+      },
+      {
+        "kind": "emergent_comms_no_gate",
+        "seed": 44,
+        "params_per_agent": 1680,
+        "combined_deaths": 29,
+        "return_deaths": 16,
+        "pod_safe_eats": 143,
+        "pod_toxic_hits": 49,
+        "pod_precision": 0.7448,
+        "return_pod_precision": 0.6047,
+        "orb_precision": 0.9174,
+        "return_first_150": {
+          "safe": 35,
+          "poison": 42,
+          "deaths": 13
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.6013,
+            "A1_to_A0": 0.877,
+            "mean": 0.7391
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.5882,
+            "A1_to_A0": 0.3044,
+            "mean": 0.4463
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.4641,
+            "A1_to_A0": 0.0036,
+            "mean": 0.2339
+          }
+        },
+        "mean_mi_bits": 0.4731,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 47.8,
+              "listener_pred_sym1": -38.8,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.88,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -36.7,
+              "listener_pred_sym1": 46.3,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 0.529,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -33.1,
+              "listener_pred_sym1": -35.2,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 15.7,
+              "listener_pred_sym1": -39.6,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": false,
+              "listener_pred_sym0": -36.7,
+              "listener_pred_sym1": -4.4,
+              "convention": "COLLAPSED"
+            }
+          }
+        },
+        "agent0_switches": [],
+        "agent1_switches": [],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 210,
+            "orb_poison": 3,
+            "pod_safe": 42,
+            "pod_toxic": 7,
+            "deaths": 4
+          },
+          "season_b_inverted": {
+            "orb_food": 209,
+            "orb_poison": 23,
+            "pod_safe": 49,
+            "pod_toxic": 8,
+            "deaths": 9
+          },
+          "season_a_return": {
+            "orb_food": 214,
+            "orb_poison": 31,
+            "pod_safe": 52,
+            "pod_toxic": 34,
+            "deaths": 16
+          }
+        }
+      },
+      {
+        "kind": "emergent_comms_no_gate",
+        "seed": 45,
+        "params_per_agent": 1680,
+        "combined_deaths": 34,
+        "return_deaths": 18,
+        "pod_safe_eats": 99,
+        "pod_toxic_hits": 20,
+        "pod_precision": 0.8319,
+        "return_pod_precision": 0.7778,
+        "orb_precision": 0.9206,
+        "return_first_150": {
+          "safe": 30,
+          "poison": 38,
+          "deaths": 14
+        },
+        "mutual_information_bits": {
+          "season_a_late": {
+            "A0_to_A1": 0.2584,
+            "A1_to_A0": 0.7706,
+            "mean": 0.5145
+          },
+          "season_b_late": {
+            "A0_to_A1": 0.512,
+            "A1_to_A0": 0.5999,
+            "mean": 0.5559
+          },
+          "season_a_return_late": {
+            "A0_to_A1": 0.7725,
+            "A1_to_A0": 0.5865,
+            "mean": 0.6795
+          }
+        },
+        "mean_mi_bits": 0.5833,
+        "dictionaries": {
+          "tick_795": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 0.528,
+              "toxic_prob": 0.987,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -35.6,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 0.899,
+              "toxic_prob": 0.999,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.0,
+              "listener_pred_sym1": -38.0,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          },
+          "tick_1595": {
+            "season": "B",
+            "A0_to_A1": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -40.4,
+              "listener_pred_sym1": 46.6,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": 47.9,
+              "listener_pred_sym1": -39.3,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            }
+          },
+          "tick_2395": {
+            "season": "A",
+            "A0_to_A1": {
+              "safe_symbol": 0,
+              "toxic_symbol": 1,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -41.9,
+              "listener_pred_sym1": -25.5,
+              "convention": "Sym0=SAFE / Sym1=TOXIC"
+            },
+            "A1_to_A0": {
+              "safe_symbol": 1,
+              "toxic_symbol": 0,
+              "safe_prob": 1.0,
+              "toxic_prob": 1.0,
+              "distinct_symbols": true,
+              "listener_pred_sym0": -38.2,
+              "listener_pred_sym1": 32.8,
+              "convention": "Sym1=SAFE / Sym0=TOXIC"
+            }
+          }
+        },
+        "agent0_switches": [],
+        "agent1_switches": [],
+        "phases": {
+          "season_a_init": {
+            "orb_food": 236,
+            "orb_poison": 4,
+            "pod_safe": 0,
+            "pod_toxic": 3,
+            "deaths": 8
+          },
+          "season_b_inverted": {
+            "orb_food": 198,
+            "orb_poison": 20,
+            "pod_safe": 64,
+            "pod_toxic": 7,
+            "deaths": 8
+          },
+          "season_a_return": {
+            "orb_food": 192,
+            "orb_poison": 30,
+            "pod_safe": 35,
+            "pod_toxic": 10,
+            "deaths": 18
+          }
+        }
+      }
+    ]
+  }
+}
