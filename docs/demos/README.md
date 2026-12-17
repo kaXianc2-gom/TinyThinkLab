@@ -1,10 +1,10 @@
 # Interactive Browser Sandboxes
 
-This directory contains three self-contained HTML5 visualizers corresponding to the `v5.0`, `v5.5`, and `v6.0` environments:
+This directory contains three self-contained HTML5 visualizers corresponding to the `v5.0`, `v5.5`, and `v6.0` environments (also hosted live via [GitHub Pages](https://kaxianc2-gom.github.io/AI/)):
 
-- `v5_0_homeostatic_creature.html` — Single-agent shifting-law survival and epistemic curiosity.
-- `v5_5_thought_chain.html` — Two-step delayed-gratification planning (`-6` charging cost -> `+52` unlock) and external symbol grounding (`SIG_PING` vs `SIG_WARN`).
-- `v6_0_social_language.html` — Dual-agent asymmetric perception and zero-dictionary emergent signaling.
+- [`v5_0_homeostatic_creature.html`](https://kaxianc2-gom.github.io/AI/demos/v5_0_homeostatic_creature.html) — Single-agent shifting-law survival and epistemic curiosity.
+- [`v5_5_thought_chain.html`](https://kaxianc2-gom.github.io/AI/demos/v5_5_thought_chain.html) — Two-step delayed-gratification planning (`-6` charging cost -> `+52` unlock) and external symbol grounding (`SIG_PING` vs `SIG_WARN`).
+- [`v6_0_social_language.html`](https://kaxianc2-gom.github.io/AI/demos/v6_0_social_language.html) — Dual-agent asymmetric perception and zero-dictionary emergent signaling.
 
 ## Methodological Note (Important)
 

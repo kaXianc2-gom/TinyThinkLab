@@ -3,8 +3,11 @@
 **一个零本地显卡可复现的白盒机制可解释性、回路隔离持续学习与主动推理实验仓库**
 
 [![Tests](https://img.shields.io/badge/pytest-36%20passed-2ea44f)](#复现指南)
+[![Live Demos](https://img.shields.io/badge/GitHub%20Pages-Live%20Demos-0891b2)](https://kaxianc2-gom.github.io/AI/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](#复现指南)
+
+> **在线体验（无需安装）**：[GitHub Pages 导航页](https://kaxianc2-gom.github.io/AI/) · [v5.0 稳态生命体沙盒](https://kaxianc2-gom.github.io/AI/demos/v5_0_homeostatic_creature.html) · [v5.5 延迟满足思考链沙盒](https://kaxianc2-gom.github.io/AI/demos/v5_5_thought_chain.html) · [v6.0 双生命体涌现语言沙盒](https://kaxianc2-gom.github.io/AI/demos/v6_0_social_language.html) · [技术报告 PDF](https://kaxianc2-gom.github.io/AI/TinyThinkLab_Technical_Report.pdf)
 
 ---
 
@@ -42,7 +45,7 @@
 详细公式推导、超参数表与完整逐字案例见正式技术报告：[docs/TinyThinkLab_Technical_Report.pdf](docs/TinyThinkLab_Technical_Report.pdf)（生成脚本位于 [scripts/generate_pdf_report.py](scripts/generate_pdf_report.py)）。以下所有定量数据均直接来自 `experiments/*.json`，多随机种子实验统一采用**双侧精确 Fisher–Pitman 置换检验**（$n=5$ 时理论最小精确 $p = 2/\binom{10}{5} = 0.00794$）。
 
 ### 3.1 静态循环推理电路与零遗忘门控（`v1.0`）
-在零图重叠的 8 节点状态追踪任务上，仅以 1–4 步终态答案监督训练 35,208 参数的循环 Transformer（[`TinyLoopedThinker`](src/models/tiny_looped_thinker.py)）：
+在零图重叠的 8 节点状态追踪任务上，仅以 1–4 步终态答案监督训练 35,208 参数的循环 Transformer（[`TinyLoopedThinker`](src/models/whitebox_thinker.py)）：
 
 | 实验阶段 | 核心对照与观察 | 实测结果 |
 |---|---|---|
@@ -111,6 +114,7 @@
 ```text
 tiny_think_lab/
 ├── docs/
+│   ├── index.html                          # GitHub Pages 交互沙盒与报告在线导航页
 │   ├── TinyThinkLab_Technical_Report.pdf   # 学术版技术报告（含公式、文献、5-Seed 检验与失败分析）
 │   └── demos/                              # v5.0 / v5.5 / v6.0 纯前端 HTML5 交互沙盒
 ├── experiments/                            # 各阶段原始实验 JSON 日志（含逐种子数据与 p 值）

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>TinyThinkLab — 交互沙盒与技术报告导航</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-light: #f8fafc;
+      --bg-dark: #0b1120;
+      --card-light: #ffffff;
+      --card-dark: #111827;
+      --subtle-light: #f1f5f9;
+      --subtle-dark: #1e293b;
+      --border-light: #e2e8f0;
+      --border-dark: #1f2937;
+      --fg-light: #0f172a;
+      --fg-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #0891b2;
+      --accent-dark: #22d3ee;
+
+      --bg: var(--bg-light);
+      --card: var(--card-light);
+      --subtle: var(--subtle-light);
+      --border: var(--border-light);
+      --fg: var(--fg-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --card: var(--card-dark);
+        --subtle: var(--subtle-dark);
+        --border: var(--border-dark);
+        --fg: var(--fg-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --card: light-dark(var(--card-light), var(--card-dark));
+        --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --fg: light-dark(var(--fg-light), var(--fg-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 3.5rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.25; }
+    .subtitle { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.98rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--fg);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04131c;
+    }
+    @media (prefers-color-scheme: light) {
+      .btn-primary { color: #ffffff; }
+    }
+    h2 { font-size: 1.15rem; margin: 1.5rem 0 0.9rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--subtle);
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .meta {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .note {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .note strong { color: var(--fg); }
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">TinyThinkLab · Interactive Demos &amp; Technical Report</div>
+      <h1>白盒机制可解释性、回路隔离持续学习与主动推理实验</h1>
+      <p class="subtitle">
+        无需本地显卡即可复现的微型白盒神经网络实验仓库（36/36 pytest 通过，MIT 开源）。在下方可直接打开三个 HTML5 交互沙盒，或在线阅读完整学术版技术报告。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./TinyThinkLab_Technical_Report.pdf" target="_blank" rel="noopener">📄 阅读技术报告 (PDF)</a>
+        <a class="btn" href="https://github.com/kaXianc2-gom/AI" target="_blank" rel="noopener">💻 GitHub 源码仓库</a>
+        <a class="btn" href="https://github.com/kaXianc2-gom/AI/tree/main/docs/demos" target="_blank" rel="noopener">🗂️ 沙盒源码目录</a>
+      </div>
+    </header>
+
+    <h2>在线 HTML5 交互沙盒</h2>
+    <section class="grid" aria-label="交互沙盒列表">
+      <article class="card">
+        <div>
+          <span class="tag">v5.0 · Homeostatic Active Inference</span>
+          <h3>零 LLM 稳态因果生命体</h3>
+          <p>在 9×9 连续扣血、规律会突然反转的世界中，实时观察预期自由能驱动的好奇探索、饥饿避险以及白盒电路门控的零遗忘季节切换。</p>
+          <div class="meta">PyTorch 基准：2,892 params · 0.4 ± 0.8 死亡 (vs 31.0 / 78.2)</div>
+        </div>
+        <a class="btn btn-primary" href="./demos/v5_0_homeostatic_creature.html">启动 v5.0 沙盒 →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">v5.5 · Delayed Gratification &amp; Grounding</span>
+          <h3>延迟满足两步思考链与内生信号</h3>
+          <p>体验先承受 -6 代谢代价采集催化水晶、再开启 +52 宝库的两步前瞻推演，以及对无预设词典外部信号（SIG_PING / SIG_WARN）的在线物理接地。</p>
+          <div class="meta">PyTorch 基准：3,672 params · 405.2 开锁 (95.8%) · 回归 0 死亡</div>
+        </div>
+        <a class="btn btn-primary" href="./demos/v5_5_thought_chain.html">启动 v5.5 沙盒 →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">v6.0 · Emergent Communication</span>
+          <h3>双生命体感知不对称与涌现语言</h3>
+          <p>两个 1,680 参数生命体只能看穿对方高能盲荚的隐藏极性，在零词典条件下自发演化双语通信协议；支持手动禁言、反转世界与关闭门控干预。</p>
+          <div class="meta">PyTorch 基准：1,680 params/agent · 盲荚准确率 88.2% (vs 43.7%)</div>
+        </div>
+        <a class="btn btn-primary" href="./demos/v6_0_social_language.html">启动 v6.0 沙盒 →</a>
+      </article>
+    </section>
+
+    <aside class="note">
+      <strong>方法学说明：</strong>
+      上述三个 HTML5 沙盒在浏览器前端运行轻量级 JavaScript 近似引擎，用于直观演示反转世界法则、关闭回路门控或禁言通道等因果干预。README 与技术报告中的所有定量基准表格与精确 Fisher–Pitman 置换检验 <em>p</em> 值均严格来自仓库 <code>src/v5/</code> 与 <code>src/v6/</code> 中的 PyTorch 神经网络实现及 <code>experiments/</code> 原始日志。
+    </aside>
+
+    <footer>
+      TinyThinkLab · MIT License · <a href="https://github.com/kaXianc2-gom/AI">github.com/kaXianc2-gom/AI</a>
+    </footer>
+  </main>
+</body>
+</html>
