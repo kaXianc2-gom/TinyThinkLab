@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>TinyThinkLab v5.0 · 零大模型白盒因果生命体交互沙盒</title>
+  <title>TinyThinkLab v5.0 · Zero-LLM Homeostatic Causal Creature Sandbox</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -56,22 +56,26 @@
         <div class="text-xs font-mono uppercase tracking-wider text-[var(--primary)] font-semibold">
           TinyThinkLab v5.0 · Zero-LLM · Zero-SFT · Active Inference &amp; Circuit Gating
         </div>
-        <h1 class="text-lg sm:text-xl font-bold mt-0.5">白盒内稳态因果生命体 · 实时持续运行沙盒</h1>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+        <h1 class="text-lg sm:text-xl font-bold mt-0.5" data-i18n="heading">白盒内稳态因果生命体 · 实时持续运行沙盒</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1" data-i18n-html="subtitle">
           彻底抛弃 15 亿大模型底座，仅靠 <span class="font-mono font-semibold text-[var(--foreground)]">2,892 参数</span> 自主存活：通过真实代谢消耗、精确度加权预测误差与正交电路门控，在未知与法则突变的世界中持续在线学习。
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a id="linkHome" href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90" data-i18n="navHome">← 返回导航</a>
+        <button id="btnLang" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+          🌐 English
+        </button>
         <button id="btnPlay" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
           ⏸ 暂停运行
         </button>
-        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer" data-i18n="btnReset">
           ↺ 重置出生
         </button>
         <select id="selSpeed" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
-          <option value="220">慢速观察 (1×)</option>
-          <option value="85" selected>标准流速 (3×)</option>
-          <option value="25">高速演化 (10×)</option>
+          <option value="220" data-i18n="spdSlow">慢速观察 (1×)</option>
+          <option value="85" selected data-i18n="spdStd">标准流速 (3×)</option>
+          <option value="25" data-i18n="spdFast">高速演化 (10×)</option>
         </select>
       </div>
     </div>
@@ -83,7 +87,7 @@
       <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-xs">
-            <span class="font-semibold">当前世界法则:</span>
+            <span class="font-semibold" data-i18n="lawLabel">当前世界法则:</span>
             <span id="lawBadge" class="px-2 py-0.5 rounded-full font-mono font-bold text-xs bg-[var(--success)] text-white">Season A · 红绿滋养 / 蓝黄剧毒</span>
           </div>
           <span id="tickReadout" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">Tick: 0</span>
@@ -95,34 +99,34 @@
 
         <!-- Legend -->
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
-          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:#ef4444"></span>红圆果</span>
-          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:#3b82f6"></span>蓝方晶</span>
-          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3" style="background:#10b981;clip-path:polygon(50% 0%,0% 100%,100% 100%)"></span>绿三角</span>
-          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rotate-45 scale-75" style="background:#f59e0b"></span>黄菱刺</span>
-          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:#a855f7"></span>紫星体(未知)</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:#ef4444"></span><span data-i18n="leg1">红圆果</span></span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-sm" style="background:#3b82f6"></span><span data-i18n="leg2">蓝方晶</span></span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3" style="background:#10b981;clip-path:polygon(50% 0%,0% 100%,100% 100%)"></span><span data-i18n="leg3">绿三角</span></span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rotate-45 scale-75" style="background:#f59e0b"></span><span data-i18n="leg4">黄菱刺</span></span>
+          <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:#a855f7"></span><span data-i18n="leg5">紫星体(未知)</span></span>
         </div>
 
         <!-- Observer Intervention Buttons -->
         <div class="pt-2 border-t border-[var(--border)] space-y-2">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)]">上帝观察者实时干预（随时测试它的自主适应与零遗忘）：</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]" data-i18n="godTitle">上帝观察者实时干预（随时测试它的自主适应与零遗忘）：</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button id="btnInvertLaw" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--warning)] text-white hover:opacity-90 cursor-pointer">
+            <button id="btnInvertLaw" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--warning)] text-white hover:opacity-90 cursor-pointer" data-i18n="btnInvert">
               ⚡ 反转世界法则
             </button>
-            <button id="btnSpawnNovel" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            <button id="btnSpawnNovel" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--accent)] text-white border border-[var(--border)] hover:opacity-90 cursor-pointer" data-i18n="btnNovel">
               ✨ 投放未知紫星
             </button>
-            <button id="btnStarve" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            <button id="btnStarve" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer" data-i18n="btnStarve">
               🩸 降至饥饿(24)
             </button>
-            <button id="btnFeed" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer">
+            <button id="btnFeed" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 cursor-pointer" data-i18n="btnFeed">
               🔋 充盈能量(88)
             </button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
             <label class="flex items-center gap-2 text-[var(--muted-foreground)] cursor-pointer">
               <input id="chkCircuitGate" type="checkbox" checked class="accent-[var(--primary)]" />
-              启用白盒电路门控（关闭后退化为“会灾难性遗忘的普通在线网络”）
+              <span data-i18n="chkGateLabel">启用白盒电路门控（关闭后退化为“会灾难性遗忘的普通在线网络”）</span>
             </label>
           </div>
         </div>
@@ -134,28 +138,28 @@
         <!-- Homeostasis & Emergent Mood -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold">白盒大脑实时生理与认知遥测</h2>
+            <h2 class="text-sm font-bold" data-i18n="telemetryTitle">白盒大脑实时生理与认知遥测</h2>
             <span id="moodBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">探索好奇</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)]">当前激活电路</div>
+              <div class="text-[var(--muted-foreground)]" data-i18n="cardRegime">当前激活电路</div>
               <div id="regimeVal" class="font-mono text-base font-bold text-[var(--primary)] mt-0.5">Regime 0</div>
               <div id="regimeCount" class="text-[var(--muted-foreground)]">已开辟 1 套</div>
             </div>
             <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)]">累计死亡 / 精准率</div>
+              <div class="text-[var(--muted-foreground)]" data-i18n="cardDeaths">累计死亡 / 精准率</div>
               <div id="deathPrecVal" class="font-mono text-base font-bold text-[var(--success)] mt-0.5">0 死 · --</div>
               <div id="eatCounts" class="text-[var(--muted-foreground)]">食 0 · 毒 0</div>
             </div>
             <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)]">好奇心权重 β</div>
+              <div class="text-[var(--muted-foreground)]" data-i18n="cardBeta">好奇心权重 β</div>
               <div id="betaVal" class="font-mono text-base font-bold mt-0.5">+2.60</div>
               <div id="betaDesc" class="text-[var(--muted-foreground)]">饱腹→主动探索</div>
             </div>
             <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)]">DMN 静默回放</div>
+              <div class="text-[var(--muted-foreground)]" data-i18n="cardDmn">DMN 静默回放</div>
               <div id="dmnVal" class="font-mono text-base font-bold mt-0.5">0 次</div>
               <div id="switchVal" class="text-[var(--muted-foreground)]">电路切换 0 次</div>
             </div>
@@ -165,7 +169,7 @@
           <div class="space-y-2 text-xs">
             <div>
               <div class="flex justify-between mb-1">
-                <span class="text-[var(--muted-foreground)]">内稳态能量 Energy（每步消耗 -1.4，归零则代谢崩溃）</span>
+                <span class="text-[var(--muted-foreground)]" data-i18n="energyLabel">内稳态能量 Energy（每步消耗 -1.4，归零则代谢崩溃）</span>
                 <span id="energyText" class="font-mono font-bold tabular-nums">75.0 / 100</span>
               </div>
               <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
@@ -175,7 +179,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <div class="flex justify-between mb-1">
-                  <span class="text-[var(--muted-foreground)]">预测误差惊奇度 Surprise</span>
+                  <span class="text-[var(--muted-foreground)]" data-i18n="surpriseLabel">预测误差惊奇度 Surprise</span>
                   <span id="surpriseText" class="font-mono font-bold tabular-nums">0.0</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
@@ -184,7 +188,7 @@
               </div>
               <div>
                 <div class="flex justify-between mb-1">
-                  <span class="text-[var(--muted-foreground)]">视野最大认知不确定性 Std</span>
+                  <span class="text-[var(--muted-foreground)]" data-i18n="uncertLabel">视野最大认知不确定性 Std</span>
                   <span id="uncertText" class="font-mono font-bold tabular-nums">0.0</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
@@ -196,15 +200,15 @@
 
           <!-- World Model Live Beliefs per Object -->
           <div>
-            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5">当前电路内部世界模型信念（预测能量变化 ± 未知方差）：</div>
+            <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-1.5" data-i18n="beliefTitle">当前电路内部世界模型信念（预测能量变化 ± 未知方差）：</div>
             <div id="beliefGrid" class="grid grid-cols-5 gap-1.5 text-center text-xs font-mono"></div>
           </div>
         </div>
 
         <!-- Live Event Log -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">持续意识事件流（实时记录惊奇、开辟电路与瞬间唤醒）</h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold" data-i18n="logTitle">持续意识事件流（实时记录惊奇、开辟电路与瞬间唤醒）</h2>
             <span id="planReadout" class="text-xs font-mono text-[var(--muted-foreground)]">等待起步</span>
           </div>
           <div id="eventLog" class="text-xs font-mono space-y-1 max-h-36 overflow-y-auto pr-1 text-[var(--muted-foreground)]"></div>
@@ -212,68 +216,68 @@
       </div>
     </div>
 
-    <!-- Verified PyTorch 3-Seed Scientific Benchmark -->
+    <!-- Verified PyTorch Scientific Benchmark -->
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-sm font-bold">PyTorch 实测：3 种子 × 3,600 时间步突变世界严格对照（零外部底座、零 SFT 标签）</h2>
+        <h2 class="text-sm font-bold" data-i18n="benchTitle">PyTorch 实测：3 种子 × 3,600 时间步突变世界严格对照（零外部底座、零 SFT 标签）</h2>
         <span class="text-xs font-mono text-[var(--muted-foreground)]">experiments/v5_life_benchmark.json</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs border-collapse">
           <thead>
             <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
-              <th class="py-2 pr-3">生命体架构</th>
-              <th class="py-2 pr-3">总参数量</th>
-              <th class="py-2 pr-3">3,600 步死亡次数</th>
-              <th class="py-2 pr-3">全局觅食精准率</th>
-              <th class="py-2 pr-3">法则反转 Season B</th>
-              <th class="py-2 pr-3">回归 Season A</th>
-              <th class="py-2">回归前 150 步误毒次数</th>
+              <th class="py-2 pr-3" data-i18n="thArch">生命体架构</th>
+              <th class="py-2 pr-3" data-i18n="thParams">总参数量</th>
+              <th class="py-2 pr-3" data-i18n="thDeaths">3,600 步死亡次数</th>
+              <th class="py-2 pr-3" data-i18n="thPrec">全局觅食精准率</th>
+              <th class="py-2 pr-3" data-i18n="thSeasonB">法则反转 Season B</th>
+              <th class="py-2 pr-3" data-i18n="thReturnA">回归 Season A</th>
+              <th class="py-2" data-i18n="thRetPoison">回归前 150 步误毒次数</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[var(--border)] font-mono">
             <tr class="font-bold text-[var(--success)]">
-              <td class="py-2 pr-3 font-sans">Ours · 白盒电路门控主动推理体 (v5.0)</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowOurs">Ours · 白盒电路门控主动推理体 (v5.0)</td>
               <td class="py-2 pr-3">2,892</td>
-              <td class="py-2 pr-3">0.7 ± 0.9（Seed 42 为 0 死！）</td>
+              <td class="py-2 pr-3" data-i18n="rowOursDeaths">0.7 ± 0.9（Seed 42 为 0 死！）</td>
               <td class="py-2 pr-3">98.7%</td>
               <td class="py-2 pr-3">99.0%</td>
               <td class="py-2 pr-3">98.5%</td>
-              <td class="py-2">7.3 次（Seed 42 仅 2 次）</td>
+              <td class="py-2" data-i18n="rowOursPoison">7.3 次（Seed 42 仅 2 次）</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-sans">对照 · 普通在线学习 MLP（无电路门控）</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowNaive">对照 · 普通在线学习 MLP（无电路门控）</td>
               <td class="py-2 pr-3">513</td>
-              <td class="py-2 pr-3 text-[var(--warning)]">32.0 ± 2.9（多死 46 倍）</td>
+              <td class="py-2 pr-3 text-[var(--warning)]" data-i18n="rowNaiveDeaths">32.0 ± 2.9（多死 46 倍）</td>
               <td class="py-2 pr-3">94.0%</td>
               <td class="py-2 pr-3">91.3%</td>
               <td class="py-2 pr-3">92.1%</td>
-              <td class="py-2 text-[var(--error)]">23.3 次（严重遗忘旧法则）</td>
+              <td class="py-2 text-[var(--error)]" data-i18n="rowNaivePoison">23.3 次（严重遗忘旧法则）</td>
             </tr>
             <tr class="text-[var(--muted-foreground)]">
-              <td class="py-2 pr-3 font-sans">基线 · 随机游走对照</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowRand">基线 · 随机游走对照</td>
               <td class="py-2 pr-3">0</td>
               <td class="py-2 pr-3">92.7 ± 6.8</td>
               <td class="py-2 pr-3">50.6%</td>
               <td class="py-2 pr-3">43.9%</td>
               <td class="py-2 pr-3">53.9%</td>
-              <td class="py-2">16.0 次</td>
+              <td class="py-2" data-i18n="rowRandPoison">16.0 次</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
         <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-semibold text-[var(--primary)]">1. 真正知道“我不知道”</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">未知紫星体首次出现时，集成世界模型不确定性飙升至 <span class="font-mono text-[var(--foreground)]">11.45</span>（已知物体的 3 倍）；饱腹时好奇趋近 (<span class="font-mono">+20.16</span>)，饥饿时避险回避 (<span class="font-mono">-30.23</span>)。</div>
+          <div class="font-semibold text-[var(--primary)]" data-i18n="feat1T">1. 真正知道“我不知道”</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5" data-i18n-html="feat1D">未知紫星体首次出现时，集成世界模型不确定性飙升至 <span class="font-mono text-[var(--foreground)]">11.45</span>（已知物体的 3 倍）；饱腹时好奇趋近 (<span class="font-mono">+20.16</span>)，饥饿时避险回避 (<span class="font-mono">-30.23</span>)。</div>
         </div>
         <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-semibold text-[var(--success)]">2. 2 步开辟新电路 · 1 步零遗忘唤醒</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5">Tick 1201 世界法则反转 → Tick 1203（仅 2 步）自主开辟 <span class="font-mono">Regime 1</span>；Tick 2401 旧法则回归 → Tick 2402（仅 1 步！）瞬时切回 <span class="font-mono">Regime 0</span>。</div>
+          <div class="font-semibold text-[var(--success)]" data-i18n="feat2T">2. 2 步开辟新电路 · 1 步零遗忘唤醒</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5" data-i18n-html="feat2D">Tick 1201 世界法则反转 → Tick 1203（仅 2 步）自主开辟 <span class="font-mono">Regime 1</span>；Tick 2401 旧法则回归 → Tick 2402（仅 1 步！）瞬时切回 <span class="font-mono">Regime 0</span>。</div>
         </div>
         <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-semibold text-[var(--warning)]">3. 100% 正交隔离神经元电路</div>
-          <div class="text-[var(--muted-foreground)] mt-0.5"><span class="font-mono">Regime 0</span> 与 <span class="font-mono">Regime 1</span> 的 MLP 神经元门控余弦相似度严格为 <span class="font-mono">0.0000</span>，Top-12 核心神经元重叠数为 <span class="font-mono">0</span>，彻底阻断遗忘。</div>
+          <div class="font-semibold text-[var(--warning)]" data-i18n="feat3T">3. 100% 正交隔离神经元电路</div>
+          <div class="text-[var(--muted-foreground)] mt-0.5" data-i18n-html="feat3D"><span class="font-mono">Regime 0</span> 与 <span class="font-mono">Regime 1</span> 的 MLP 神经元门控余弦相似度严格为 <span class="font-mono">0.0000</span>，Top-12 核心神经元重叠数为 <span class="font-mono">0</span>，彻底阻断遗忘。</div>
         </div>
       </div>
     </div>
@@ -281,15 +285,131 @@
 
 <script>
 (() => {
+  // Bilingual i18n helper
+  const I18N = {
+    zh: {
+      pageTitle: "TinyThinkLab v5.0 · 零大模型白盒因果生命体交互沙盒",
+      langBtn: "🌐 English",
+      navHome: "← 返回导航",
+      heading: "白盒内稳态因果生命体 · 实时持续运行沙盒",
+      subtitle: '彻底抛弃 15 亿大模型底座，仅靠 <span class="font-mono font-semibold text-[var(--foreground)]">2,892 参数</span> 自主存活：通过真实代谢消耗、精确度加权预测误差与正交电路门控，在未知与法则突变的世界中持续在线学习。',
+      btnPause: "⏸ 暂停运行",
+      btnResume: "▶ 继续运行",
+      btnReset: "↺ 重置出生",
+      spdSlow: "慢速观察 (1×)",
+      spdStd: "标准流速 (3×)",
+      spdFast: "高速演化 (10×)",
+      lawLabel: "当前世界法则:",
+      lawA: "Season A · 红绿滋养 / 蓝黄剧毒",
+      lawB: "Season B (反转) · 蓝黄滋养 / 红绿剧毒",
+      leg1: "红圆果", leg2: "蓝方晶", leg3: "绿三角", leg4: "黄菱刺", leg5: "紫星体(未知)",
+      godTitle: "上帝观察者实时干预（随时测试它的自主适应与零遗忘）：",
+      btnInvert: "⚡ 反转世界法则",
+      btnNovel: "✨ 投放未知紫星",
+      btnStarve: "🩸 降至饥饿(24)",
+      btnFeed: "🔋 充盈能量(88)",
+      chkGateLabel: "启用白盒电路门控（关闭后退化为“会灾难性遗忘的普通在线网络”）",
+      telemetryTitle: "白盒大脑实时生理与认知遥测",
+      cardRegime: "当前激活电路",
+      cardDeaths: "累计死亡 / 精准率",
+      cardBeta: "好奇心权重 β",
+      cardDmn: "DMN 静默回放",
+      energyLabel: "内稳态能量 Energy（每步消耗 -1.4，归零则代谢崩溃）",
+      surpriseLabel: "预测误差惊奇度 Surprise",
+      uncertLabel: "视野最大认知不确定性 Std",
+      beliefTitle: "当前电路内部世界模型信念（预测能量变化 ± 未知方差）：",
+      logTitle: "持续事件流（实时记录惊奇、开辟电路与瞬间唤醒）",
+      benchTitle: "PyTorch 实测：3 种子 × 3,600 时间步突变世界严格对照（零外部底座、零 SFT 标签）",
+      thArch: "生命体架构", thParams: "总参数量", thDeaths: "3,600 步死亡次数", thPrec: "全局觅食精准率", thSeasonB: "法则反转 Season B", thReturnA: "回归 Season A", thRetPoison: "回归前 150 步误毒次数",
+      rowOurs: "Ours · 白盒电路门控主动推理体 (v5.0)",
+      rowOursDeaths: "0.7 ± 0.9（Seed 42 为 0 死！）",
+      rowOursPoison: "7.3 次（Seed 42 仅 2 次）",
+      rowNaive: "对照 · 普通在线学习 MLP（无电路门控）",
+      rowNaiveDeaths: "32.0 ± 2.9（多死 46 倍）",
+      rowNaivePoison: "23.3 次（严重遗忘旧法则）",
+      rowRand: "基线 · 随机游走对照",
+      rowRandPoison: "16.0 次",
+      feat1T: "1. 真正知道“我不知道”",
+      feat1D: '未知紫星体首次出现时，集成世界模型不确定性飙升至 <span class="font-mono text-[var(--foreground)]">11.45</span>（已知物体的 3 倍）；饱腹时好奇趋近 (<span class="font-mono">+20.16</span>)，饥饿时避险回避 (<span class="font-mono">-30.23</span>)。',
+      feat2T: "2. 2 步开辟新电路 · 1 步零遗忘唤醒",
+      feat2D: 'Tick 1201 世界法则反转 → Tick 1203（仅 2 步）自主开辟 <span class="font-mono">Regime 1</span>；Tick 2401 旧法则回归 → Tick 2402（仅 1 步！）瞬时切回 <span class="font-mono">Regime 0</span>。',
+      feat3T: "3. 100% 正交隔离神经元电路",
+      feat3D: '<span class="font-mono">Regime 0</span> 与 <span class="font-mono">Regime 1</span> 的 MLP 神经元门控余弦相似度严格为 <span class="font-mono">0.0000</span>，Top-12 核心神经元重叠数为 <span class="font-mono">0</span>，彻底阻断遗忘。',
+      moods: { alert: "警惕避险", hungry: "饥饿求生", curious: "探索好奇", calm: "平稳自洽" }
+    },
+    en: {
+      pageTitle: "TinyThinkLab v5.0 · Zero-LLM Homeostatic Causal Creature Sandbox",
+      langBtn: "🌐 中文",
+      navHome: "← Portal",
+      heading: "White-Box Homeostatic Causal Creature · Live Sandbox",
+      subtitle: 'Zero LLM, zero SFT — surviving with just <span class="font-mono font-semibold text-[var(--foreground)]">2,892 parameters</span> via continuous metabolic drain, precision-weighted surprise, and orthogonal circuit gating in a shifting-law world.',
+      btnPause: "⏸ Pause",
+      btnResume: "▶ Resume",
+      btnReset: "↺ Reset",
+      spdSlow: "Slow (1×)",
+      spdStd: "Normal (3×)",
+      spdFast: "Fast (10×)",
+      lawLabel: "World Law:",
+      lawA: "Season A · Red/Green Food · Blue/Yellow Poison",
+      lawB: "Season B (Inverted) · Blue/Yellow Food · Red/Green Poison",
+      leg1: "Red Orb", leg2: "Blue Cube", leg3: "Green Tri", leg4: "Yellow Spike", leg5: "Purple Star (Novel)",
+      godTitle: "Observer Live Interventions (test online adaptation & zero forgetting):",
+      btnInvert: "⚡ Invert World Law",
+      btnNovel: "✨ Spawn Purple Star",
+      btnStarve: "🩸 Starve (E=24)",
+      btnFeed: "🔋 Refill (E=88)",
+      chkGateLabel: "Enable white-box circuit gating (disabling degrades to a catastrophically forgetting online network)",
+      telemetryTitle: "Live White-Box Physiological & Epistemic Telemetry",
+      cardRegime: "Active Circuit",
+      cardDeaths: "Deaths / Precision",
+      cardBeta: "Curiosity Weight β",
+      cardDmn: "DMN Replay",
+      energyLabel: "Homeostatic Energy (-1.4/tick drain; collapse at 0)",
+      surpriseLabel: "Prediction Error Surprise",
+      uncertLabel: "Max Epistemic Uncertainty (Std)",
+      beliefTitle: "Active Circuit Internal World-Model Beliefs (Predicted ΔE ± Uncertainty):",
+      logTitle: "Live Event Stream (Surprise, Circuit Spawn & 1-Tick Recall)",
+      benchTitle: "Verified PyTorch Benchmark: 3-Seed × 3,600-Tick Shifting World (Zero LLM / Zero SFT)",
+      thArch: "Architecture", thParams: "Params", thDeaths: "3,600-Tick Deaths", thPrec: "Overall Precision", thSeasonB: "Season B (Inverted)", thReturnA: "Return Season A", thRetPoison: "Return First-150 Poisonings",
+      rowOurs: "Ours · Circuit-Gated Active Inference (v5.0)",
+      rowOursDeaths: "0.7 ± 0.9 (Seed 42: 0 deaths!)",
+      rowOursPoison: "7.3 (Seed 42: only 2)",
+      rowNaive: "Control · Ungated Online MLP (no gating)",
+      rowNaiveDeaths: "32.0 ± 2.9 (46× more deaths)",
+      rowNaivePoison: "23.3 (severe forgetting)",
+      rowRand: "Baseline · Random Walk",
+      rowRandPoison: "16.0",
+      feat1T: '1. Truly Knows "What It Does Not Know"',
+      feat1D: 'When the unseen Purple Star appears, ensemble uncertainty jumps to <span class="font-mono text-[var(--foreground)]">11.45</span> (3× known objects), driving exploration when full (<span class="font-mono">+20.16</span>) and avoidance when starving (<span class="font-mono">-30.23</span>).',
+      feat2T: "2. 2-Tick Circuit Spawn · 1-Tick Zero-Forgetting Recall",
+      feat2D: 'Tick 1201 law inversion → Tick 1203 (2 ticks) spawns <span class="font-mono">Regime 1</span>; Tick 2401 Season A return → Tick 2402 (1 tick!) recalls <span class="font-mono">Regime 0</span>.',
+      feat3T: "3. 100% Orthogonal Isolated Neural Circuits",
+      feat3D: 'MLP gate cosine similarity between <span class="font-mono">Regime 0</span> and <span class="font-mono">Regime 1</span> is strictly <span class="font-mono">0.0000</span> with <span class="font-mono">0</span> overlapping Top-12 neurons.',
+      moods: { alert: "Alert / Avoid", hungry: "Hungry / Survive", curious: "Curious / Explore", calm: "Homeostatic Calm" }
+    }
+  };
+
+  function detectLang() {
+    const qp = new URLSearchParams(window.location.search).get("lang");
+    if (qp === "en" || qp === "zh") return qp;
+    try {
+      const saved = localStorage.getItem("tinythinklab_lang");
+      if (saved === "en" || saved === "zh") return saved;
+    } catch (_) {}
+    return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+  }
+
+  let lang = detectLang();
+
   // Exact JS replica of src/v5/causal_world.py + ActiveInferenceCircuitCreature
   const SIZE = 9;
   const ACTIONS = [[-1,0],[1,0],[0,-1],[0,1]];
   const OBJ_META = {
-    1: { name: "红圆果", short: "红圆", color: "#ef4444", shape: "circle", feat: [1,0,0,0,1,0.2] },
-    2: { name: "蓝方晶", short: "蓝方", color: "#3b82f6", shape: "square", feat: [0,1,0,0,0,0.8] },
-    3: { name: "绿三角", short: "绿角", color: "#10b981", shape: "tri",    feat: [0,0,1,0,0.8,0.1] },
-    4: { name: "黄菱刺", short: "黄菱", color: "#f59e0b", shape: "diam",   feat: [0,0,0,1,0.2,0.9] },
-    5: { name: "紫星体", short: "紫星", color: "#a855f7", shape: "star",   feat: [0.7,0.7,0,0.7,0.5,0.5] },
+    1: { zh: "红圆", en: "Red", color: "#ef4444", shape: "circle", feat: [1,0,0,0,1,0.2] },
+    2: { zh: "蓝方", en: "Blue", color: "#3b82f6", shape: "square", feat: [0,1,0,0,0,0.8] },
+    3: { zh: "绿角", en: "Green", color: "#10b981", shape: "tri", feat: [0,0,1,0,0.8,0.1] },
+    4: { zh: "黄菱", en: "Yellow", color: "#f59e0b", shape: "diam", feat: [0,0,0,1,0.2,0.9] },
+    5: { zh: "紫星", en: "Star", color: "#a855f7", shape: "star", feat: [0.7,0.7,0,0.7,0.5,0.5] },
   };
   const LAWS = {
     0: { 1: 26, 2: -28, 3: 30, 4: -32, 5: 24 },
@@ -304,12 +424,11 @@
   // World & Organism State
   let grid, pos, energy, tick, lawId, deaths, foodCnt, poisonCnt;
   let activeRegime, numRegimes, switches, dmnReplays, shockStreak;
-  let surpriseVal, painEma, maxUncert, mood, lastPlan;
+  let surpriseVal, painEma, maxUncert, moodKey, lastPlanZh, lastPlanEn;
   let regimeModels, regimeBuffers, regimeExp;
   let logs = [];
 
   function initRegimeHead() {
-    // 3 ensemble predictors per regime over the 5 object types (initialized with random prior disagreement!)
     return [0,1,2].map(() => {
       const w = {};
       for (let o = 1; o <= 5; o++) w[o] = (Math.random() - 0.5) * 22;
@@ -334,8 +453,8 @@
     }
   }
 
-  function addLog(msg, tone = "normal") {
-    logs.unshift({ t: tick, msg, tone });
+  function addLog(zh, en, tone = "normal") {
+    logs.unshift({ t: tick, zh, en, tone });
     if (logs.length > 40) logs.pop();
   }
 
@@ -383,14 +502,19 @@
     surpriseVal = 0;
     painEma = 0;
     maxUncert = 0;
-    mood = "探索好奇";
-    lastPlan = "初始化空白脑，准备探索";
+    moodKey = "curious";
+    lastPlanZh = "初始化空白脑，准备探索";
+    lastPlanEn = "Blank world model initialized; ready to explore";
     regimeModels = { 0: initRegimeHead() };
     regimeBuffers = { 0: [] };
     regimeExp = { 0: 0 };
     logs = [];
     for (let i = 0; i < 20; i++) spawnOne((i % 4) + 1);
-    addLog("🌱 生命体从零诞生（0预训练、0规则先验）", "info");
+    addLog(
+      "🌱 生命体从零诞生（0预训练、0规则先验）",
+      "🌱 Organism born from scratch (0 pretraining, 0 rule priors)",
+      "info"
+    );
     renderAll();
   }
 
@@ -426,7 +550,6 @@
       adjPred[a] = obj ? predictObj(obj, activeRegime).mean : 0;
     }
 
-    // BFS shortest safe path inside world model
     const q = [[pos[0], pos[1], 0, -1]];
     const vis = new Set([`${pos[0]},${pos[1]}`]);
     let bestAct = -1, bestEfe = -1e9;
@@ -450,11 +573,14 @@
     }
 
     if (bestAct !== -1 && bestEfe > 0.5) {
-      lastPlan = `多步预演 EFE=${bestEfe.toFixed(1)} (β=${beta >= 0 ? "+" : ""}${beta.toFixed(1)})`;
+      const bStr = `${beta >= 0 ? "+" : ""}${beta.toFixed(1)}`;
+      lastPlanZh = `多步预演 EFE=${bestEfe.toFixed(1)} (β=${bStr})`;
+      lastPlanEn = `Rollout EFE=${bestEfe.toFixed(1)} (β=${bStr})`;
       return bestAct;
     }
     const safe = [0,1,2,3].filter(a => adjPred[a] >= -6);
-    lastPlan = "安全巡航避毒";
+    lastPlanZh = "安全巡航避毒";
+    lastPlanEn = "Safe hazard-avoiding cruise";
     return safe.length ? safe[Math.floor(Math.random() * safe.length)] : 0;
   }
 
@@ -491,7 +617,11 @@
           switches++;
           shockStreak = 0;
           switched = true;
-          addLog(`⚡ 瞬时零遗忘唤醒旧电路 -> Regime ${bestAlt} (惊奇=${surpriseVal.toFixed(1)})`, "ok");
+          addLog(
+            `⚡ 瞬时零遗忘唤醒旧电路 -> Regime ${bestAlt} (惊奇=${surpriseVal.toFixed(1)})`,
+            `⚡ Instant zero-forgetting recall -> Regime ${bestAlt} (Surprise=${surpriseVal.toFixed(1)})`,
+            "ok"
+          );
         } else if (shockStreak >= 2 && numRegimes < 4) {
           const nr = numRegimes++;
           regimeModels[nr] = initRegimeHead();
@@ -501,9 +631,17 @@
           switches++;
           shockStreak = 0;
           switched = true;
-          addLog(`🧠 侦测到世界法则剧变！自主开辟隔离电路 Regime ${nr} (惊奇=${surpriseVal.toFixed(1)})`, "warn");
+          addLog(
+            `🧠 侦测到世界法则剧变！自主开辟隔离电路 Regime ${nr} (惊奇=${surpriseVal.toFixed(1)})`,
+            `🧠 World law shift detected! Spawned isolated circuit Regime ${nr} (Surprise=${surpriseVal.toFixed(1)})`,
+            "warn"
+          );
         } else {
-          addLog(`⚠️ 遭遇强烈预测冲突：${OBJ_META[obj].short} 预期 ${mean.toFixed(0)} 实得 ${delta > 0 ? "+" : ""}${delta}`, "warn");
+          addLog(
+            `⚠️ 遭遇强烈预测冲突：${OBJ_META[obj].zh} 预期 ${mean.toFixed(0)} 实得 ${delta > 0 ? "+" : ""}${delta}`,
+            `⚠️ Strong prediction conflict: ${OBJ_META[obj].en} expected ${mean.toFixed(0)}, got ${delta > 0 ? "+" : ""}${delta}`,
+            "warn"
+          );
         }
       } else if (surpriseVal < 10) {
         shockStreak = 0;
@@ -517,7 +655,11 @@
         trainRegime(activeRegime, [mem], useCircuitGate ? 0.45 : 0.35);
       }
       if (obj === 5) {
-        addLog(`✨ 探索未知紫星体！实得能量 ${delta > 0 ? "+" : ""}${delta}，认知不确定性坍缩`, "info");
+        addLog(
+          `✨ 探索未知紫星体！实得能量 ${delta > 0 ? "+" : ""}${delta}，认知不确定性坍缩`,
+          `✨ Explored novel Purple Star! ΔE=${delta > 0 ? "+" : ""}${delta}; epistemic uncertainty collapsed`,
+          "info"
+        );
       }
     } else {
       surpriseVal *= 0.85;
@@ -529,7 +671,11 @@
       deaths++;
       energy = 60;
       painEma = 1.0;
-      addLog(`💀 能量耗尽崩溃（第 ${deaths} 次），重启内稳态`, "err");
+      addLog(
+        `💀 能量耗尽崩溃（第 ${deaths} 次），重启内稳态`,
+        `💀 Metabolic collapse (death #${deaths}), homeostasis restarted`,
+        "err"
+      );
     }
 
     if (tick % 15 === 0 && energy >= 45 && regimeBuffers[activeRegime].length >= 6) {
@@ -540,10 +686,10 @@
       dmnReplays++;
     }
 
-    if (painEma > 0.28 || surpriseVal > 20) mood = "警惕避险";
-    else if (energy < 40) mood = "饥饿求生";
-    else if (maxUncert > 4.5 && energy >= 55) mood = "探索好奇";
-    else mood = "平稳自洽";
+    if (painEma > 0.28 || surpriseVal > 20) moodKey = "alert";
+    else if (energy < 40) moodKey = "hungry";
+    else if (maxUncert > 4.5 && energy >= 55) moodKey = "curious";
+    else moodKey = "calm";
 
     renderAll();
   }
@@ -561,7 +707,6 @@
     ctx.fillStyle = bgCol;
     ctx.fillRect(0, 0, W, W);
 
-    // Subtle grid lines
     ctx.strokeStyle = borderCol;
     ctx.lineWidth = 1;
     for (let i = 0; i <= SIZE; i++) {
@@ -569,7 +714,6 @@
       ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(W, i * cell); ctx.stroke();
     }
 
-    // Draw objects
     for (let r = 0; r < SIZE; r++) {
       for (let c = 0; c < SIZE; c++) {
         const obj = grid[r][c];
@@ -580,7 +724,6 @@
         const rad = cell * 0.29;
         const { mean, std } = predictObj(obj, activeRegime);
 
-        // Subtle aura if high epistemic uncertainty
         if (std > 4.5) {
           ctx.beginPath();
           ctx.arc(cx, cy, rad + 6, 0, Math.PI * 2);
@@ -609,7 +752,6 @@
           ctx.lineTo(cx - rad * 1.15, cy);
           ctx.closePath();
         } else {
-          // 5-point star
           for (let k = 0; k < 10; k++) {
             const ang = (k * Math.PI) / 5 - Math.PI / 2;
             const rr = k % 2 === 0 ? rad * 1.2 : rad * 0.52;
@@ -621,7 +763,6 @@
         }
         ctx.fill();
 
-        // Tiny belief sign indicator (+ / - / ?)
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 11px monospace";
         ctx.textAlign = "center";
@@ -631,10 +772,9 @@
       }
     }
 
-    // Draw Creature
     const px = (pos[1] + 0.5) * cell;
     const py = (pos[0] + 0.5) * cell;
-    const ringCol = mood === "警惕避险" ? "#ef4444" : (mood === "饥饿求生" ? "#f59e0b" : (mood === "探索好奇" ? "#a855f7" : "#10b981"));
+    const ringCol = moodKey === "alert" ? "#ef4444" : (moodKey === "hungry" ? "#f59e0b" : (moodKey === "curious" ? "#a855f7" : "#10b981"));
     ctx.beginPath();
     ctx.arc(px, py, cell * 0.42, 0, Math.PI * 2);
     ctx.fillStyle = ringCol + "33";
@@ -656,32 +796,37 @@
   }
 
   function renderAll() {
+    const t = I18N[lang];
     drawWorld();
     document.getElementById("tickReadout").textContent = `Tick: ${tick}`;
     const lawEl = document.getElementById("lawBadge");
     if (lawId === 0) {
-      lawEl.textContent = "Season A · 红绿滋养 / 蓝黄剧毒";
+      lawEl.textContent = t.lawA;
       lawEl.style.background = "#059669";
     } else {
-      lawEl.textContent = "Season B (反转) · 蓝黄滋养 / 红绿剧毒";
+      lawEl.textContent = t.lawB;
       lawEl.style.background = "#d97706";
     }
 
-    document.getElementById("moodBadge").textContent = mood;
+    document.getElementById("moodBadge").textContent = t.moods[moodKey];
     document.getElementById("regimeVal").textContent = `Regime ${activeRegime}`;
-    document.getElementById("regimeCount").textContent = useCircuitGate ? `已开辟 ${numRegimes} 套正交电路` : "门控关闭 (单网络)";
+    document.getElementById("regimeCount").textContent = useCircuitGate
+      ? (lang === "zh" ? `已开辟 ${numRegimes} 套正交电路` : `${numRegimes} orthogonal circuit${numRegimes > 1 ? "s" : ""}`)
+      : (lang === "zh" ? "门控关闭 (单网络)" : "Gate OFF (shared net)");
 
     const tot = foodCnt + poisonCnt;
     const prec = tot ? `${((foodCnt / tot) * 100).toFixed(1)}%` : "--";
-    document.getElementById("deathPrecVal").textContent = `${deaths} 死 · ${prec}`;
-    document.getElementById("eatCounts").textContent = `食 ${foodCnt} · 毒 ${poisonCnt}`;
+    document.getElementById("deathPrecVal").textContent = lang === "zh" ? `${deaths} 死 · ${prec}` : `${deaths}D · ${prec}`;
+    document.getElementById("eatCounts").textContent = lang === "zh" ? `食 ${foodCnt} · 毒 ${poisonCnt}` : `Food ${foodCnt} · Poison ${poisonCnt}`;
 
     const beta = curiosityBeta();
     document.getElementById("betaVal").textContent = `${beta >= 0 ? "+" : ""}${beta.toFixed(2)}`;
-    document.getElementById("betaDesc").textContent = beta > 0.5 ? "充盈/新生→好奇探索" : (beta < -0.5 ? "饥饿→风险规避" : "中性权衡");
+    document.getElementById("betaDesc").textContent = beta > 0.5
+      ? (lang === "zh" ? "充盈/新生→好奇探索" : "Full/New → Explore")
+      : (beta < -0.5 ? (lang === "zh" ? "饥饿→风险规避" : "Hungry → Risk-averse") : (lang === "zh" ? "中性权衡" : "Balanced"));
 
-    document.getElementById("dmnVal").textContent = `${dmnReplays} 次`;
-    document.getElementById("switchVal").textContent = `电路切换 ${switches} 次`;
+    document.getElementById("dmnVal").textContent = lang === "zh" ? `${dmnReplays} 次` : `${dmnReplays}×`;
+    document.getElementById("switchVal").textContent = lang === "zh" ? `电路切换 ${switches} 次` : `Switches: ${switches}`;
 
     document.getElementById("energyText").textContent = `${energy.toFixed(1)} / 100`;
     const eBar = document.getElementById("energyBar");
@@ -694,26 +839,49 @@
     document.getElementById("uncertText").textContent = maxUncert.toFixed(1);
     document.getElementById("uncertBar").style.width = `${Math.min(100, (maxUncert / 15) * 100)}%`;
 
-    document.getElementById("planReadout").textContent = lastPlan;
+    document.getElementById("planReadout").textContent = lang === "zh" ? lastPlanZh : lastPlanEn;
 
-    // Beliefs
     const bGrid = document.getElementById("beliefGrid");
     bGrid.innerHTML = [1,2,3,4,5].map(o => {
       const { mean, std } = predictObj(o, activeRegime);
       const col = std > 4.5 ? "text-[var(--warning)]" : (mean > 5 ? "text-[var(--success)]" : (mean < -5 ? "text-[var(--error)]" : "text-[var(--muted-foreground)]"));
       return `<div class="p-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-        <div class="font-sans font-semibold" style="color:${OBJ_META[o].color}">${OBJ_META[o].short}</div>
+        <div class="font-sans font-semibold" style="color:${OBJ_META[o].color}">${OBJ_META[o][lang]}</div>
         <div class="font-bold ${col}">${mean >= 0 ? "+" : ""}${mean.toFixed(0)}</div>
         <div class="text-[var(--muted-foreground)]">±${std.toFixed(1)}</div>
       </div>`;
     }).join("");
 
-    // Log
     const logEl = document.getElementById("eventLog");
     logEl.innerHTML = logs.map(l => {
       const c = l.tone === "ok" ? "text-[var(--success)]" : (l.tone === "warn" ? "text-[var(--warning)]" : (l.tone === "err" ? "text-[var(--error)]" : "text-[var(--foreground)]"));
-      return `<div class="${c}"><span class="text-[var(--muted-foreground)]">[T${String(l.t).padStart(4,"0")}]</span> ${l.msg}</div>`;
+      return `<div class="${c}"><span class="text-[var(--muted-foreground)]">[T${String(l.t).padStart(4,"0")}]</span> ${l[lang]}</div>`;
     }).join("");
+  }
+
+  function applyLang(nextLang) {
+    lang = nextLang;
+    const t = I18N[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t.pageTitle;
+    document.getElementById("btnLang").textContent = t.langBtn;
+    document.getElementById("btnPlay").textContent = running ? t.btnPause : t.btnResume;
+    document.getElementById("linkHome").href = `../index.html?lang=${lang}`;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (t[key]) el.textContent = t[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (t[key]) el.innerHTML = t[key];
+    });
+    try {
+      localStorage.setItem("tinythinklab_lang", lang);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url.toString());
+    } catch (_) {}
+    if (grid) renderAll();
   }
 
   function startLoop() {
@@ -722,9 +890,12 @@
   }
 
   // Controls
+  document.getElementById("btnLang").addEventListener("click", () => {
+    applyLang(lang === "zh" ? "en" : "zh");
+  });
   document.getElementById("btnPlay").addEventListener("click", (e) => {
     running = !running;
-    e.target.textContent = running ? "⏸ 暂停运行" : "▶ 继续运行";
+    e.target.textContent = running ? I18N[lang].btnPause : I18N[lang].btnResume;
     startLoop();
   });
   document.getElementById("btnReset").addEventListener("click", () => { resetAll(); startLoop(); });
@@ -734,33 +905,54 @@
   });
   document.getElementById("btnInvertLaw").addEventListener("click", () => {
     lawId = 1 - lawId;
-    addLog(`🌍 上帝手动反转世界法则 -> ${lawId === 0 ? "Season A (红绿食/蓝黄毒)" : "Season B (蓝黄食/红绿毒)"}`, "info");
+    addLog(
+      `🌍 上帝手动反转世界法则 -> ${lawId === 0 ? "Season A (红绿食/蓝黄毒)" : "Season B (蓝黄食/红绿毒)"}`,
+      `🌍 Observer inverted world laws -> ${lawId === 0 ? "Season A (Red/Green Food)" : "Season B (Blue/Yellow Food)"}`,
+      "info"
+    );
     renderAll();
   });
   document.getElementById("btnSpawnNovel").addEventListener("click", () => {
     spawnOne(5);
     spawnOne(5);
-    addLog("✨ 投放了 2 颗从未见过的紫星体！观察它的未知方差与好奇趋近", "info");
+    addLog(
+      "✨ 投放了 2 颗从未见过的紫星体！观察它的未知方差与好奇趋近",
+      "✨ Spawned 2 novel Purple Stars! Watch uncertainty spike & epistemic curiosity",
+      "info"
+    );
     renderAll();
   });
   document.getElementById("btnStarve").addEventListener("click", () => {
     energy = 24;
-    addLog("🩸 能量被压低至 24 → 好奇心 β 转为负值，切换风险规避！", "warn");
+    addLog(
+      "🩸 能量被压低至 24 → 好奇心 β 转为负值，切换风险规避！",
+      "🩸 Energy dropped to 24 → curiosity β turns negative (risk aversion)!",
+      "warn"
+    );
     renderAll();
   });
   document.getElementById("btnFeed").addEventListener("click", () => {
     energy = 88;
-    addLog("🔋 能量充盈至 88 → 好奇心 β 升至 +2.6，恢复主动探索！", "ok");
+    addLog(
+      "🔋 能量充盈至 88 → 好奇心 β 升至 +2.6，恢复主动探索！",
+      "🔋 Energy refilled to 88 → curiosity β rises to +2.6 (active exploration)!",
+      "ok"
+    );
     renderAll();
   });
   document.getElementById("chkCircuitGate").addEventListener("change", (e) => {
     useCircuitGate = e.target.checked;
-    addLog(useCircuitGate ? "✅ 已开启白盒电路门控" : "⚠️ 已关闭门控：退化为会遗忘旧规律的单一在线网络", "warn");
+    addLog(
+      useCircuitGate ? "✅ 已开启白盒电路门控" : "⚠️ 已关闭门控：退化为会遗忘旧规律的单一在线网络",
+      useCircuitGate ? "✅ White-box circuit gating ENABLED" : "⚠️ Circuit gating DISABLED: degrades to a forgetting shared network",
+      "warn"
+    );
     renderAll();
   });
   window.addEventListener("themechange", drawWorld);
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawWorld);
 
+  applyLang(lang);
   resetAll();
   startLoop();
 })();

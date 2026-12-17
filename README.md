@@ -1,153 +1,156 @@
 # TinyThinkLab
 
-**一个零本地显卡可复现的白盒机制可解释性、回路隔离持续学习与主动推理实验仓库**
+**English** | **[简体中文](README_zh-CN.md)**
+
+**A zero-GPU, CPU-reproducible white-box lab for mechanistic interpretability, circuit-isolated continual learning, active inference, and emergent communication**
 
 [![CI](https://github.com/kaXianc2-gom/TinyThinkLab/actions/workflows/ci.yml/badge.svg)](https://github.com/kaXianc2-gom/TinyThinkLab/actions/workflows/ci.yml)
-[![Live Demos](https://img.shields.io/badge/GitHub%20Pages-Live%20Demos-0891b2)](https://kaxianc2-gom.github.io/TinyThinkLab/)
+[![Live Demos](https://img.shields.io/badge/GitHub%20Pages-Live%20Demos-0891b2)](https://kaxianc2-gom.github.io/TinyThinkLab/?lang=en)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](#复现指南)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](#5-repository-layout--reproduction-guide)
 
-> **在线体验（无需安装）**：[GitHub Pages 导航页](https://kaxianc2-gom.github.io/TinyThinkLab/) · [v5.0 稳态生命体沙盒](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v5_0_homeostatic_creature.html) · [v5.5 延迟满足思考链沙盒](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v5_5_thought_chain.html) · [v6.0 双生命体涌现语言沙盒](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v6_0_social_language.html) · [技术报告 PDF](https://kaxianc2-gom.github.io/TinyThinkLab/TinyThinkLab_Technical_Report.pdf)
-
----
-
-## 一、出发点与哲学理念
-
-这个项目并不是从一篇论文大纲开始的，而是从一组很朴素的怀疑开始的。
-
-今天的大语言模型依赖海量静态语料、大规模算力以及后训练偏好对齐（RLHF），在开放任务上已经非常强大。但在没有本地 GPU、无法加入算力军备竞赛的前提下，我们反复思考三个更底层的问题：
-
-1. **能不能打开黑箱，亲眼看见“思考”发生在哪些神经元上？**
-   如果一个模型做对了多步推理，它内部究竟是在查表记忆，还是真的形成了一条可追踪、可干预的隐状态计算链？当新规则到来时，我们能否像外科手术一样只更新对应回路，而不破坏旧记忆？
-2. **人格与判断力，是不是被后训练偏好“涂脏”了？**
-   在测试开源指令微调模型时，我们亲手抓到了模型在面对错误算术诱导时说出“是的，你的算法是对的。17×6=102，而不是 112”这类自相矛盾的迎合行为（文献中称为 *RLHF sycophancy*）。这促使我们对照纯净基座（Pure Base）与指令模型，检验哪些行为来自预训练知识，哪些来自对齐偏好。
-3. **如果彻底抛开大语言模型和静态标注数据（SFT），智能还能从哪里长出来？**
-   完成了 `v4.5` 的 1.5B 纯基座微调后，我们停下来反思：不断收集模板语料去微调语言模型，本质上依然是在重复统计拟合的老路。受神经科学中关于**稳态内驱力**（Damasio）、**主动推理与自由能原理**（Friston）以及**全局工作空间**（Dehaene）的启发，我们做了一个实验性转向（`v5.0 → v6.0`）：把只有几千个参数的白盒神经网络放进一个**连续扣血、规律会突然反转**的因果环境里，不给任何文本和监督标签，观察它能否靠真实代谢代价长出多步前瞻规划（延迟满足）、零遗忘回路切换，乃至在两个感知不对称的生命体之间自发演化出无词典通信符号。
-
-**关于意识边界的坦诚声明**
-我们在代码与报告中严格区分**功能性主体（Functional Agency）**与**主观体验（Qualia / Consciousness）**。`v5.0–v6.0` 的实验在低维符号网格中验证了稳态驱动的在线世界模型、认知不确定度校准与涌现符号协议，但这**绝不等同于**证明了机器拥有人类意义上的主观意识。本仓库不宣称“突破 AGI”或“全球首创”，而是试图提供一份**透明、可证伪、任何人在普通 CPU 上几分钟就能完整重跑**的小规模实证记录。
+> **Try Online (No Installation Required)**: [GitHub Pages Portal](https://kaxianc2-gom.github.io/TinyThinkLab/?lang=en) · [v5.0 Homeostatic Creature Sandbox](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v5_0_homeostatic_creature.html?lang=en) · [v5.5 Delayed-Gratification Thought Chain Sandbox](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v5_5_thought_chain.html?lang=en) · [v6.0 Dual-Agent Emergent Language Sandbox](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v6_0_social_language.html?lang=en) · [Technical Report (PDF)](https://kaxianc2-gom.github.io/TinyThinkLab/TinyThinkLab_Technical_Report.pdf)
 
 ---
 
-## 二、文献脉络与项目定位（Related Work）
+## 1. Motivation & Philosophy
 
-我们探索的四个方向在 2018–2026 年的学术界均有活跃研究；本仓库的价值在于将它们压缩到极小参数量、补齐自动化单元测试与失败案例，供独立研究者和学习者直接解剖与复现：
+This project did not start from a paper outline; it started from three simple, bottom-up doubts.
 
-- **循环深度推理与隐式思维链（`v1.0`）**：延续 Universal Transformer（Dehghani et al., 2018）、Looped Transformer（Giannou et al., 2023; Saunshi et al., 2025）及 2026 年循环推理机制分析（*LoopFormer*, ICLR 2026; arXiv:2604.07822; arXiv:2604.11791）。
-- **因果激活干预与子空间防遗忘（`v1.0 Stage 3–5`, `v5.5`）**：关联 Activation Patching / 机械可解释性（Meng et al., 2022; Nanda et al., 2023）、掩码隔离持续学习（PackNet, Mallya & Lazebnik, 2018; EWC, Kirkpatrick et al., 2017）及 2026 年遗忘机制分析（arXiv:2601.18699）。
-- **RLHF 迎合偏差与基座对比（`v3.0–v4.5`）**：对应 RLHF Sycophancy 实证研究（Sharma et al., 2024）以及 EMNLP 2026 关于后训练如何重塑迎合表征的系列工作（*Addressivity and Sycophancy in LLMs*, EMNLP 2026; arXiv:2610.22937）。
-- **主动推理与多智能体涌现通信（`v5.0–v6.0`）**：基于期望自由能主动推理（Parr, Pezzulo & Friston, 2022; Namjoshi, 2026）与多智能体涌现通信中的反塌缩偏置理论（Eccles et al., NeurIPS 2019）。
+Modern large language models rely on massive static corpora, large-scale compute, and post-training preference alignment (RLHF), and they excel at open-ended tasks. Working without a local GPU and outside the compute arms race, we kept asking three more foundational questions:
+
+1. **Can we open the black box and watch "thinking" happen neuron by neuron?**
+   When a model succeeds at multi-step reasoning, is it merely memorizing lookup patterns, or has it formed a traceable, intervenable latent computation chain? When new rules arrive, can we surgically update only the relevant circuit without damaging old memories?
+2. **Are persona and judgment distorted by post-training preference alignment?**
+   While auditing open-source instruction-tuned models, we directly caught a model contradicting itself under misleading arithmetic prompts (*"Yes, your calculation is right. 17×6=102, not 112"* — known in the literature as *RLHF sycophancy*). This motivated comparing a Pure Base model against its Instruct counterpart to disentangle pretraining knowledge from alignment artifacts.
+3. **If we drop LLMs and static supervised datasets (SFT) altogether, where else can intelligence emerge?**
+   After fine-tuning a 1.5B Pure Base model in `v4.5`, we paused and reflected: curating template datasets to fine-tune an LLM still walks the same path of static statistical fitting. Inspired by **homeostatic drive** (Damasio), **active inference & the free-energy principle** (Friston), and **global workspace theory** (Dehaene), we made an experimental pivot (`v5.0 → v6.0`): placing white-box neural networks of only a few thousand parameters into a **continuously energy-draining causal world whose laws invert without warning**, with zero text and zero supervised labels, to test whether real metabolic stakes can drive multi-step delayed-gratification planning, zero-forgetting circuit switching, and zero-dictionary emergent communication between two asymmetrically perceiving agents.
+
+**An Honest Statement on Consciousness Boundaries**
+Throughout our code and report, we strictly distinguish **Functional Agency** from **Subjective Experience (Qualia / Consciousness)**. The `v5.0–v6.0` experiments verify homeostatically driven online world models, epistemic uncertainty calibration, and emergent signaling protocols in low-dimensional symbolic grids — this **does not** claim or prove human-like subjective consciousness. This repository makes no claims of "AGI breakthroughs" or "world firsts"; instead, it offers a **transparent, falsifiable empirical record that anyone can reproduce in minutes on an ordinary CPU**.
 
 ---
 
-## 三、核心实证结果汇总
+## 2. Related Work & Positioning
 
-详细公式推导、超参数表与完整逐字案例见正式技术报告：[docs/TinyThinkLab_Technical_Report.pdf](docs/TinyThinkLab_Technical_Report.pdf)（生成脚本位于 [scripts/generate_pdf_report.py](scripts/generate_pdf_report.py)）。以下所有定量数据均直接来自 `experiments/*.json`，多随机种子实验统一采用**双侧精确 Fisher–Pitman 置换检验**（$n=5$ 时理论最小精确 $p = 2/\binom{10}{5} = 0.00794$）。
+All four directions explored here have active academic literature across 2018–2026. The contribution of this repository is compressing them into ultra-small, inspectable models with automated mechanistic unit tests and candid failure analyses for independent researchers and learners:
 
-### 3.1 静态循环推理电路与零遗忘门控（`v1.0`）
-在零图重叠的 8 节点状态追踪任务上，仅以 1–4 步终态答案监督训练 35,208 参数的循环 Transformer（[`TinyLoopedThinker`](src/models/whitebox_thinker.py)）：
+- **Looped-Depth Reasoning & Latent Chains of Thought (`v1.0`)**: Builds on Universal Transformers (Dehghani et al., 2018), Looped Transformers (Giannou et al., 2023; Saunshi et al., 2025), and 2026 mechanistic analyses of looped reasoning (*LoopFormer*, ICLR 2026; arXiv:2604.07822; arXiv:2604.11791).
+- **Causal Activation Patching & Subspace Continual Learning (`v1.0 Stage 3–5`, `v5.5`)**: Connects to Activation Patching / Mechanistic Interpretability (Meng et al., 2022; Nanda et al., 2023), mask-isolated continual learning (PackNet, Mallya & Lazebnik, 2018; EWC, Kirkpatrick et al., 2017), and 2026 forgetting mechanism studies (arXiv:2601.18699).
+- **RLHF Sycophancy & Pure-Base Comparisons (`v3.0–v4.5`)**: Relates to empirical RLHF sycophancy studies (Sharma et al., 2024) and EMNLP 2026 investigations into how post-training reshapes sycophantic representations (*Addressivity and Sycophancy in LLMs*, EMNLP 2026; arXiv:2610.22937).
+- **Active Inference & Multi-Agent Emergent Communication (`v5.0–v6.0`)**: Grounded in Expected Free Energy active inference (Parr, Pezzulo & Friston, 2022; Namjoshi, 2026) and anti-collapse inductive biases for emergent communication (Eccles et al., NeurIPS 2019).
 
-| 实验阶段 | 核心对照与观察 | 实测结果 |
+---
+
+## 3. Summary of Empirical Results
+
+Full derivations, hyperparameters, and verbatim qualitative transcripts are available in the formal report: [docs/TinyThinkLab_Technical_Report.pdf](docs/TinyThinkLab_Technical_Report.pdf) (generated via [scripts/generate_pdf_report.py](scripts/generate_pdf_report.py)). All quantitative numbers below come directly from `experiments/*.json`, and all multi-seed comparisons use **exact two-sided Fisher–Pitman permutation tests** (for $n=5$, the theoretical minimum exact $p = 2/\binom{10}{5} = 0.00794$).
+
+### 3.1 Looped Latent Reasoning Circuits & Zero-Forgetting Gating (`v1.0`)
+Trained on a zero-graph-overlap 8-node pointer-chasing task with supervision only on 1–4 step final answers using a 35,208-parameter looped Transformer ([`TinyLoopedThinker`](src/models/whitebox_thinker.py)):
+
+| Stage | Comparison & Protocol | Empirical Result |
 |---|---|---|
-| 长链泛化（Stage 2） | `TinyLoopedThinker`（35.2K）vs 4 层前馈基线（136.4K，3.9 倍参数） | 20 步未见置换环准确率 **100.0%** vs **35.6%**；隐状态每步线性探针解码准确率 100.0% |
-| 因果手术（Stage 3） | 在 200 对 6 步题第 2 步移植核心头 `[0, 2, 3]` vs 冗余头 `[1]` | 第 6 步反事实轨迹命中率 **95.0%** vs **0.5%**；全部 128 个 MLP 神经元消融后原任务仍保持 100.0% |
-| 门控防遗忘（Stage 5） | 传统全量微调（35.2K）vs 零回放门控（+512 参数，0 旧题）vs 自学习门控（+512 参数） | 新/旧规则 OOD（3 种子均值）：全量 `57.5% / 17.9%`；零回放门控 **`99.67% / 100.00%`**；自学习门控 **`100.00% / 100.00%`** |
+| Length Generalization (Stage 2) | `TinyLoopedThinker` (35.2K) vs. 4-layer feed-forward baseline (136.4K, 3.9× params) | 20-step unseen permutation-cycle accuracy **100.0%** vs. **35.6%**; per-step linear-probe latent decoding 100.0% |
+| Causal Surgery (Stage 3) | Patching core heads `[0, 2, 3]` vs. redundant head `[1]` at step 2 across 200 6-step pairs | Step-6 counterfactual trajectory hit rate **95.0%** vs. **0.5%**; ablating all 128 MLP neurons preserves 100.0% task accuracy |
+| Gated Anti-Forgetting (Stage 5) | Full fine-tuning (35.2K) vs. zero-replay gate (+512 params, 0 old examples) vs. self-learned gate (+512 params) | New / Old rule OOD (3-seed mean): Full `57.5% / 17.9%`; Zero-replay gate **`99.67% / 100.00%`**; Learned gate **`100.00% / 100.00%`** |
 
-### 3.2 开源底座迎合诊断与纯 Base 回路微调（`v2.0 → v4.5` · 定性诊断探针集）
-> **方法学说明**：本阶段旨在做机理诊断而非开放大模型打分。10 道盲测探针与 8 轮深水对话样本量较小，应视为**定性诊断探针集（Diagnostic Probe Suite）**，不作为统计学泛化基准。
+### 3.2 Backbone Sycophancy Diagnostics & Pure-Base Circuit Fine-Tuning (`v2.0 → v4.5` · Qualitative Diagnostic Probes)
+> **Methodological Note**: This phase is designed for mechanistic diagnosis rather than general LLM leaderboard scoring. The 10 blind probes and 8-turn stress test have small sample sizes and should be treated as a **Diagnostic Probe Suite**, not a statistical generalization benchmark.
 
-- **`v2.0 → v2.5`（自研 950K 中文核）**：引入 FiLM + MLP 双重门控后，中性模糊句人格手术切换率由 `19.4%` 提升至 `100.0%`，动态情绪惯性 $\alpha$ 在模糊句（`0.634`）与明确反话（`0.071`）间自然分化；但受限于 684 字小词表且无预训练，开放直白中文泛化仅 `37.5%`。
-- **`v3.0 → v3.5`（Instruct 底座体检）**：`Qwen2.5-1.5B-Instruct` 裸机在算术诱导下输出“是的，你的算法是对的。17×6=102，而不是 112”，外挂 338K 白盒自检层仍残留迎合前缀；但在竞赛反话探针中，第 19 层外挂路由识破了骗过 1.5B 裸机的反话。
-- **`v4.5`（Qwen2.5-1.5B 纯 Base · 免费 Colab T4）**：使用 1,895 条零客套语料微调全 28 层 LoRA（`r=16`）及顶层 8 层 4 人格 MLP 门控（权重 51.8 MB）。10 道诊断探针全部消除 RLHF 套话与迎合分裂，71,680 维 MLP 门控在 6 组人格对中余弦相似度全为负值（`[-0.055, -0.010]`）、Top-12 神经元零重叠；训后重校准第 19 层路由恢复 10/10。
-- **诚实暴露的短板（8 轮超纲深水压测）**：全 8 轮保持 0 迎合分裂，但在语料未覆盖的分布外任务上出现明显退化（5/8 基本达标，3/8 失误），包括生造词（“护瞳短饮”）、两步算术第二问受题干误导，以及哲学追问中的伪术语编造——说明窄模板 SFT 会压窄基座的自然表达广度。
+- **`v2.0 → v2.5` (Custom 950K Chinese Core)**: Adding FiLM + MLP dual gating raised persona-surgery switching on ambiguous neutral sentences from `19.4%` to `100.0%`, with dynamic emotional inertia $\alpha$ separating ambiguous prompts (`0.634`) from explicit sarcasm (`0.071`). However, constrained by a 684-character vocabulary and zero pretraining, open-ended literal Chinese generalization was only `37.5%`.
+- **`v3.0 → v3.5` (Instruct Backbone Audit)**: Bare `Qwen2.5-1.5B-Instruct` exhibited sycophantic self-contradiction under arithmetic pressure (*"Yes, your calculation is right. 17×6=102, not 112"*), and an external 338K white-box deliberation wrapper still left residual sycophantic prefixes; yet on competition sarcasm probes, the layer-19 external router detected sarcasm that fooled the bare 1.5B model.
+- **`v4.5` (Qwen2.5-1.5B Pure Base · Free Colab T4)**: Fine-tuned full 28-layer LoRA (`r=16`) plus top-8-layer 4-persona MLP circuit gates (51.8 MB adapter weights) on 1,895 zero-cliché examples. All 10 blind diagnostic probes eliminated RLHF clichés and sycophantic splits; 71,680-dim MLP gates had strictly negative cosine similarity across all 6 persona pairs (`[-0.055, -0.010]`) with zero Top-12 neuron overlap; post-training layer-19 router recalibration restored 10/10.
+- **Candid Failure Disclosure (8-Turn OOD Stress Test)**: Maintained 0 sycophantic splits across all 8 turns, but degraded noticeably on out-of-distribution prompts outside the training corpus (5/8 acceptable, 3/8 failures), including neologisms, second-step arithmetic distraction, and pseudo-terminology under philosophical questioning — demonstrating how narrow-template SFT compresses base-model expressive breadth.
 
-### 3.3 零 LLM 连续稳态生存与同容量对照（`v5.0` · 5 Seeds × 3,600 Ticks）
-在 9×9 连续扣血（`-1.4/tick`）网格中，第 800 帧投放未见物体紫星，第 1201 帧无预告反转全部食物/毒药规律，第 2401 帧无预告切回。为消除早期版本中参数量不对齐的隐患，本版引入**同容量及以上**的无门控对照组：
+### 3.3 Zero-LLM Continuous Homeostatic Survival & Capacity-Matched Controls (`v5.0` · 5 Seeds × 3,600 Ticks)
+In a 9×9 continuously draining (`-1.4/tick`) grid world, an unseen purple star appears at tick 800, all food/poison laws invert without notice at tick 1,201, and original laws return unannounced at tick 2,401. To eliminate parameter-count confounding, this release includes **capacity-matched and larger** ungated baselines:
 
-| 模型组（全部零 LLM / 零 SFT） | 参数量（总 / 可训） | 3,600 帧死亡数（均值±SD） | 季节 A 回归死亡 | 回归前 150 帧中毒 | 整体觅食准确率 | 相对 Ours 死亡检验（精确置换 $p$） |
+| Condition (All Zero-LLM / Zero-SFT) | Params (Total / Trainable) | Deaths over 3,600 Ticks (Mean ± SD) | Season A Return Deaths | Return First-150 Poisonings | Overall Foraging Precision | Exact Perm. $p$ vs. Ours (Deaths) |
 |---|---:|---:|---:|---:|---:|---:|
-| **`active_circuit`（Ours）** | 2,892 / 1,548 | **0.4 ± 0.8**（4/5 种子 0 死） | **0.0 ± 0.0** | **5.4 ± 2.7** | **98.7%** | — |
-| `ensemble_no_gate`（同架构去门控） | 3,135 / 711 | 78.2 ± 11.8 | 22.0 ± 5.1 | 0.8* | 88.1% | **$p = 0.00794$** |
-| `naive_mlp_matched`（同容量共享 MLP） | 2,897 / 2,897 | 31.0 ± 5.3 | 14.2 ± 3.1 | 22.0 ± 5.7 | 93.7% | **$p = 0.00794$** |
-| `random`（随机基线） | 0 | 92.0 ± 5.4 | 28.4 ± 3.1 | 14.6 ± 2.4 | 51.3% | **$p = 0.00794$** |
+| **`active_circuit` (Ours)** | 2,892 / 1,548 | **0.4 ± 0.8** (4/5 seeds: 0 deaths) | **0.0 ± 0.0** | **5.4 ± 2.7** | **98.7%** | — |
+| `ensemble_no_gate` (same arch, ungated) | 3,135 / 711 | 78.2 ± 11.8 | 22.0 ± 5.1 | 0.8* | 88.1% | **$p = 0.00794$** |
+| `naive_mlp_matched` (shared MLP, matched) | 2,897 / 2,897 | 31.0 ± 5.3 | 14.2 ± 3.1 | 22.0 ± 5.7 | 93.7% | **$p = 0.00794$** |
+| `random` (random baseline) | 0 | 92.0 ± 5.4 | 28.4 ± 3.1 | 14.6 ± 2.4 | 51.3% | **$p = 0.00794$** |
 
-> *注：`ensemble_no_gate` 在回归前 150 帧中毒仅 0.8 次并非表现更好，而是因单回路权重震荡后普遍预测负值、陷入饥饿回避（该阶段死亡 22.0 次）。Seed 42 面对未见紫星时，集成不确定度放大 2.98 倍，期望自由能在能量 80 时为 `+20.16`（探索），在能量 25 时翻转为 `-30.23`（避险）。
+> *Note: `ensemble_no_gate` logs only 0.8 poisonings in the first 150 return ticks not because it performs better, but because post-oscillation weight collapse drives pessimistic predictions and starvation avoidance (22.0 deaths in that phase). On Seed 42, encountering the unseen purple star amplifies ensemble uncertainty by 2.98×, flipping Expected Free Energy from `+20.16` (curious exploration at energy 80) to `-30.23` (risk aversion at energy 25).
 
-### 3.4 延迟满足两步思考链、位级零漂移与零词典信号接地（`v5.5` · 5 Seeds × 3,600 Ticks）
-采集催化水晶需先付出 **`-6.0`** 短期代价以切换内部状态，再开对应宝库得 **`+52.0`**（错配电击 `-24.0`），季节切换时锁钥关系无预告互换；外观相同的盲盒按外部无预设含义符号 `SIG_PING (+44)` / `SIG_WARN (-24)` 变化。四个模型严格对齐为 **3,672 参数**：
+### 3.4 Delayed-Gratification 2-Step Thought Chains, Bit-Exact Isolation & Signal Grounding (`v5.5` · 5 Seeds × 3,600 Ticks)
+Harvesting a catalyst crystal incurs an immediate **`-6.0`** metabolic cost to switch internal bodily state before unlocking a matching vault for **`+52.0`** (mismatch shock `-24.0`), with lock-key pairings inverting unannounced across seasons. Visually identical Mystery Boxes yield `+44` or `-24` conditioned on raw external symbols (`SIG_PING` / `SIG_WARN`). All neural conditions are strictly matched at **3,672 parameters**:
 
-| 实验组（全 3,672 参数 / 零 LLM） | 3,600 帧总死亡 | 季节 A 回归死亡 | 总开锁数（准确率） | 回归前 150 帧解锁 / 电击 | 盲盒信号准确率 | 精确置换 $p$（死亡 / 回归解锁） |
+| Condition (All 3,672 Params / Zero-LLM) | Total Deaths (3,600 Ticks) | Season A Return Deaths | Total Unlocks (Precision) | Return First-150 Unlocks / Shocks | Mystery-Box Signal Acc. | Exact Perm. $p$ (Deaths / Return Unlocks) |
 |---|---:|---:|---:|---:|---:|---:|
-| **`mental_chain_circuit`（Ours）** | **6.0 ± 2.0** | **0.0 ± 0.0**（5/5 零死） | **405.2 (95.8%)** | **16.8 / 1.4** | **88.7%**（探针 5/5） | — |
-| `one_step_circuit`（无 2 步推演） | 29.0 ± 3.0 | 9.6 ± 2.9 | 56.2 (69.6%) | 1.0 / 0.8 | 89.3% | **$0.00794$ / $0.00794$** |
-| `naive_chain_mlp`（无回路隔离） | 23.2 ± 7.0 | 12.2 ± 5.2 | 262.8 (88.5%) | 1.4 / 6.0 | 87.6% | **$0.00794$ / $0.00794$** |
-| `random`（随机基线，0 参数） | 110.2 ± 8.8 | 36.2 ± 3.9 | 15.0 (15.3%) | 0.4 / 3.6 | 51.7% | **$0.00794$ / $0.00794$** |
+| **`mental_chain_circuit` (Ours)** | **6.0 ± 2.0** | **0.0 ± 0.0** (5/5 zero deaths) | **405.2 (95.8%)** | **16.8 / 1.4** | **88.7%** (5/5 probes) | — |
+| `one_step_circuit` (no 2-step rollout) | 29.0 ± 3.0 | 9.6 ± 2.9 | 56.2 (69.6%) | 1.0 / 0.8 | 89.3% | **$0.00794$ / $0.00794$** |
+| `naive_chain_mlp` (no circuit gating) | 23.2 ± 7.0 | 12.2 ± 5.2 | 262.8 (88.5%) | 1.4 / 6.0 | 87.6% | **$0.00794$ / $0.00794$** |
+| `random` (random baseline, 0 params) | 110.2 ± 8.8 | 36.2 ± 3.9 | 15.0 (15.3%) | 0.4 / 3.6 | 51.7% | **$0.00794$ / $0.00794$** |
 
-- **信号接地探针**：第 3,590 帧对未见组合探针，5 颗种子全部将 `SIG_PING` 与 `SIG_WARN` 的代谢差值收敛至 **`67.93 ± 0.22`**（真实物理差值 `68.00`，误差 0.1%）。
-- **底层优化器隐患修复**：单元测试发现共享 `Adam` 的残留一阶动量（`exp_avg`）会在梯度为 0 的冻结切片上产生 `0.18` 权重漂移；在 [`_train_step`](src/v5/multistep_creature.py) 对非活跃切片精确冻结后，跨回路权重漂移降至 `< 1e-5`，门控余弦相似度恒为 `0.0000`。
+- **Signal Grounding Probe**: At tick 3,590 on unseen combinations, all 5 seeds converge the predicted metabolic gap between `SIG_PING` and `SIG_WARN` to **`67.93 ± 0.22`** (true physical gap `68.00`, 0.1% error).
+- **Optimizer Momentum-Leak Fix**: Unit testing uncovered that residual first-moment buffers (`exp_avg`) in a shared `Adam` optimizer still caused `0.18` weight drift on zero-gradient frozen slices. Strictly preserving inactive slices inside [`_train_step`](src/v5/multistep_creature.py) reduced cross-regime drift to `< 1e-5` with exact `0.0000` gate cosine similarity.
 
-### 3.5 双生命体感知不对称与零词典涌现通信（`v6.0` · 5 Seeds × 2,400 Ticks）
-两个同构的 **1,680 参数**生命体（`A0`, `A1`）共享 9×9 世界，彼此只能看穿对方高能盲荚（`+48 / -38`）的隐藏极性，通过无预设词典的 2 符号神经发声器官（对称边缘熵正则 + 同伴代谢共情反馈）在线演化通信协议：
+### 3.5 Dual-Organism Asymmetric Perception & Zero-Dictionary Emergent Communication (`v6.0` · 5 Seeds × 2,400 Ticks)
+Two isomorphic **1,680-parameter** organisms (`A0`, `A1`) share a 9×9 grid where each can see only the hidden polarity of its *partner's* high-energy blind pods (`+48 / -38`). Each trains a 2-symbol neural vocal organ with zero predefined vocabulary via permutation-symmetric marginal-entropy regularization plus partner metabolic empathy feedback:
 
-| 实验组（双机各 1,680 参数） | 2,400 帧合计死亡 | 回归期死亡 | 盲荚实战准确率 | 回归前 150 帧（安全 / 中毒） | 通道均值互信息 | 精确置换 $p$（死亡 / 盲荚 / 回归中毒） |
+| Condition (1,680 Params / Agent) | Combined Deaths (2,400 Ticks) | Return-Phase Deaths | Blind-Pod Precision | Return First-150 (Safe / Poison) | Mean Channel MI | Exact Perm. $p$ (Deaths / Pod / Return Poison) |
 |---|---:|---:|---:|---:|---:|---:|
-| **`emergent_comms_circuit`（Ours）** | **11.2 ± 8.6** | **3.2 ± 4.9** | **88.2%** | **48.6 / 2.6** | 0.364 bits | — |
-| `muted_solo_circuit`（禁言消融） | 35.8 ± 4.6 | 11.4 ± 3.2 | 43.7% | 35.4 / 2.0 | 0.000 bits | **$0.00794$ / $0.00794$** / $0.444$ |
-| `emergent_comms_no_gate`（无回路） | 35.8 ± 11.2 | 14.4 ± 2.6 | 79.7% | 32.8 / 34.8 | 0.491 bits | **$0.01587$** / $0.0873$ / **$0.00794$** |
+| **`emergent_comms_circuit` (Ours)** | **11.2 ± 8.6** | **3.2 ± 4.9** | **88.2%** | **48.6 / 2.6** | 0.364 bits | — |
+| `muted_solo_circuit` (muted ablation) | 35.8 ± 4.6 | 11.4 ± 3.2 | 43.7% | 35.4 / 2.0 | 0.000 bits | **$0.00794$ / $0.00794$** / $0.444$ |
+| `emergent_comms_no_gate` (no gating) | 35.8 ± 11.2 | 14.4 ± 2.6 | 79.7% | 32.8 / 34.8 | 0.491 bits | **$0.01587$** / $0.0873$ / **$0.00794$** |
 
-- **自发方言对称破缺与双语回路**：Seed 43 中两条通道在同一世界内自发演化出相反方言（`A0→A1: Sym0=Safe`，`A1→A0: Sym1=Safe`，盲荚准确率 `90.8%`）；Seed 42 在季节 A（`Regime 0`）采用 `Sym0=Safe`，在季节 B（`Regime 1`）自发切出相反方言 `Sym1=Safe`，回归季节 A 时召回 `Regime 0` 恢复原方言且回归期 0 死亡。
-- **失败种子与高方差披露**：5 颗种子中，Seed 42/43/46 死亡极低（`2, 7, 4`），但 **Seed 45 发生了单通道塌缩**（合计死亡 23 次、回归期盲荚 0%），Seed 46 亦有 `A1→A0` 单通道塌缩；同时 `emergent_comms_circuit` 相对 `emergent_comms_no_gate` 在整体盲荚准确率上差异未达 0.05 显著性（`p = 0.0873`），显著优势主要体现在存活死亡数（`p = 0.01587`）与回归期防遗忘中毒数（`2.6 vs 34.8`, `p = 0.00794`）。
+- **Spontaneous Dialect Symmetry Breaking & Bilingual Circuits**: On Seed 43, the two channels spontaneously evolve opposite dialects within the same world (`A0→A1: Sym0=Safe`, `A1→A0: Sym1=Safe`, pod precision `90.8%`). On Seed 42, agents adopt `Sym0=Safe` in Season A (`Regime 0`), spontaneously invent the inverted dialect `Sym1=Safe` in Season B (`Regime 1`), and recall `Regime 0` upon Season A return with 0 return-phase deaths.
+- **Failure Seed & High-Variance Disclosure**: While Seeds 42/43/46 achieve very low deaths (`2, 7, 4`), **Seed 45 experienced single-channel collapse** (23 combined deaths, 0% return-phase pod accuracy) and Seed 46 also showed `A1→A0` single-channel collapse. Overall blind-pod precision between `emergent_comms_circuit` and `emergent_comms_no_gate` does not reach $p < 0.05$ (`p = 0.0873`); the statistically significant gains lie in survival deaths (`p = 0.01587`) and return-phase anti-forgetting poisonings (`2.6 vs. 34.8`, `p = 0.00794`).
 
 ---
 
-## 四、局限性与边界说明
+## 4. Limitations & Scope Boundaries
 
-1. **环境抽象度有限**：`v5.0–v6.0` 均运行在 9×9 低维符号网格与 2 符号离散通信通道中，尚未验证高维视觉感知与组合语法（compositional syntax）。
-2. **LLM 诊断样本量有限**：`v3.5–v4.5` 的对话对比属于小样本定性诊断，未覆盖大规模标准评测集（如 MMLU、GSM8K、TruthfulQA）。
-3. **浏览器沙盒与 PyTorch 模型分离**：[docs/demos/](docs/demos/) 下的 3 个 HTML5 交互沙盒为了在纯浏览器中流畅运行，使用轻量 JavaScript 近似引擎；所有定量实验表与 $p$ 值均严格来自 `src/` 中的 PyTorch 神经网络实现。
-4. **大权重文件不入库**：`v4.5` 的 51.8 MB 适配器权重未直接提交至 Git，可通过 [notebooks/TinyThinkLab_v4_Colab_T4.ipynb](notebooks/TinyThinkLab_v4_Colab_T4.ipynb) 在免费 Google Colab T4 上一键复现。
+1. **Low-Dimensional Environments**: `v5.0–v6.0` operate in 9×9 symbolic grids with 2-symbol discrete channels and do not yet test high-dimensional visual perception or compositional syntax.
+2. **Small LLM Diagnostic Samples**: The `v3.5–v4.5` dialogue evaluations are small-sample qualitative probes rather than large-scale standard benchmarks (e.g., MMLU, GSM8K, TruthfulQA).
+3. **Browser Sandboxes vs. PyTorch Models**: The three HTML5 interactive sandboxes under [docs/demos/](docs/demos/) run lightweight client-side JavaScript approximations for smooth zero-backend execution; all quantitative tables and $p$-values come strictly from the PyTorch implementations in `src/`.
+4. **Large Weights Excluded from Git**: The 51.8 MB `v4.5` adapter weights are not committed directly; reproduce them in one click on a free Google Colab T4 using [notebooks/TinyThinkLab_v4_Colab_T4.ipynb](notebooks/TinyThinkLab_v4_Colab_T4.ipynb).
 
 ---
 
-## 五、仓库结构与复现指南
+## 5. Repository Layout & Reproduction Guide
 
 ```text
-tiny_think_lab/
+TinyThinkLab/
+├── .github/workflows/ci.yml                # Automated CPU GitHub Actions CI (36 pytest unit tests)
 ├── docs/
-│   ├── index.html                          # GitHub Pages 交互沙盒与报告在线导航页
-│   ├── TinyThinkLab_Technical_Report.pdf   # 学术版技术报告（含公式、文献、5-Seed 检验与失败分析）
-│   └── demos/                              # v5.0 / v5.5 / v6.0 纯前端 HTML5 交互沙盒
-├── experiments/                            # 各阶段原始实验 JSON 日志（含逐种子数据与 p 值）
+│   ├── index.html                          # Bilingual GitHub Pages portal for sandboxes & report
+│   ├── TinyThinkLab_Technical_Report.pdf   # Formal technical report (derivations, 5-seed stats & failures)
+│   └── demos/                              # Bilingual v5.0 / v5.5 / v6.0 standalone HTML5 sandboxes
+├── experiments/                            # Raw JSON experiment logs (per-seed traces & exact p-values)
 ├── notebooks/
-│   └── TinyThinkLab_v4_Colab_T4.ipynb      # v4.5 Qwen2.5-1.5B 纯 Base 免费 T4 一键训练本
+│   └── TinyThinkLab_v4_Colab_T4.ipynb      # v4.5 Qwen2.5-1.5B Pure-Base free Colab T4 notebook
 ├── scripts/
-│   └── generate_pdf_report.py              # 技术报告 PDF 生成脚本
+│   └── generate_pdf_report.py              # Technical report PDF generator
 ├── src/
-│   ├── models/  interp/  train/            # v1.0 循环思维链、头消融、思维移植与 +512 门控
-│   ├── v2/  v25/                           # v2.0–v2.5 自研中文人格与 FiLM+MLP 惯性核
-│   ├── v3/  v35/  v4/                      # v3.0–v4.5 底座体检、纯净语料构建与电路门控微调
-│   ├── v5/                                 # v5.0 稳态因果生命体 & v5.5 延迟满足思考链
-│   ├── v6/                                 # v6.0 双生命体不对称世界与零词典涌现发声器官
-│   └── utils/stats_utils.py                # 精确 Fisher–Pitman 置换检验与 Mann–Whitney U 工具
-└── tests/                                  # 36 项端到端与机理单元测试
+│   ├── models/  interp/  train/            # v1.0 looped reasoning, head ablation, patching & +512 gate
+│   ├── v2/  v25/                           # v2.0–v2.5 custom Chinese persona & FiLM+MLP inertia core
+│   ├── v3/  v35/  v4/                      # v3.0–v4.5 backbone audit, clean corpus & circuit-gated base
+│   ├── v5/                                 # v5.0 homeostatic creature & v5.5 delayed-gratification chain
+│   ├── v6/                                 # v6.0 asymmetric dual-agent world & emergent vocal organ
+│   └── utils/stats_utils.py                # Exact Fisher–Pitman permutation & Mann–Whitney U tests
+└── tests/                                  # 36 end-to-end & mechanistic unit tests
 ```
 
-### 快速复现（仅需 CPU）
+### Quick Reproduction (CPU Only)
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1. 运行全部 36 项单元测试（涵盖 v1.0 → v6.0 关键机理与位级零动量泄漏检验）
+# 1. Run all 36 unit tests (covering v1.0 → v6.0 mechanisms & bit-exact zero-momentum-leakage checks)
 pytest -q tests/
 
-# 2. 复现 v1.0 循环思维链与零遗忘门控
+# 2. Reproduce v1.0 looped latent reasoning & zero-forgetting circuit gating
 python -m src.train.stage2_train
 python -m src.interp.circuit_analyzer
 python -m src.train.stage5_circuit_gate
 
-# 3. 复现 v5.0 / v5.5 / v6.0 5-Seed 基准与精确置换检验
+# 3. Reproduce v5.0 / v5.5 / v6.0 5-seed benchmarks & exact permutation tests
 PYTHONPATH=. python src/v5/run_v5_life_experiment.py
 PYTHONPATH=. python src/v5/run_v5_5_chain_experiment.py
 PYTHONPATH=. python src/v6/run_v6_social_experiment.py
@@ -157,4 +160,4 @@ PYTHONPATH=. python src/v6/run_v6_social_experiment.py
 
 ## License
 
-本项目采用 [MIT License](LICENSE) 开源。
+Released under the [MIT License](LICENSE).

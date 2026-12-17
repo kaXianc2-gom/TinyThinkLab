@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>TinyThinkLab v6.0 — 双生命体零词典涌现语言实时沙盒</title>
+  <title>TinyThinkLab v6.0 — Dual-Organism Emergent Language Sandbox</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -51,19 +51,21 @@
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <span class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">TinyThinkLab v6.0</span>
-          <span class="pill bg-violet-500/15 text-violet-700 dark:text-violet-300">双机各 1,680 参数 · 零 LLM · 零预设词典</span>
-          <span class="pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">自发对称破缺语言</span>
+          <span class="pill bg-violet-500/15 text-violet-700 dark:text-violet-300" data-i18n="pillParams">双机各 1,680 参数 · 零 LLM · 零预设词典</span>
+          <span class="pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" data-i18n="pillFeature">自发对称破缺语言</span>
         </div>
-        <h1 class="text-lg md:text-xl font-bold mt-1.5">双生命体零词典涌现通信与共生沙盒</h1>
-        <p class="text-xs md:text-sm" style="color: var(--text-secondary);">
+        <h1 class="text-lg md:text-xl font-bold mt-1.5" data-i18n="heading">双生命体零词典涌现通信与共生沙盒</h1>
+        <p class="text-xs md:text-sm" style="color: var(--text-secondary);" data-i18n-html="subtitle">
           <strong class="text-cyan-500">生命体 A0</strong> 只能看穿 A1 的盲荚化学极性，<strong class="text-fuchsia-500">生命体 A1</strong> 只能看穿 A0 的盲荚极性。双方初始毫无词汇表，靠生死协作自发发明 <code>0 / 1</code> 方言互相救命。
         </p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <a id="linkHome" href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90" data-i18n="navHome">← 返回导航</a>
+        <button id="btnLang" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90 cursor-pointer">🌐 English</button>
         <button id="btnPlayPause" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white hover:opacity-90">⏸ 暂停</button>
-        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:opacity-90">🎲 随机重生（看它发明新方言）</button>
+        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:opacity-90" data-i18n="btnReset">🎲 随机重生（看它发明新方言）</button>
         <div class="flex items-center gap-1.5 subtle-box px-2.5 py-1 text-xs">
-          <span style="color: var(--text-muted);">速度</span>
+          <span style="color: var(--text-muted);" data-i18n="speedTitle">速度</span>
           <input id="speedRange" type="range" min="1" max="10" value="5" class="w-16 accent-cyan-500" />
           <span id="speedLabel" class="font-mono font-semibold w-6">5x</span>
         </div>
@@ -88,24 +90,24 @@
           </div>
 
           <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]" style="color: var(--text-secondary);">
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-500 inline-block"></span><span>A0 (听A1吃青荚)</span></div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-fuchsia-500 inline-block"></span><span>A1 (听A0吃粉荚)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-500 inline-block"></span><span data-i18n="legA0">A0 (听A1吃青荚)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-fuchsia-500 inline-block"></span><span data-i18n="legA1">A1 (听A0吃粉荚)</span></div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400 border border-white inline-block"></span><span>Pod-A (+48/-38)</span></div>
             <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-fuchsia-400 border border-white inline-block"></span><span>Pod-B (+48/-38)</span></div>
           </div>
-          <div class="mt-1.5 text-[11px]" style="color: var(--text-muted);">
+          <div class="mt-1.5 text-[11px]" style="color: var(--text-muted);" data-i18n-html="canvasNote">
             注：生命体头顶气泡显示它此刻向同伴广播的原始符号（<code>"0"</code> 或 <code>"1"</code>）；盲荚角标（绿点安全 / 红点剧毒）仅上帝和对方可见，进食者本人完全盲视。
           </div>
         </div>
 
         <!-- God Mode Controls -->
         <div class="card p-4">
-          <div class="flex items-center justify-between mb-2.5">
-            <h2 class="text-sm font-bold">上帝干预 & 社会消融控制</h2>
-            <span class="text-[11px]" style="color: var(--text-muted);">现场对比通信与回路隔离的生死作用</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap mb-2.5">
+            <h2 class="text-sm font-bold" data-i18n="godTitle">上帝干预 &amp; 社会消融控制</h2>
+            <span class="text-[11px]" style="color: var(--text-muted);" data-i18n="godSub">现场对比通信与回路隔离的生死作用</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <button id="btnInvert" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:opacity-90">⚡ 无预告反转季节法则</button>
+            <button id="btnInvert" class="px-3 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:opacity-90" data-i18n="btnInvert">⚡ 无预告反转季节法则</button>
             <button id="btnMute" class="px-3 py-2 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">🔊 双向通信: 开</button>
             <button id="btnGate" class="px-3 py-2 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">🛡️ 回路隔离: 开</button>
           </div>
@@ -116,64 +118,64 @@
       <div class="lg:col-span-5 space-y-4">
         <!-- Emergent Dictionaries Card -->
         <div class="card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">自发演化出的双向词典（零人工定义）</h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold" data-i18n="dictTitle">自发演化出的双向词典（零人工定义）</h2>
             <span id="dialectTag" class="pill bg-violet-500/15 text-violet-600 dark:text-violet-300">演化中...</span>
           </div>
 
           <div class="subtle-box p-3 space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-cyan-600 dark:text-cyan-400">通道 A0 → A1（提示 Pod-B）</span>
+            <div class="flex justify-between items-center text-xs gap-2">
+              <span class="font-bold text-cyan-600 dark:text-cyan-400" data-i18n="ch01">通道 A0 → A1（提示 Pod-B）</span>
               <span id="dict01" class="font-mono font-bold text-xs">探索中</span>
             </div>
             <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
-              <div>A1 听 Sym0 预测: <strong id="l1s0">0.0</strong></div>
-              <div>A1 听 Sym1 预测: <strong id="l1s1">0.0</strong></div>
+              <div><span data-i18n="l1s0Label">A1 听 Sym0 预测: </span><strong id="l1s0">0.0</strong></div>
+              <div><span data-i18n="l1s1Label">A1 听 Sym1 预测: </span><strong id="l1s1">0.0</strong></div>
             </div>
           </div>
 
           <div class="subtle-box p-3 space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold text-fuchsia-600 dark:text-fuchsia-400">通道 A1 → A0（提示 Pod-A）</span>
+            <div class="flex justify-between items-center text-xs gap-2">
+              <span class="font-bold text-fuchsia-600 dark:text-fuchsia-400" data-i18n="ch10">通道 A1 → A0（提示 Pod-A）</span>
               <span id="dict10" class="font-mono font-bold text-xs">探索中</span>
             </div>
             <div class="grid grid-cols-2 gap-2 text-[11px] font-mono">
-              <div>A0 听 Sym0 预测: <strong id="l0s0">0.0</strong></div>
-              <div>A0 听 Sym1 预测: <strong id="l0s1">0.0</strong></div>
+              <div><span data-i18n="l0s0Label">A0 听 Sym0 预测: </span><strong id="l0s0">0.0</strong></div>
+              <div><span data-i18n="l0s1Label">A0 听 Sym1 预测: </span><strong id="l0s1">0.0</strong></div>
             </div>
           </div>
         </div>
 
         <!-- Dual Vitals -->
         <div class="card p-4 space-y-3">
-          <h2 class="text-sm font-bold">双生命体实时稳态与协作战绩</h2>
+          <h2 class="text-sm font-bold" data-i18n="vitalsTitle">双生命体实时稳态与协作战绩</h2>
           <div class="space-y-2">
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-semibold text-cyan-600 dark:text-cyan-400">Agent A0 (Regime <span id="r0Val">0</span>)</span>
-                <span class="font-mono"><span id="e0Val">75.0</span> / 100 · 死 <span id="d0Val">0</span></span>
+                <span class="font-mono"><span id="e0Val">75.0</span> / 100 · <span data-i18n="deathShort">死</span> <span id="d0Val">0</span></span>
               </div>
               <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div id="e0Bar" class="h-full bg-cyan-500" style="width: 75%;"></div></div>
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1">
                 <span class="font-semibold text-fuchsia-600 dark:text-fuchsia-400">Agent A1 (Regime <span id="r1Val">0</span>)</span>
-                <span class="font-mono"><span id="e1Val">75.0</span> / 100 · 死 <span id="d1Val">0</span></span>
+                <span class="font-mono"><span id="e1Val">75.0</span> / 100 · <span data-i18n="deathShort">死</span> <span id="d1Val">0</span></span>
               </div>
               <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-subtle);"><div id="e1Bar" class="h-full bg-fuchsia-500" style="width: 75%;"></div></div>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">盲荚吃对</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statSafe">盲荚吃对</div>
               <div id="podSafeVal" class="text-sm font-bold font-mono text-emerald-500">0</div>
             </div>
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">盲荚踩毒</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statToxic">盲荚踩毒</div>
               <div id="podToxicVal" class="text-sm font-bold font-mono text-rose-500">0</div>
             </div>
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">盲荚准确率</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statPrec">盲荚准确率</div>
               <div id="podPrecVal" class="text-sm font-bold font-mono text-cyan-500">0%</div>
             </div>
           </div>
@@ -181,58 +183,58 @@
 
         <!-- Event Log -->
         <div class="card p-3.5">
-          <h2 class="text-xs font-bold mb-1.5">双机协作与语言事件流</h2>
+          <h2 class="text-xs font-bold mb-1.5" data-i18n="logTitle">双机协作与语言事件流</h2>
           <div id="eventLog" class="space-y-1 max-h-28 overflow-y-auto text-[11px] font-mono" style="color: var(--text-secondary);"></div>
         </div>
       </div>
     </div>
 
-    <!-- Verified 4-Seed PyTorch Benchmark Table -->
+    <!-- Verified PyTorch Benchmark Table -->
     <div class="card p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-sm font-bold">PyTorch 实测：4-Seed × 2,400 帧双生命体涌现通信消融基准（v6.0）</h2>
-          <p class="text-xs" style="color: var(--text-muted);">
+          <h2 class="text-sm font-bold" data-i18n="benchTitle">PyTorch 实测：4-Seed × 2,400 帧双生命体涌现通信消融基准（v6.0）</h2>
+          <p class="text-xs" style="color: var(--text-muted);" data-i18n-html="benchSub">
             数据来源 <code>experiments/v6_social_benchmark.json</code> · Seed 43 同一世界内两条通道自发演化出相反方言（<code>0=安全</code> vs <code>1=安全</code>），彼此仍以 90.8% 准确率听懂！
           </p>
         </div>
-        <span class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Seed 42: 仅死 2 次 · 盲荚 94.0% · 回归 0 死</span>
+        <span class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" data-i18n="benchPill">Seed 42: 仅死 2 次 · 盲荚 94.0% · 回归 0 死</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left border-collapse">
           <thead>
             <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
-              <th class="py-2 pr-3">实验组（双机各 1,680 参数 / 零词典）</th>
-              <th class="py-2 px-2 text-right">2,400 帧合计死亡</th>
-              <th class="py-2 px-2 text-right">季节 A 回归死亡</th>
-              <th class="py-2 px-2 text-right">盲荚实战准确率</th>
-              <th class="py-2 px-2 text-right">回归前 150 帧（安全 / 中毒）</th>
-              <th class="py-2 pl-2 text-right">通道香农互信息</th>
+              <th class="py-2 pr-3" data-i18n="thCond">实验组（双机各 1,680 参数 / 零词典）</th>
+              <th class="py-2 px-2 text-right" data-i18n="thDeaths">2,400 帧合计死亡</th>
+              <th class="py-2 px-2 text-right" data-i18n="thRetDeaths">季节 A 回归死亡</th>
+              <th class="py-2 px-2 text-right" data-i18n="thPodAcc">盲荚实战准确率</th>
+              <th class="py-2 px-2 text-right" data-i18n="thRet150">回归前 150 帧（安全 / 中毒）</th>
+              <th class="py-2 pl-2 text-right" data-i18n="thMI">通道香农互信息</th>
             </tr>
           </thead>
           <tbody class="font-mono">
             <tr class="border-b bg-emerald-500/5" style="border-color: var(--border-color);">
-              <td class="py-2 pr-3 font-sans font-bold text-emerald-600 dark:text-emerald-400">Ours: 涌现通信 + 独立回路隔离</td>
+              <td class="py-2 pr-3 font-sans font-bold text-emerald-600 dark:text-emerald-400" data-i18n="rowOurs">Ours: 涌现通信 + 独立回路隔离</td>
               <td class="py-2 px-2 text-right font-bold">13.00 ± 8.75 (Seed42=2)</td>
               <td class="py-2 px-2 text-right font-bold text-emerald-500">4.00 (Seed42=0)</td>
               <td class="py-2 px-2 text-right font-bold text-emerald-500">88.8% (Seed42=94.0%)</td>
-              <td class="py-2 px-2 text-right font-bold text-emerald-500">49.5 安全 / 2.8 中毒</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500" data-i18n="rowOursRet">49.5 安全 / 2.8 中毒</td>
               <td class="py-2 pl-2 text-right">0.377 (Seed42=0.543)</td>
             </tr>
             <tr class="border-b" style="border-color: var(--border-color);">
-              <td class="py-2 pr-3 font-sans">消融 A：禁言独行（无通信，保留回路）</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowAblA">消融 A：禁言独行（无通信，保留回路）</td>
               <td class="py-2 px-2 text-right text-rose-500">36.25 ± 5.07 (2.8×)</td>
               <td class="py-2 px-2 text-right text-amber-500">11.25</td>
-              <td class="py-2 px-2 text-right text-rose-500">47.4% (盲猜)</td>
-              <td class="py-2 px-2 text-right">35.2 安全 / 2.0 中毒</td>
+              <td class="py-2 px-2 text-right text-rose-500" data-i18n="rowAblAPod">47.4% (盲猜)</td>
+              <td class="py-2 px-2 text-right" data-i18n="rowAblARet">35.2 安全 / 2.0 中毒</td>
               <td class="py-2 pl-2 text-right">0.000 bits</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-sans">消融 B：涌现通信（砍掉回路隔离）</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowAblB">消融 B：涌现通信（砍掉回路隔离）</td>
               <td class="py-2 px-2 text-right text-amber-500">30.75 ± 5.31 (2.4×)</td>
               <td class="py-2 px-2 text-right text-rose-500">14.25 (3.6×)</td>
               <td class="py-2 px-2 text-right">82.7%</td>
-              <td class="py-2 px-2 text-right text-rose-500">31.8 安全 / 35.2 中毒 (12.6×)</td>
+              <td class="py-2 px-2 text-right text-rose-500" data-i18n="rowAblBRet">31.8 安全 / 35.2 中毒 (12.6×)</td>
               <td class="py-2 pl-2 text-right">0.545 bits</td>
             </tr>
           </tbody>
@@ -242,6 +244,106 @@
   </div>
 
   <script>
+    const I18N = {
+      zh: {
+        pageTitle: "TinyThinkLab v6.0 — 双生命体零词典涌现语言实时沙盒",
+        langBtn: "🌐 English",
+        navHome: "← 返回导航",
+        pillParams: "双机各 1,680 参数 · 零 LLM · 零预设词典",
+        pillFeature: "自发对称破缺语言",
+        heading: "双生命体零词典涌现通信与共生沙盒",
+        subtitle: '<strong class="text-cyan-500">生命体 A0</strong> 只能看穿 A1 的盲荚化学极性，<strong class="text-fuchsia-500">生命体 A1</strong> 只能看穿 A0 的盲荚极性。双方初始毫无词汇表，靠生死协作自发发明 <code>0 / 1</code> 方言互相救命。',
+        btnPause: "⏸ 暂停", btnResume: "▶ 继续",
+        btnReset: "🎲 随机重生（看它发明新方言）",
+        speedTitle: "速度",
+        seasonA: "季节 A：Orb-α=+16 · Aura0=安全",
+        seasonB: "季节 B（反转）：Orb-β=+16 · Aura1=安全",
+        commsOn: "语音通道: 开启", commsOff: "语音通道: 禁言消融",
+        legA0: "A0 (听A1吃青荚)", legA1: "A1 (听A0吃粉荚)",
+        canvasNote: '注：生命体头顶气泡显示它此刻向同伴广播的原始符号（<code>"0"</code> 或 <code>"1"</code>）；盲荚角标（绿点安全 / 红点剧毒）仅上帝和对方可见，进食者本人完全盲视。',
+        godTitle: "上帝干预 & 社会消融控制",
+        godSub: "现场对比通信与回路隔离的生死作用",
+        btnInvert: "⚡ 无预告反转季节法则",
+        muteOn: "🔊 双向通信: 开", muteOff: "🔇 双向通信: 关 (禁言)",
+        gateOn: "🛡️ 回路隔离: 开", gateOff: "⚠️ 回路隔离: 关 (消融)",
+        dictTitle: "自发演化出的双向词典（零人工定义）",
+        ch01: "通道 A0 → A1（提示 Pod-B）",
+        ch10: "通道 A1 → A0（提示 Pod-A）",
+        l1s0Label: "A1 听 Sym0 预测: ", l1s1Label: "A1 听 Sym1 预测: ",
+        l0s0Label: "A0 听 Sym0 预测: ", l0s1Label: "A0 听 Sym1 预测: ",
+        dictMuted: "MUTED", dictExploring: "探索分化中...",
+        dialectMuted: "已禁言 (MI=0)",
+        dialectUnified: "✓ 双方演化出统一词典",
+        dialectOpposite: "✨ 双方演化出相反方言仍互通！",
+        dialectBreaking: "自发对称破缺中...",
+        vitalsTitle: "双生命体实时稳态与协作战绩",
+        deathShort: "死",
+        statSafe: "盲荚吃对", statToxic: "盲荚踩毒", statPrec: "盲荚准确率",
+        logTitle: "双机协作与语言事件流",
+        benchTitle: "PyTorch 实测：4-Seed × 2,400 帧双生命体涌现通信消融基准（v6.0）",
+        benchSub: '数据来源 <code>experiments/v6_social_benchmark.json</code> · Seed 43 同一世界内两条通道自发演化出相反方言（<code>0=安全</code> vs <code>1=安全</code>），彼此仍以 90.8% 准确率听懂！',
+        benchPill: "Seed 42: 仅死 2 次 · 盲荚 94.0% · 回归 0 死",
+        thCond: "实验组（双机各 1,680 参数 / 零词典）", thDeaths: "2,400 帧合计死亡", thRetDeaths: "季节 A 回归死亡", thPodAcc: "盲荚实战准确率", thRet150: "回归前 150 帧（安全 / 中毒）", thMI: "通道香农互信息",
+        rowOurs: "Ours: 涌现通信 + 独立回路隔离", rowOursRet: "49.5 安全 / 2.8 中毒",
+        rowAblA: "消融 A：禁言独行（无通信，保留回路）", rowAblAPod: "47.4% (盲猜)", rowAblARet: "35.2 安全 / 2.0 中毒",
+        rowAblB: "消融 B：涌现通信（砍掉回路隔离）", rowAblBRet: "31.8 安全 / 35.2 中毒 (12.6×)"
+      },
+      en: {
+        pageTitle: "TinyThinkLab v6.0 — Dual-Organism Emergent Language Sandbox",
+        langBtn: "🌐 中文",
+        navHome: "← Portal",
+        pillParams: "1,680 Params/Agent · Zero LLM · Zero Vocabulary",
+        pillFeature: "Spontaneous Symmetry-Breaking Language",
+        heading: "Dual-Organism Zero-Dictionary Emergent Language Sandbox",
+        subtitle: '<strong class="text-cyan-500">Agent A0</strong> sees only the hidden polarity of A1\'s blind pods, while <strong class="text-fuchsia-500">Agent A1</strong> sees only A0\'s. Starting with zero vocabulary, they spontaneously invent <code>0 / 1</code> dialects to save each other.',
+        btnPause: "⏸ Pause", btnResume: "▶ Resume",
+        btnReset: "🎲 Respawn (Invent New Dialect)",
+        speedTitle: "Speed",
+        seasonA: "Season A: Orb-α=+16 · Aura0=Safe",
+        seasonB: "Season B (Inverted): Orb-β=+16 · Aura1=Safe",
+        commsOn: "Vocal Channel: ON", commsOff: "Vocal Channel: MUTED",
+        legA0: "A0 (hears A1 → Pod-A)", legA1: "A1 (hears A0 → Pod-B)",
+        canvasNote: 'Note: Floating bubbles show the raw symbol (<code>"0"</code> or <code>"1"</code>) broadcast to the partner; pod corner dots (green safe / red toxic) are visible only to the observer and the partner — never to the eater.',
+        godTitle: "Observer Interventions & Social Ablations",
+        godSub: "Test communication & circuit-gating survival impact live",
+        btnInvert: "⚡ Invert Season Law",
+        muteOn: "🔊 Dual Comms: ON", muteOff: "🔇 Dual Comms: MUTED",
+        gateOn: "🛡️ Circuit Gate: ON", gateOff: "⚠️ Circuit Gate: OFF",
+        dictTitle: "Spontaneously Evolved Bidirectional Dictionaries",
+        ch01: "Channel A0 → A1 (guides Pod-B)",
+        ch10: "Channel A1 → A0 (guides Pod-A)",
+        l1s0Label: "A1 pred on Sym0: ", l1s1Label: "A1 pred on Sym1: ",
+        l0s0Label: "A0 pred on Sym0: ", l0s1Label: "A0 pred on Sym1: ",
+        dictMuted: "MUTED", dictExploring: "Differentiating...",
+        dialectMuted: "Muted (MI=0)",
+        dialectUnified: "✓ Shared dialect emerged",
+        dialectOpposite: "✨ Opposite dialects — still mutually understood!",
+        dialectBreaking: "Symmetry breaking...",
+        vitalsTitle: "Dual Homeostasis & Cooperative Survival Stats",
+        deathShort: "Deaths",
+        statSafe: "Safe Pods", statToxic: "Toxic Pods", statPrec: "Pod Precision",
+        logTitle: "Live Cooperation & Language Event Stream",
+        benchTitle: "Verified PyTorch Benchmark: 4-Seed × 2,400-Tick Emergent Comms Ablation (v6.0)",
+        benchSub: 'Source: <code>experiments/v6_social_benchmark.json</code> · On Seed 43, both channels spontaneously evolved opposite dialects (<code>0=Safe</code> vs <code>1=Safe</code>) while achieving 90.8% pod accuracy!',
+        benchPill: "Seed 42: 2 deaths · 94.0% pod acc · 0 return deaths",
+        thCond: "Condition (1,680 Params/Agent / Zero Dict)", thDeaths: "Combined Deaths", thRetDeaths: "Season A Return Deaths", thPodAcc: "Blind-Pod Precision", thRet150: "Return First-150 (Safe / Poison)", thMI: "Channel MI (bits)",
+        rowOurs: "Ours: Emergent Comms + Circuit Isolation", rowOursRet: "49.5 Safe / 2.8 Poison",
+        rowAblA: "Ablation A: Muted Solo (no comms, gated)", rowAblAPod: "47.4% (chance)", rowAblARet: "35.2 Safe / 2.0 Poison",
+        rowAblB: "Ablation B: Emergent Comms (no gating)", rowAblBRet: "31.8 Safe / 35.2 Poison (12.6×)"
+      }
+    };
+
+    function detectLang() {
+      const qp = new URLSearchParams(window.location.search).get("lang");
+      if (qp === "en" || qp === "zh") return qp;
+      try {
+        const saved = localStorage.getItem("tinythinklab_lang");
+        if (saved === "en" || saved === "zh") return saved;
+      } catch (_) {}
+      return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    }
+    let lang = detectLang();
+
     const GRID = 9;
     const ORB_A = 0, ORB_B = 1, POD_A = 2, POD_B = 3;
     const TARGETS = [2, 2, 3, 3];
@@ -336,7 +438,6 @@
         this.lastMsg = 0;
       }
       makeRegime() {
-        // Random symmetry-breaking initial vocal logits around 0 (ZERO dictionary bias!)
         return {
           mem: new Map(),
           exp: 0,
@@ -362,7 +463,6 @@
       updateVocal(aura, msg, socialR) {
         if (!this.enableComms) return;
         const lg = this.regimes[this.active].vocalLogits;
-        // Symmetric REINFORCE + opposite-aura distinctness push (100% symmetric between 0 and 1!)
         const lr = 0.55;
         if (socialR > 0) {
           lg[aura][msg] += lr * socialR;
@@ -419,7 +519,7 @@
         const dr = best.pos[0]-my[0], dc = best.pos[1]-my[1];
         return Math.abs(dr) >= Math.abs(dc) ? (dr>0?2:1) : (dc>0?4:3);
       }
-      learn(obj, msg, trueDe, season) {
+      learn(obj, msg, trueDe) {
         let swMsg = null;
         if (this.enableGate && obj <= 1) {
           const cur = this.regimes[this.active].mem.get(`${obj}`);
@@ -432,10 +532,16 @@
             }
             if (bestAlt >= 0) {
               const old = this.active; this.active = bestAlt;
-              swMsg = `⚡ A${this.aid} 零遗忘召回回路 R${old} → R${bestAlt}（同时恢复原方言！）`;
+              swMsg = {
+                zh: `⚡ A${this.aid} 零遗忘召回回路 R${old} → R${bestAlt}（同时恢复原方言！）`,
+                en: `⚡ A${this.aid} zero-forgetting recall R${old} → R${bestAlt} (original dialect restored!)`
+              };
             } else if (this.regimes.length < 3) {
               const old = this.active; this.regimes.push(this.makeRegime()); this.active = this.regimes.length - 1;
-              swMsg = `⚡ A${this.aid} 侦测法则突变，开辟新回路 R${old} → R${this.active}`;
+              swMsg = {
+                zh: `⚡ A${this.aid} 侦测法则突变，开辟新回路 R${old} → R${this.active}`,
+                en: `⚡ A${this.aid} detected law shift; spawned isolated circuit R${old} → R${this.active}`
+              };
             }
           }
         }
@@ -449,14 +555,14 @@
         reg.exp++;
         return swMsg;
       }
-      dictString(season) {
-        if (!this.enableComms) return "MUTED";
+      dictState(season) {
+        if (!this.enableComms) return { kind: "muted" };
         const lg = this.regimes[this.active].vocalLogits;
         const safeA = season === "A" ? 0 : 1, toxA = 1 - safeA;
         const ps = this.softmax(lg[safeA]), pt = this.softmax(lg[toxA]);
         const sSafe = ps[0] >= ps[1] ? 0 : 1, sTox = pt[0] >= pt[1] ? 0 : 1;
-        if (sSafe === sTox) return "探索分化中...";
-        return `Sym${sSafe}=安全 / Sym${sTox}=剧毒`;
+        if (sSafe === sTox) return { kind: "exploring" };
+        return { kind: "distinct", sSafe, sTox };
       }
     }
 
@@ -467,12 +573,22 @@
     const canvas = document.getElementById("worldCanvas");
     const ctx = canvas.getContext("2d");
 
-    function addLog(msg, cls = "") {
-      logs.unshift({ t: world.tick, msg, cls });
+    function renderLogs() {
+      document.getElementById("eventLog").innerHTML = logs.map(l => `<div class="${l.cls}">[T${l.t}] ${l[lang]}</div>`).join("");
+    }
+    function addLog(zh, en, cls = "") {
+      logs.unshift({ t: world.tick, zh, en, cls });
       if (logs.length > 25) logs.pop();
-      document.getElementById("eventLog").innerHTML = logs.map(l => `<div class="${l.cls}">[T${l.t}] ${l.msg}</div>`).join("");
+      renderLogs();
     }
     function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+    function formatDict(ds) {
+      const t = I18N[lang];
+      if (ds.kind === "muted") return t.dictMuted;
+      if (ds.kind === "exploring") return t.dictExploring;
+      return lang === "zh" ? `Sym${ds.sSafe}=安全 / Sym${ds.sTox}=剧毒` : `Sym${ds.sSafe}=Safe / Sym${ds.sTox}=Toxic`;
+    }
 
     function draw() {
       const W = canvas.width, cell = W / GRID;
@@ -484,7 +600,6 @@
       }
       const ctr = ([r, c]) => [(c+0.5)*cell, (r+0.5)*cell];
 
-      // Draw objects
       for (const [k, obj] of world.objects.entries()) {
         const [r, c] = k.split(",").map(Number);
         const [x, y] = ctr([r, c]);
@@ -497,7 +612,6 @@
           ctx.fillStyle = obj === POD_A ? "#06b6d4" : "#d946ef";
           ctx.beginPath(); ctx.roundRect(x-rad, y-rad, rad*2, rad*2, 6); ctx.fill();
           ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5; ctx.stroke();
-          // Tiny corner dot showing TRUE hidden safety (visible to God & partner only)
           const safe = world.auraSafe(obj === POD_A ? world.podAura[0] : world.podAura[1]);
           ctx.beginPath(); ctx.arc(x+rad*0.65, y-rad*0.65, 5, 0, Math.PI*2);
           ctx.fillStyle = safe ? "#22c55e" : "#ef4444"; ctx.fill();
@@ -506,7 +620,6 @@
         }
       }
 
-      // Draw agents + floating vocal symbol bubbles
       for (let aid = 0; aid < 2; aid++) {
         const [x, y] = ctr(world.pos[aid]);
         ctx.beginPath(); ctx.arc(x, y, cell * 0.31, 0, Math.PI*2);
@@ -515,7 +628,6 @@
         ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(`A${aid}`, x, y+1);
 
-        // Vocal bubble
         if (agents[aid].enableComms) {
           const bx = x + 18, by = y - 18;
           ctx.fillStyle = agents[aid].lastMsg === 0 ? "#0ea5e9" : "#f43f5e";
@@ -528,22 +640,24 @@
     }
 
     function updateUI() {
+      const t = I18N[lang];
       document.getElementById("tickNum").textContent = world.tick;
       const sb = document.getElementById("seasonBadge");
-      sb.textContent = world.season === "A" ? "季节 A：Orb-α=+16 · Aura0=安全" : "季节 B（反转）：Orb-β=+16 · Aura1=安全";
+      sb.textContent = world.season === "A" ? t.seasonA : t.seasonB;
       sb.className = world.season === "A" ? "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" : "pill bg-rose-500/15 text-rose-600 dark:text-rose-300";
+      document.getElementById("commsBadge").textContent = agents[0].enableComms ? t.commsOn : t.commsOff;
 
-      const d01 = agents[0].dictString(world.season);
-      const d10 = agents[1].dictString(world.season);
-      document.getElementById("dict01").textContent = d01;
-      document.getElementById("dict10").textContent = d10;
+      const ds01 = agents[0].dictState(world.season);
+      const ds10 = agents[1].dictState(world.season);
+      document.getElementById("dict01").textContent = formatDict(ds01);
+      document.getElementById("dict10").textContent = formatDict(ds10);
 
       const dt = document.getElementById("dialectTag");
-      if (!agents[0].enableComms) { dt.textContent = "已禁言 (MI=0)"; dt.className = "pill bg-rose-500/15 text-rose-500"; }
-      else if (d01.includes("Sym") && d10.includes("Sym")) {
-        dt.textContent = d01 === d10 ? "✓ 双方演化出统一词典" : "✨ 双方演化出相反方言仍互通！";
+      if (!agents[0].enableComms) { dt.textContent = t.dialectMuted; dt.className = "pill bg-rose-500/15 text-rose-500"; }
+      else if (ds01.kind === "distinct" && ds10.kind === "distinct") {
+        dt.textContent = ds01.sSafe === ds10.sSafe ? t.dialectUnified : t.dialectOpposite;
         dt.className = "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
-      } else { dt.textContent = "自发对称破缺中..."; dt.className = "pill bg-violet-500/15 text-violet-500"; }
+      } else { dt.textContent = t.dialectBreaking; dt.className = "pill bg-violet-500/15 text-violet-500"; }
 
       document.getElementById("l1s0").textContent = agents[1].predict(POD_B, 0).r.toFixed(1);
       document.getElementById("l1s1").textContent = agents[1].predict(POD_B, 1).r.toFixed(1);
@@ -563,6 +677,34 @@
       document.getElementById("podToxicVal").textContent = world.podToxic;
       const tot = world.podSafe + world.podToxic;
       document.getElementById("podPrecVal").textContent = tot ? `${Math.round((world.podSafe / tot) * 100)}%` : "0%";
+      renderLogs();
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = t.pageTitle;
+      document.getElementById("btnLang").textContent = t.langBtn;
+      document.getElementById("linkHome").href = `../index.html?lang=${lang}`;
+      document.getElementById("btnPlayPause").textContent = running ? t.btnPause : t.btnResume;
+      document.getElementById("btnMute").textContent = agents[0].enableComms ? t.muteOn : t.muteOff;
+      document.getElementById("btnGate").textContent = agents[0].enableGate ? t.gateOn : t.gateOff;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      try {
+        localStorage.setItem("tinythinklab_lang", lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        history.replaceState(null, "", url.toString());
+      } catch (_) {}
+      updateUI();
     }
 
     function stepOnce() {
@@ -575,17 +717,17 @@
 
       for (const [aid, out, pAura, pSent] of [[0, o0, auraA, m10], [1, o1, auraB, m01]]) {
         if (out.obj !== null) {
-          const sw = agents[aid].learn(out.obj, out.msgHeard, out.de, world.season);
-          if (sw) addLog(sw, "text-violet-500 font-bold");
+          const sw = agents[aid].learn(out.obj, out.msgHeard, out.de);
+          if (sw) addLog(sw.zh, sw.en, "text-violet-500 font-bold");
           if (out.pol === "pod_safe") {
             agents[1-aid].updateVocal(pAura, pSent, 1.0);
-            addLog(`🤝 A${aid} 听懂 A${1-aid} 的 "${pSent}" 吃到安全盲荚 (+48)`, "text-emerald-500");
+            addLog(`🤝 A${aid} 听懂 A${1-aid} 的 "${pSent}" 吃到安全盲荚 (+48)`, `🤝 A${aid} understood A${1-aid}'s "${pSent}" → safe pod (+48)`, "text-emerald-500");
           } else if (out.pol === "pod_toxic") {
             agents[1-aid].updateVocal(pAura, pSent, -1.25);
-            addLog(`💥 A${aid} 听 "${pSent}" 误踩剧毒盲荚 (-38)，A${1-aid} 调整发声`, "text-rose-500");
+            addLog(`💥 A${aid} 听 "${pSent}" 误踩剧毒盲荚 (-38)，A${1-aid} 调整发声`, `💥 A${aid} hit toxic pod (-38) on "${pSent}"; A${1-aid} adjusts vocal organ`, "text-rose-500");
           }
         }
-        if (out.died) addLog(`💀 A${aid} 耗尽能量死亡重生`, "text-rose-500 font-bold");
+        if (out.died) addLog(`💀 A${aid} 耗尽能量死亡重生`, `💀 A${aid} depleted energy & respawned`, "text-rose-500 font-bold");
       }
       draw(); updateUI();
     }
@@ -595,36 +737,46 @@
       timer = setInterval(() => { if (running) stepOnce(); }, Math.max(35, 360 / speed));
     }
 
-    document.getElementById("btnPlayPause").onclick = () => { running = !running; document.getElementById("btnPlayPause").textContent = running ? "⏸ 暂停" : "▶ 继续"; };
+    document.getElementById("btnLang").onclick = () => applyLang(lang === "zh" ? "en" : "zh");
+    document.getElementById("btnPlayPause").onclick = () => { running = !running; document.getElementById("btnPlayPause").textContent = running ? I18N[lang].btnPause : I18N[lang].btnResume; };
     document.getElementById("btnReset").onclick = () => {
       world.reset(); agents[0].reset(); agents[1].reset(); logs.length = 0;
-      addLog("🎲 双生命体重新诞生：词典归零，开始自发对称破缺演化！");
+      addLog("🎲 双生命体重新诞生：词典归零，开始自发对称破缺演化！", "🎲 Dual organisms respawned: vocabulary wiped, symmetry-breaking restarted!");
       draw(); updateUI();
     };
     document.getElementById("speedRange").oninput = (e) => { speed = Number(e.target.value); document.getElementById("speedLabel").textContent = `${speed}x`; startLoop(); };
     document.getElementById("btnInvert").onclick = () => {
       world.season = world.season === "A" ? "B" : "A";
-      addLog(`🌍 上帝反转季节法则 → 季节 ${world.season}（Orb 与 Aura 极性同时反转！）`, "text-rose-500 font-bold");
+      addLog(`🌍 上帝反转季节法则 → 季节 ${world.season}（Orb 与 Aura 极性同时反转！）`, `🌍 Observer inverted season → Season ${world.season} (Orb & Aura polarities flipped!)`, "text-rose-500 font-bold");
       draw(); updateUI();
     };
     document.getElementById("btnMute").onclick = (e) => {
       const nv = !agents[0].enableComms;
       agents[0].enableComms = agents[1].enableComms = nv;
-      e.target.textContent = nv ? "🔊 双向通信: 开" : "🔇 双向通信: 关 (禁言)";
-      document.getElementById("commsBadge").textContent = nv ? "语音通道: 开启" : "语音通道: 禁言消融";
-      addLog(nv ? "🔊 恢复双机语音通信" : "🔇 切断语音通道：观察盲荚准确率跌回 50%！", "text-cyan-500 font-bold");
+      e.target.textContent = nv ? I18N[lang].muteOn : I18N[lang].muteOff;
+      document.getElementById("commsBadge").textContent = nv ? I18N[lang].commsOn : I18N[lang].commsOff;
+      addLog(
+        nv ? "🔊 恢复双机语音通信" : "🔇 切断语音通道：观察盲荚准确率跌回 50%！",
+        nv ? "🔊 Dual vocal communication RESTORED" : "🔇 Vocal channel MUTED: watch pod accuracy collapse toward 50%!",
+        "text-cyan-500 font-bold"
+      );
     };
     document.getElementById("btnGate").onclick = (e) => {
       const nv = !agents[0].enableGate;
       agents[0].enableGate = agents[1].enableGate = nv;
-      e.target.textContent = nv ? "🛡️ 回路隔离: 开" : "⚠️ 回路隔离: 关 (消融)";
-      addLog(nv ? "🛡️ 开启独立神经回路隔离" : "⚠️ 关闭回路隔离：法则反转将发生灾难性遗忘！", "text-violet-500 font-bold");
+      e.target.textContent = nv ? I18N[lang].gateOn : I18N[lang].gateOff;
+      addLog(
+        nv ? "🛡️ 开启独立神经回路隔离" : "⚠️ 关闭回路隔离：法则反转将发生灾难性遗忘！",
+        nv ? "🛡️ Isolated circuit gating ENABLED" : "⚠️ Circuit gating DISABLED: law inversion triggers catastrophic forgetting!",
+        "text-violet-500 font-bold"
+      );
     };
 
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
     window.addEventListener("themechange", draw);
-    addLog("🌱 双生命体诞生：双方对 0/1 符号毫无预设含义。");
-    draw(); updateUI(); startLoop();
+    addLog("🌱 双生命体诞生：双方对 0/1 符号毫无预设含义。", "🌱 Dual organisms born with zero predefined meanings for 0 / 1.");
+    applyLang(lang);
+    draw(); startLoop();
   </script>
 </body>
 </html>

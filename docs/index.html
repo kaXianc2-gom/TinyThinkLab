@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>TinyThinkLab — 交互沙盒与技术报告导航</title>
+  <title>TinyThinkLab — Interactive Sandboxes &amp; Technical Report</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -73,14 +73,36 @@
       padding: 1.75rem 2rem;
       margin-bottom: 1.5rem;
     }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
     .eyebrow {
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 0.4rem;
     }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .lang-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
     h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.25; }
     .subtitle { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.98rem; }
     .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -164,59 +186,161 @@
 <body>
   <main class="container">
     <header>
-      <div class="eyebrow">TinyThinkLab · Interactive Demos &amp; Technical Report</div>
-      <h1>白盒机制可解释性、回路隔离持续学习与主动推理实验</h1>
-      <p class="subtitle">
-        无需本地显卡即可复现的微型白盒神经网络实验仓库（36/36 pytest 通过，MIT 开源）。在下方可直接打开三个 HTML5 交互沙盒，或在线阅读完整学术版技术报告。
+      <div class="header-top">
+        <div class="eyebrow">TinyThinkLab · Interactive Demos &amp; Technical Report</div>
+        <button id="btnLang" type="button" class="lang-btn" aria-label="Switch language">🌐 中文</button>
+      </div>
+      <h1 data-i18n="title">White-Box Mechanistic Interpretability, Circuit-Isolated Continual Learning &amp; Active Inference</h1>
+      <p class="subtitle" data-i18n="subtitle">
+        A zero-GPU, CPU-reproducible lab of tiny white-box neural networks (36/36 pytest passing in CI, MIT licensed). Launch any of the three live HTML5 sandboxes below or read the formal technical report.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="./TinyThinkLab_Technical_Report.pdf" target="_blank" rel="noopener">📄 阅读技术报告 (PDF)</a>
-        <a class="btn" href="https://github.com/kaXianc2-gom/TinyThinkLab" target="_blank" rel="noopener">💻 GitHub 源码仓库</a>
-        <a class="btn" href="https://github.com/kaXianc2-gom/TinyThinkLab/tree/main/docs/demos" target="_blank" rel="noopener">🗂️ 沙盒源码目录</a>
+        <a class="btn btn-primary" href="./TinyThinkLab_Technical_Report.pdf" target="_blank" rel="noopener" data-i18n="btnReport">📄 Read Technical Report (PDF)</a>
+        <a id="linkRepo" class="btn" href="https://github.com/kaXianc2-gom/TinyThinkLab" target="_blank" rel="noopener" data-i18n="btnRepo">💻 GitHub Repository</a>
+        <a class="btn" href="https://github.com/kaXianc2-gom/TinyThinkLab/tree/main/docs/demos" target="_blank" rel="noopener" data-i18n="btnDemoSrc">🗂️ Sandbox Source Files</a>
       </div>
     </header>
 
-    <h2>在线 HTML5 交互沙盒</h2>
-    <section class="grid" aria-label="交互沙盒列表">
+    <h2 data-i18n="sectionDemos">Live HTML5 Interactive Sandboxes</h2>
+    <section class="grid" aria-label="Interactive Sandboxes">
       <article class="card">
         <div>
           <span class="tag">v5.0 · Homeostatic Active Inference</span>
-          <h3>零 LLM 稳态因果生命体</h3>
-          <p>在 9×9 连续扣血、规律会突然反转的世界中，实时观察预期自由能驱动的好奇探索、饥饿避险以及白盒电路门控的零遗忘季节切换。</p>
-          <div class="meta">PyTorch 基准：2,892 params · 0.4 ± 0.8 死亡 (vs 31.0 / 78.2)</div>
+          <h3 data-i18n="v5Title">Zero-LLM Homeostatic Causal Creature</h3>
+          <p data-i18n="v5Desc">Watch Expected Free Energy drive epistemic curiosity, starvation risk aversion, and zero-forgetting orthogonal circuit switching in a 9×9 continuously draining world whose laws invert without notice.</p>
+          <div class="meta" data-i18n="v5Meta">PyTorch 5-seed: 2,892 params · 0.4 ± 0.8 deaths (vs. 31.0 / 78.2)</div>
         </div>
-        <a class="btn btn-primary" href="./demos/v5_0_homeostatic_creature.html">启动 v5.0 沙盒 →</a>
+        <a id="linkV5" class="btn btn-primary" href="./demos/v5_0_homeostatic_creature.html" data-i18n="v5Btn">Launch v5.0 Sandbox →</a>
       </article>
 
       <article class="card">
         <div>
           <span class="tag">v5.5 · Delayed Gratification &amp; Grounding</span>
-          <h3>延迟满足两步思考链与内生信号</h3>
-          <p>体验先承受 -6 代谢代价采集催化水晶、再开启 +52 宝库的两步前瞻推演，以及对无预设词典外部信号（SIG_PING / SIG_WARN）的在线物理接地。</p>
-          <div class="meta">PyTorch 基准：3,672 params · 405.2 开锁 (95.8%) · 回归 0 死亡</div>
+          <h3 data-i18n="v55Title">2-Step Delayed-Gratification Thought Chain</h3>
+          <p data-i18n="v55Desc">Explore 2-step mental rollout paying a short-term -6 crystal cost to unlock a +52 vault, alongside online physical grounding of zero-dictionary external symbols (SIG_PING / SIG_WARN).</p>
+          <div class="meta" data-i18n="v55Meta">PyTorch 5-seed: 3,672 params · 405.2 unlocks (95.8%) · 0 return deaths</div>
         </div>
-        <a class="btn btn-primary" href="./demos/v5_5_thought_chain.html">启动 v5.5 沙盒 →</a>
+        <a id="linkV55" class="btn btn-primary" href="./demos/v5_5_thought_chain.html" data-i18n="v55Btn">Launch v5.5 Sandbox →</a>
       </article>
 
       <article class="card">
         <div>
           <span class="tag">v6.0 · Emergent Communication</span>
-          <h3>双生命体感知不对称与涌现语言</h3>
-          <p>两个 1,680 参数生命体只能看穿对方高能盲荚的隐藏极性，在零词典条件下自发演化双语通信协议；支持手动禁言、反转世界与关闭门控干预。</p>
-          <div class="meta">PyTorch 基准：1,680 params/agent · 盲荚准确率 88.2% (vs 43.7%)</div>
+          <h3 data-i18n="v6Title">Dual-Organism Emergent Language</h3>
+          <p data-i18n="v6Desc">Two 1,680-param agents can see only the hidden polarity of each other's high-energy blind pods, evolving bilingual signaling protocols from scratch. Test muting, law inversion, and gate ablation live.</p>
+          <div class="meta" data-i18n="v6Meta">PyTorch 5-seed: 1,680 params/agent · 88.2% pod precision (vs. 43.7%)</div>
         </div>
-        <a class="btn btn-primary" href="./demos/v6_0_social_language.html">启动 v6.0 沙盒 →</a>
+        <a id="linkV6" class="btn btn-primary" href="./demos/v6_0_social_language.html" data-i18n="v6Btn">Launch v6.0 Sandbox →</a>
       </article>
     </section>
 
-    <aside class="note">
-      <strong>方法学说明：</strong>
-      上述三个 HTML5 沙盒在浏览器前端运行轻量级 JavaScript 近似引擎，用于直观演示反转世界法则、关闭回路门控或禁言通道等因果干预。README 与技术报告中的所有定量基准表格与精确 Fisher–Pitman 置换检验 <em>p</em> 值均严格来自仓库 <code>src/v5/</code> 与 <code>src/v6/</code> 中的 PyTorch 神经网络实现及 <code>experiments/</code> 原始日志。
+    <aside class="note" data-i18n-html="note">
+      <strong>Methodological Note:</strong>
+      The three HTML5 sandboxes above run lightweight client-side JavaScript approximations to let you interactively test causal interventions (inverting world laws, disabling circuit gates, or muting channels) with zero backend. All quantitative benchmarks and exact Fisher–Pitman permutation <em>p</em>-values reported in the README and Technical Report come strictly from the PyTorch neural network implementations in <code>src/v5/</code> and <code>src/v6/</code> and their raw logs in <code>experiments/</code>.
     </aside>
 
     <footer>
       TinyThinkLab · MIT License · <a href="https://github.com/kaXianc2-gom/TinyThinkLab">github.com/kaXianc2-gom/TinyThinkLab</a>
     </footer>
   </main>
+
+  <script>
+    (() => {
+      const I18N = {
+        en: {
+          pageTitle: "TinyThinkLab — Interactive Sandboxes & Technical Report",
+          langBtn: "🌐 中文",
+          title: "White-Box Mechanistic Interpretability, Circuit-Isolated Continual Learning & Active Inference",
+          subtitle: "A zero-GPU, CPU-reproducible lab of tiny white-box neural networks (36/36 pytest passing in CI, MIT licensed). Launch any of the three live HTML5 sandboxes below or read the formal technical report.",
+          btnReport: "📄 Read Technical Report (PDF)",
+          btnRepo: "💻 GitHub Repository",
+          btnDemoSrc: "🗂️ Sandbox Source Files",
+          sectionDemos: "Live HTML5 Interactive Sandboxes",
+          v5Title: "Zero-LLM Homeostatic Causal Creature",
+          v5Desc: "Watch Expected Free Energy drive epistemic curiosity, starvation risk aversion, and zero-forgetting orthogonal circuit switching in a 9×9 continuously draining world whose laws invert without notice.",
+          v5Meta: "PyTorch 5-seed: 2,892 params · 0.4 ± 0.8 deaths (vs. 31.0 / 78.2)",
+          v5Btn: "Launch v5.0 Sandbox →",
+          v55Title: "2-Step Delayed-Gratification Thought Chain",
+          v55Desc: "Explore 2-step mental rollout paying a short-term -6 crystal cost to unlock a +52 vault, alongside online physical grounding of zero-dictionary external symbols (SIG_PING / SIG_WARN).",
+          v55Meta: "PyTorch 5-seed: 3,672 params · 405.2 unlocks (95.8%) · 0 return deaths",
+          v55Btn: "Launch v5.5 Sandbox →",
+          v6Title: "Dual-Organism Emergent Language",
+          v6Desc: "Two 1,680-param agents can see only the hidden polarity of each other's high-energy blind pods, evolving bilingual signaling protocols from scratch. Test muting, law inversion, and gate ablation live.",
+          v6Meta: "PyTorch 5-seed: 1,680 params/agent · 88.2% pod precision (vs. 43.7%)",
+          v6Btn: "Launch v6.0 Sandbox →",
+          note: "<strong>Methodological Note:</strong> The three HTML5 sandboxes above run lightweight client-side JavaScript approximations to let you interactively test causal interventions (inverting world laws, disabling circuit gates, or muting channels) with zero backend. All quantitative benchmarks and exact Fisher–Pitman permutation <em>p</em>-values reported in the README and Technical Report come strictly from the PyTorch neural network implementations in <code>src/v5/</code> and <code>src/v6/</code> and their raw logs in <code>experiments/</code>.",
+          repoUrl: "https://github.com/kaXianc2-gom/TinyThinkLab"
+        },
+        zh: {
+          pageTitle: "TinyThinkLab — 交互沙盒与技术报告导航",
+          langBtn: "🌐 English",
+          title: "白盒机制可解释性、回路隔离持续学习与主动推理实验",
+          subtitle: "无需本地显卡即可复现的微型白盒神经网络实验仓库（GitHub CI 36/36 pytest 全绿，MIT 开源）。在下方可直接打开三个双语 HTML5 交互沙盒，或在线阅读完整学术版技术报告。",
+          btnReport: "📄 阅读技术报告 (PDF)",
+          btnRepo: "💻 GitHub 源码仓库（中文文档）",
+          btnDemoSrc: "🗂️ 沙盒源码目录",
+          sectionDemos: "在线 HTML5 交互沙盒",
+          v5Title: "零 LLM 稳态因果生命体",
+          v5Desc: "在 9×9 连续扣血、规律会突然反转的世界中，实时观察预期自由能驱动的好奇探索、饥饿避险以及白盒电路门控的零遗忘季节切换。",
+          v5Meta: "PyTorch 5-Seed 基准：2,892 params · 0.4 ± 0.8 死亡 (vs 31.0 / 78.2)",
+          v5Btn: "启动 v5.0 沙盒 →",
+          v55Title: "延迟满足两步思考链与内生信号",
+          v55Desc: "体验先承受 -6 代谢代价采集催化水晶、再开启 +52 宝库的两步前瞻推演，以及对无预设词典外部信号（SIG_PING / SIG_WARN）的在线物理接地。",
+          v55Meta: "PyTorch 5-Seed 基准：3,672 params · 405.2 开锁 (95.8%) · 回归 0 死亡",
+          v55Btn: "启动 v5.5 沙盒 →",
+          v6Title: "双生命体感知不对称与涌现语言",
+          v6Desc: "两个 1,680 参数生命体只能看穿对方高能盲荚的隐藏极性，在零词典条件下自发演化双语通信协议；支持手动禁言、反转世界与关闭门控干预。",
+          v6Meta: "PyTorch 5-Seed 基准：1,680 params/agent · 盲荚准确率 88.2% (vs 43.7%)",
+          v6Btn: "启动 v6.0 沙盒 →",
+          note: "<strong>方法学说明：</strong>上述三个 HTML5 沙盒在浏览器前端运行轻量级 JavaScript 近似引擎，用于直观演示反转世界法则、关闭回路门控或禁言通道等因果干预。README 与技术报告中的所有定量基准表格与精确 Fisher–Pitman 置换检验 <em>p</em> 值均严格来自仓库 <code>src/v5/</code> 与 <code>src/v6/</code> 中的 PyTorch 神经网络实现及 <code>experiments/</code> 原始日志。",
+          repoUrl: "https://github.com/kaXianc2-gom/TinyThinkLab/blob/main/README_zh-CN.md"
+        }
+      };
+
+      function detectLang() {
+        const qp = new URLSearchParams(window.location.search).get("lang");
+        if (qp === "en" || qp === "zh") return qp;
+        try {
+          const saved = localStorage.getItem("tinythinklab_lang");
+          if (saved === "en" || saved === "zh") return saved;
+        } catch (_) {}
+        return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+      }
+
+      let lang = detectLang();
+
+      function applyLang(nextLang) {
+        lang = nextLang;
+        const t = I18N[lang];
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.title = t.pageTitle;
+        document.getElementById("btnLang").textContent = t.langBtn;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (t[key]) el.innerHTML = t[key];
+        });
+        document.getElementById("linkRepo").href = t.repoUrl;
+        document.getElementById("linkV5").href = `./demos/v5_0_homeostatic_creature.html?lang=${lang}`;
+        document.getElementById("linkV55").href = `./demos/v5_5_thought_chain.html?lang=${lang}`;
+        document.getElementById("linkV6").href = `./demos/v6_0_social_language.html?lang=${lang}`;
+        try {
+          localStorage.setItem("tinythinklab_lang", lang);
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", lang);
+          history.replaceState(null, "", url.toString());
+        } catch (_) {}
+      }
+
+      document.getElementById("btnLang").addEventListener("click", () => {
+        applyLang(lang === "zh" ? "en" : "zh");
+      });
+
+      applyLang(lang);
+    })();
+  </script>
 </body>
 </html>

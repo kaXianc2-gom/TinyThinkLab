@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>TinyThinkLab v5.5 — 多步因果思考链与内生信号实时沙盒</title>
+  <title>TinyThinkLab v5.5 — 2-Step Thought Chain &amp; Grounded Signaling Sandbox</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -81,20 +81,22 @@
       <div>
         <div class="flex items-center gap-2 flex-wrap">
           <span class="pill bg-violet-500/15 text-violet-600 dark:text-violet-300">TinyThinkLab v5.5</span>
-          <span class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">零 LLM · 零 SFT · 3,672 参数</span>
-          <span class="pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">延迟满足 + 双向信号接地</span>
+          <span class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300" data-i18n="pillParams">零 LLM · 零 SFT · 3,672 参数</span>
+          <span class="pill bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" data-i18n="pillFeature">延迟满足 + 双向信号接地</span>
         </div>
-        <h1 class="text-lg md:text-xl font-bold mt-1.5">多步因果思考链与内生信号实时沙盒</h1>
-        <p class="text-xs md:text-sm" style="color: var(--text-secondary);">
+        <h1 class="text-lg md:text-xl font-bold mt-1.5" data-i18n="heading">多步因果思考链与内生信号实时沙盒</h1>
+        <p class="text-xs md:text-sm" style="color: var(--text-secondary);" data-i18n-html="subtitle">
           采集水晶需先忍受 <strong class="text-amber-500">-6</strong> 短期充能代价，再开对应宝库赚取 <strong class="text-emerald-500">+52</strong>；外观一致的盲盒完全依赖你广播的外部信号。
         </p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <a id="linkHome" href="../index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90" data-i18n="navHome">← 返回导航</a>
+        <button id="btnLang" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90 cursor-pointer">🌐 English</button>
         <button id="btnPlayPause" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white hover:opacity-90">⏸ 暂停</button>
-        <button id="btnStep" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">⏭ 单步</button>
-        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">↺ 重生</button>
+        <button id="btnStep" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90" data-i18n="btnStep">⏭ 单步</button>
+        <button id="btnReset" class="px-3 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90" data-i18n="btnReset">↺ 重生</button>
         <div class="flex items-center gap-1.5 subtle-box px-2.5 py-1 text-xs">
-          <span style="color: var(--text-muted);">速度</span>
+          <span style="color: var(--text-muted);" data-i18n="speedLabelTitle">速度</span>
           <input id="speedRange" type="range" min="1" max="10" value="4" class="w-16 accent-cyan-500" />
           <span id="speedLabel" class="font-mono font-semibold w-6">4x</span>
         </div>
@@ -121,36 +123,36 @@
 
           <!-- Legend -->
           <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]" style="color: var(--text-secondary);">
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-sm bg-cyan-400 rotate-45"></span><span>青水晶 (-6 → 态A)</span></div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-sm bg-amber-400 rotate-45"></span><span>琥珀晶 (-6 → 态B)</span></div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-emerald-500"></span><span>绿宝库 (+52 / -24)</span></div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-rose-500"></span><span>红宝库 (+52 / -24)</span></div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-full bg-red-600"></span><span>红荆棘 (恒定 -24)</span></div>
-            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-violet-500"></span><span>信号盲盒 (? +44/-24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-sm bg-cyan-400 rotate-45"></span><span data-i18n="leg0">青水晶 (-6 → 态A)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-sm bg-amber-400 rotate-45"></span><span data-i18n="leg1">琥珀晶 (-6 → 态B)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-emerald-500"></span><span data-i18n="leg2">绿宝库 (+52 / -24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-rose-500"></span><span data-i18n="leg3">红宝库 (+52 / -24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded-full bg-red-600"></span><span data-i18n="leg4">红荆棘 (恒定 -24)</span></div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 inline-block rounded bg-violet-500"></span><span data-i18n="leg5">信号盲盒 (? +44/-24)</span></div>
           </div>
           <div class="mt-2 text-[11px] flex flex-wrap gap-3" style="color: var(--text-muted);">
-            <span>┅┅ <strong class="text-cyan-500">青色虚线</strong>：心智第1步（忍痛 -6 充能）</span>
-            <span>══ <strong class="text-emerald-500">绿色弧线</strong>：心智第2步（想象开库 +52）</span>
+            <span data-i18n-html="legLine1">┅┅ <strong class="text-cyan-500">青色虚线</strong>：心智第1步（忍痛 -6 充能）</span>
+            <span data-i18n-html="legLine2">══ <strong class="text-emerald-500">绿色弧线</strong>：心智第2步（想象开库 +52）</span>
           </div>
         </div>
 
         <!-- God Mode & Live Ablation Panel -->
         <div class="card p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">上帝干预 & 双向信号控制台</h2>
-            <span class="text-[11px]" style="color: var(--text-muted);">实时修改世界法则或直接给它发信号</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 class="text-sm font-bold" data-i18n="godTitle">上帝干预 &amp; 双向信号控制台</h2>
+            <span class="text-[11px]" style="color: var(--text-muted);" data-i18n="godSub">实时修改世界法则或直接给它发信号</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button id="btnInvertSeason" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:opacity-90">⚡ 反转锁钥法则</button>
-            <button id="btnSendPing" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:opacity-90">📡 发 SIG_PING 盲盒</button>
-            <button id="btnSendWarn" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:opacity-90">⚠️ 发 SIG_WARN 盲盒</button>
-            <button id="btnRescue" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:opacity-90">🚑 响应求救 (+补给)</button>
+            <button id="btnInvertSeason" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:opacity-90" data-i18n="btnInvert">⚡ 反转锁钥法则</button>
+            <button id="btnSendPing" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 text-white hover:opacity-90" data-i18n="btnPing">📡 发 SIG_PING 盲盒</button>
+            <button id="btnSendWarn" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:opacity-90" data-i18n="btnWarn">⚠️ 发 SIG_WARN 盲盒</button>
+            <button id="btnRescue" class="px-2.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:opacity-90" data-i18n="btnRescue">🚑 响应求救 (+补给)</button>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button id="btnDrain" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">🩸 降至饥饿 (E=25)</button>
-            <button id="btnFill" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90">🔋 补满能量 (E=95)</button>
+            <button id="btnDrain" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90" data-i18n="btnDrain">🩸 降至饥饿 (E=25)</button>
+            <button id="btnFill" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold subtle-box hover:opacity-90" data-i18n="btnFill">🔋 补满能量 (E=95)</button>
             <button id="btnToggleChain" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">🧠 2步推演: 开</button>
             <button id="btnToggleGate" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30">🛡️ 回路隔离: 开</button>
           </div>
@@ -162,13 +164,13 @@
         <!-- Vital Signs & Outgoing Grounded Signal -->
         <div class="card p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">内在稳态与外发接地信号</h2>
+            <h2 class="text-sm font-bold" data-i18n="vitalsTitle">内在稳态与外发接地信号</h2>
             <span id="outSignalBadge" class="pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono">INIT</span>
           </div>
 
           <div>
             <div class="flex justify-between text-xs mb-1">
-              <span style="color: var(--text-secondary);">代谢能量 (每帧 -1.25)</span>
+              <span style="color: var(--text-secondary);" data-i18n="energyLabel">代谢能量 (每帧 -1.25)</span>
               <span class="font-mono font-bold"><span id="energyVal">80.0</span> / 100</span>
             </div>
             <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle);">
@@ -178,19 +180,19 @@
 
           <div class="grid grid-cols-4 gap-2 text-center">
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">身体态</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statState">身体态</div>
               <div id="stateVal" class="text-xs font-bold font-mono mt-0.5">EMPTY</div>
             </div>
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">成功开锁</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statUnlock">成功开锁</div>
               <div id="unlockVal" class="text-sm font-bold font-mono text-emerald-500 mt-0.5">0</div>
             </div>
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">触电/失误</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statShock">触电/失误</div>
               <div id="shockVal" class="text-sm font-bold font-mono text-rose-500 mt-0.5">0</div>
             </div>
             <div class="subtle-box p-2">
-              <div class="text-[10px]" style="color: var(--text-muted);">总死亡</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="statDeath">总死亡</div>
               <div id="deathVal" class="text-sm font-bold font-mono mt-0.5">0</div>
             </div>
           </div>
@@ -198,102 +200,102 @@
           <!-- Live Internal Thought Chain Box -->
           <div class="subtle-box p-3 space-y-1">
             <div class="flex justify-between items-center text-[11px]">
-              <span class="font-semibold text-cyan-600 dark:text-cyan-400">当前脑内思考链（来自实时世界模型）</span>
+              <span class="font-semibold text-cyan-600 dark:text-cyan-400" data-i18n="thoughtTitle">当前脑内思考链（来自实时世界模型）</span>
               <span class="font-mono" style="color: var(--text-muted);">Surprise: <strong id="surpriseVal">0.0</strong></span>
             </div>
-            <div id="thoughtText" class="text-xs font-mono leading-relaxed break-words" style="color: var(--text-primary);">等待初始化...</div>
+            <div id="thoughtText" class="text-xs font-mono leading-relaxed break-words" style="color: var(--text-primary);">...</div>
           </div>
         </div>
 
         <!-- Grounded Signal Comprehension Meter -->
         <div class="card p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold">零词典外部信号接地监测（盲盒认知）</h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold" data-i18n="sigTitle">零词典外部信号接地监测（盲盒认知）</h2>
             <span id="groundedTag" class="pill bg-slate-500/15 text-slate-500">学习中...</span>
           </div>
-          <p class="text-[11px]" style="color: var(--text-muted);">
+          <p class="text-[11px]" style="color: var(--text-muted);" data-i18n-html="sigDesc">
             生命体初始对 <code>SIG_PING</code> / <code>SIG_WARN</code> 一无所知。下方显示它大脑当前对“同一外观盲盒”在两种信号下的实时代谢预测：
           </p>
           <div class="grid grid-cols-2 gap-2.5">
             <div class="subtle-box p-2.5">
-              <div class="text-[11px] font-mono" style="color: var(--text-muted);">盲盒 + SIG_PING</div>
+              <div class="text-[11px] font-mono" style="color: var(--text-muted);" data-i18n="boxPing">盲盒 + SIG_PING</div>
               <div id="predPingVal" class="text-base font-bold font-mono mt-0.5 text-emerald-500">0.0</div>
-              <div class="text-[10px]" style="color: var(--text-muted);">真实物理: +44.0</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="truePing">真实物理: +44.0</div>
             </div>
             <div class="subtle-box p-2.5">
-              <div class="text-[11px] font-mono" style="color: var(--text-muted);">盲盒 + SIG_WARN</div>
+              <div class="text-[11px] font-mono" style="color: var(--text-muted);" data-i18n="boxWarn">盲盒 + SIG_WARN</div>
               <div id="predWarnVal" class="text-base font-bold font-mono mt-0.5 text-rose-500">0.0</div>
-              <div class="text-[10px]" style="color: var(--text-muted);">真实物理: -24.0</div>
+              <div class="text-[10px]" style="color: var(--text-muted);" data-i18n="trueWarn">真实物理: -24.0</div>
             </div>
           </div>
           <div class="text-[11px] flex justify-between" style="color: var(--text-secondary);">
-            <span>盲盒实战开对 / 踩雷：<strong id="mysteryRecord" class="font-mono">0 / 0</strong></span>
-            <span>已分裂独立回路：<strong id="regimeCountVal" class="font-mono">1</strong></span>
+            <span><span data-i18n="mysteryLabel">盲盒实战开对 / 踩雷：</span><strong id="mysteryRecord" class="font-mono">0 / 0</strong></span>
+            <span><span data-i18n="regimeCountLabel">已分裂独立回路：</span><strong id="regimeCountVal" class="font-mono">1</strong></span>
           </div>
         </div>
 
         <!-- Event Log -->
         <div class="card p-3.5">
-          <h2 class="text-xs font-bold mb-2">实时因果事件流</h2>
+          <h2 class="text-xs font-bold mb-2" data-i18n="logTitle">实时因果事件流</h2>
           <div id="eventLog" class="space-y-1 max-h-28 overflow-y-auto text-[11px] font-mono" style="color: var(--text-secondary);"></div>
         </div>
       </div>
     </div>
 
-    <!-- Verified PyTorch 3-Seed 4-Way Ablation Benchmark Table -->
+    <!-- Verified PyTorch 4-Way Ablation Benchmark Table -->
     <div class="card p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-sm font-bold">PyTorch 实测：3-Seed × 3,600 帧四路严格消融基准（v5.5 延迟满足版）</h2>
-          <p class="text-xs" style="color: var(--text-muted);">
+          <h2 class="text-sm font-bold" data-i18n="benchTitle">PyTorch 实测：3-Seed × 3,600 帧四路严格消融基准（v5.5 延迟满足版）</h2>
+          <p class="text-xs" style="color: var(--text-muted);" data-i18n-html="benchSub">
             数据来源 <code>experiments/v5_5_chain_benchmark.json</code> · 全部模型零 LLM / 零 SFT · 砍掉“2步推演”或“回路隔离”任一项，季节 A 回归前 150 帧解锁数立刻从 17.3 归零为 0.0！
           </p>
         </div>
-        <span class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">信号接地探针 3/3 种子 100% (Δ=68.15/68.0)</span>
+        <span class="pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300" data-i18n="benchPill">信号接地探针 3/3 种子 100% (Δ=68.15/68.0)</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left border-collapse">
           <thead>
             <tr class="border-b" style="border-color: var(--border-color); color: var(--text-muted);">
-              <th class="py-2 pr-3">实验组（3,672 参数 / 零底座）</th>
-              <th class="py-2 px-2 text-right">3,600 帧总死亡</th>
-              <th class="py-2 px-2 text-right">总开锁次数</th>
-              <th class="py-2 px-2 text-right">宝库准确率</th>
-              <th class="py-2 px-2 text-right">回归前 150 帧（解锁/电击）</th>
-              <th class="py-2 pl-2 text-right">盲盒信号实战准确率</th>
+              <th class="py-2 pr-3" data-i18n="thCond">实验组（3,672 参数 / 零底座）</th>
+              <th class="py-2 px-2 text-right" data-i18n="thDeaths">3,600 帧总死亡</th>
+              <th class="py-2 px-2 text-right" data-i18n="thUnlocks">总开锁次数</th>
+              <th class="py-2 px-2 text-right" data-i18n="thPrec">宝库准确率</th>
+              <th class="py-2 px-2 text-right" data-i18n="thRet">回归前 150 帧（解锁/电击）</th>
+              <th class="py-2 pl-2 text-right" data-i18n="thSigAcc">盲盒信号实战准确率</th>
             </tr>
           </thead>
           <tbody class="font-mono">
             <tr class="border-b bg-emerald-500/5" style="border-color: var(--border-color);">
-              <td class="py-2 pr-3 font-sans font-bold text-emerald-600 dark:text-emerald-400">Ours: 2步思考链 + 回路隔离</td>
+              <td class="py-2 pr-3 font-sans font-bold text-emerald-600 dark:text-emerald-400" data-i18n="rowOurs">Ours: 2步思考链 + 回路隔离</td>
               <td class="py-2 px-2 text-right font-bold">7.67 ± 3.77</td>
               <td class="py-2 px-2 text-right font-bold">397.3</td>
               <td class="py-2 px-2 text-right font-bold text-emerald-500">95.0%</td>
-              <td class="py-2 px-2 text-right font-bold text-emerald-500">17.3 解锁 / 1.3 电击</td>
-              <td class="py-2 pl-2 text-right">85.3% (探针100%)</td>
+              <td class="py-2 px-2 text-right font-bold text-emerald-500" data-i18n="rowOursRet">17.3 解锁 / 1.3 电击</td>
+              <td class="py-2 pl-2 text-right" data-i18n="rowOursSig">85.3% (探针100%)</td>
             </tr>
             <tr class="border-b" style="border-color: var(--border-color);">
-              <td class="py-2 pr-3 font-sans">消融 A：仅回路隔离（无 2步推演）</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowAblA">消融 A：仅回路隔离（无 2步推演）</td>
               <td class="py-2 px-2 text-right text-amber-500">28.33 ± 2.49 (3.7×)</td>
-              <td class="py-2 px-2 text-right text-rose-500">55.7 (暴跌7×)</td>
+              <td class="py-2 px-2 text-right text-rose-500" data-i18n="rowAblAUnl">55.7 (暴跌7×)</td>
               <td class="py-2 px-2 text-right">66.3%</td>
-              <td class="py-2 px-2 text-right text-rose-500">0.0 解锁 / 0.0 电击</td>
+              <td class="py-2 px-2 text-right text-rose-500" data-i18n="rowAblARet">0.0 解锁 / 0.0 电击</td>
               <td class="py-2 pl-2 text-right">88.6%</td>
             </tr>
             <tr class="border-b" style="border-color: var(--border-color);">
-              <td class="py-2 pr-3 font-sans">消融 B：仅 2步推演（无回路隔离）</td>
+              <td class="py-2 pr-3 font-sans" data-i18n="rowAblB">消融 B：仅 2步推演（无回路隔离）</td>
               <td class="py-2 px-2 text-right text-amber-500">24.33 ± 4.19 (3.2×)</td>
               <td class="py-2 px-2 text-right">210.7</td>
               <td class="py-2 px-2 text-right">87.6%</td>
-              <td class="py-2 px-2 text-right text-rose-500">0.0 解锁 / 3.0 电击</td>
+              <td class="py-2 px-2 text-right text-rose-500" data-i18n="rowAblBRet">0.0 解锁 / 3.0 电击</td>
               <td class="py-2 pl-2 text-right">93.6%</td>
             </tr>
             <tr>
-              <td class="py-2 pr-3 font-sans" style="color: var(--text-muted);">随机游走基线 (0 参数)</td>
+              <td class="py-2 pr-3 font-sans" style="color: var(--text-muted);" data-i18n="rowRand">随机游走基线 (0 参数)</td>
               <td class="py-2 px-2 text-right" style="color: var(--text-muted);">104.00 ± 4.90</td>
               <td class="py-2 px-2 text-right" style="color: var(--text-muted);">15.0</td>
               <td class="py-2 px-2 text-right" style="color: var(--text-muted);">16.5%</td>
-              <td class="py-2 px-2 text-right" style="color: var(--text-muted);">0.3 解锁 / 2.7 电击</td>
+              <td class="py-2 px-2 text-right" style="color: var(--text-muted);" data-i18n="rowRandRet">0.3 解锁 / 2.7 电击</td>
               <td class="py-2 pl-2 text-right" style="color: var(--text-muted);">55.4%</td>
             </tr>
           </tbody>
@@ -303,11 +305,112 @@
   </div>
 
   <script>
+    const I18N = {
+      zh: {
+        pageTitle: "TinyThinkLab v5.5 — 多步因果思考链与内生信号实时沙盒",
+        langBtn: "🌐 English",
+        navHome: "← 返回导航",
+        pillParams: "零 LLM · 零 SFT · 3,672 参数",
+        pillFeature: "延迟满足 + 双向信号接地",
+        heading: "多步因果思考链与内生信号实时沙盒",
+        subtitle: '采集水晶需先忍受 <strong class="text-amber-500">-6</strong> 短期充能代价，再开对应宝库赚取 <strong class="text-emerald-500">+52</strong>；外观一致的盲盒完全依赖你广播的外部信号。',
+        btnPause: "⏸ 暂停", btnResume: "▶ 继续", btnStep: "⏭ 单步", btnReset: "↺ 重生", speedLabelTitle: "速度",
+        seasonA: "季节 A：青晶→绿库 · 琥晶→红库",
+        seasonB: "季节 B（反转）：琥晶→绿库 · 青晶→红库",
+        regimePrefix: "活跃回路: Regime ",
+        beaconPrefix: "广播频道: ",
+        leg0: "青水晶 (-6 → 态A)", leg1: "琥珀晶 (-6 → 态B)", leg2: "绿宝库 (+52 / -24)",
+        leg3: "红宝库 (+52 / -24)", leg4: "红荆棘 (恒定 -24)", leg5: "信号盲盒 (? +44/-24)",
+        legLine1: '┅┅ <strong class="text-cyan-500">青色虚线</strong>：心智第1步（忍痛 -6 充能）',
+        legLine2: '══ <strong class="text-emerald-500">绿色弧线</strong>：心智第2步（想象开库 +52）',
+        godTitle: "上帝干预 & 双向信号控制台",
+        godSub: "实时修改世界法则或直接给它发信号",
+        btnInvert: "⚡ 反转锁钥法则", btnPing: "📡 发 SIG_PING 盲盒", btnWarn: "⚠️ 发 SIG_WARN 盲盒", btnRescue: "🚑 响应求救 (+补给)",
+        btnDrain: "🩸 降至饥饿 (E=25)", btnFill: "🔋 补满能量 (E=95)",
+        chainOn: "🧠 2步推演: 开", chainOff: "🧠 2步推演: 关 (消融)",
+        gateOn: "🛡️ 回路隔离: 开", gateOff: "🛡️ 回路隔离: 关 (消融)",
+        vitalsTitle: "内在稳态与外发接地信号",
+        energyLabel: "代谢能量 (每帧 -1.25)",
+        statState: "身体态", statUnlock: "成功开锁", statShock: "触电/失误", statDeath: "总死亡",
+        thoughtTitle: "当前脑内思考链（来自实时世界模型）",
+        sigTitle: "零词典外部信号接地监测（盲盒认知）",
+        sigDesc: '生命体初始对 <code>SIG_PING</code> / <code>SIG_WARN</code> 一无所知。下方显示它大脑当前对“同一外观盲盒”在两种信号下的实时代谢预测：',
+        boxPing: "盲盒 + SIG_PING", boxWarn: "盲盒 + SIG_WARN",
+        truePing: "真实物理: +44.0", trueWarn: "真实物理: -24.0",
+        mysteryLabel: "盲盒实战开对 / 踩雷：", regimeCountLabel: "已分裂独立回路：",
+        groundedOk: "✓ 已学会听懂你的信号", groundedLearn: "探索理解中...",
+        logTitle: "实时因果事件流",
+        benchTitle: "PyTorch 实测：3-Seed × 3,600 帧四路严格消融基准（v5.5 延迟满足版）",
+        benchSub: '数据来源 <code>experiments/v5_5_chain_benchmark.json</code> · 全部模型零 LLM / 零 SFT · 砍掉“2步推演”或“回路隔离”任一项，季节 A 回归前 150 帧解锁数立刻从 17.3 归零为 0.0！',
+        benchPill: "信号接地探针 3/3 种子 100% (Δ=68.15/68.0)",
+        thCond: "实验组（3,672 参数 / 零底座）", thDeaths: "3,600 帧总死亡", thUnlocks: "总开锁次数", thPrec: "宝库准确率", thRet: "回归前 150 帧（解锁/电击）", thSigAcc: "盲盒信号实战准确率",
+        rowOurs: "Ours: 2步思考链 + 回路隔离", rowOursRet: "17.3 解锁 / 1.3 电击", rowOursSig: "85.3% (探针100%)",
+        rowAblA: "消融 A：仅回路隔离（无 2步推演）", rowAblAUnl: "55.7 (暴跌7×)", rowAblARet: "0.0 解锁 / 0.0 电击",
+        rowAblB: "消融 B：仅 2步推演（无回路隔离）", rowAblBRet: "0.0 解锁 / 3.0 电击",
+        rowRand: "随机游走基线 (0 参数)", rowRandRet: "0.3 解锁 / 2.7 电击",
+        objNames: ["青水晶", "琥珀晶", "绿宝库", "红宝库", "红荆棘", "信号盲盒"]
+      },
+      en: {
+        pageTitle: "TinyThinkLab v5.5 — 2-Step Thought Chain & Grounded Signaling Sandbox",
+        langBtn: "🌐 中文",
+        navHome: "← Portal",
+        pillParams: "Zero LLM · Zero SFT · 3,672 Params",
+        pillFeature: "Delayed Gratification + Grounded Signaling",
+        heading: "2-Step Causal Thought Chain & Grounded Signaling Sandbox",
+        subtitle: 'Harvesting a crystal incurs a <strong class="text-amber-500">-6</strong> upfront charging cost before unlocking a matching vault for <strong class="text-emerald-500">+52</strong>; visually identical Mystery Boxes depend solely on your external broadcast signal.',
+        btnPause: "⏸ Pause", btnResume: "▶ Resume", btnStep: "⏭ Step", btnReset: "↺ Reset", speedLabelTitle: "Speed",
+        seasonA: "Season A: Cyan→Emerald · Amber→Crimson",
+        seasonB: "Season B (Inverted): Amber→Emerald · Cyan→Crimson",
+        regimePrefix: "Active Circuit: Regime ",
+        beaconPrefix: "Broadcast: ",
+        leg0: "Cyan Crystal (-6 → Key A)", leg1: "Amber Crystal (-6 → Key B)", leg2: "Emerald Vault (+52 / -24)",
+        leg3: "Crimson Vault (+52 / -24)", leg4: "Red Thorn (always -24)", leg5: "Mystery Box (? +44/-24)",
+        legLine1: '┅┅ <strong class="text-cyan-500">Cyan Dashed</strong>: Mental Step 1 (pay -6 to charge)',
+        legLine2: '══ <strong class="text-emerald-500">Green Arc</strong>: Mental Step 2 (imagine +52 unlock)',
+        godTitle: "Observer Interventions & Signal Console",
+        godSub: "Flip lock-key physics or broadcast signals live",
+        btnInvert: "⚡ Invert Lock-Key Law", btnPing: "📡 Send SIG_PING Box", btnWarn: "⚠️ Send SIG_WARN Box", btnRescue: "🚑 Respond to SOS (+25)",
+        btnDrain: "🩸 Starve (E=25)", btnFill: "🔋 Refill (E=95)",
+        chainOn: "🧠 2-Step Rollout: ON", chainOff: "🧠 2-Step Rollout: OFF",
+        gateOn: "🛡️ Circuit Gate: ON", gateOff: "🛡️ Circuit Gate: OFF",
+        vitalsTitle: "Homeostasis & Outgoing Grounded Signal",
+        energyLabel: "Metabolic Energy (-1.25/tick)",
+        statState: "Body State", statUnlock: "Unlocks", statShock: "Shocks", statDeath: "Deaths",
+        thoughtTitle: "Live Internal Thought Chain (World Model Rollout)",
+        sigTitle: "Zero-Dictionary External Signal Grounding Meter",
+        sigDesc: 'The organism starts with zero priors on <code>SIG_PING</code> / <code>SIG_WARN</code>. Below are its live metabolic predictions for the visually identical Mystery Box under each signal:',
+        boxPing: "Mystery Box + SIG_PING", boxWarn: "Mystery Box + SIG_WARN",
+        truePing: "True Physics: +44.0", trueWarn: "True Physics: -24.0",
+        mysteryLabel: "Mystery Box Safe / Trap: ", regimeCountLabel: "Isolated Circuits: ",
+        groundedOk: "✓ Grounded your signals", groundedLearn: "Learning signals...",
+        logTitle: "Live Causal Event Stream",
+        benchTitle: "Verified PyTorch Benchmark: 3-Seed × 3,600-Tick 4-Way Ablation (v5.5)",
+        benchSub: 'Source: <code>experiments/v5_5_chain_benchmark.json</code> · Zero LLM / Zero SFT · Removing either 2-step rollout or circuit isolation drops Season A return first-150 unlocks from 17.3 to 0.0!',
+        benchPill: "Signal Grounding Probe: 3/3 seeds 100% (Δ=68.15/68.0)",
+        thCond: "Condition (3,672 Params / Zero LLM)", thDeaths: "3,600-Tick Deaths", thUnlocks: "Total Unlocks", thPrec: "Vault Precision", thRet: "Return First-150 (Unlock/Shock)", thSigAcc: "Mystery-Box Signal Acc.",
+        rowOurs: "Ours: 2-Step Chain + Circuit Isolation", rowOursRet: "17.3 Unlock / 1.3 Shock", rowOursSig: "85.3% (Probe 100%)",
+        rowAblA: "Ablation A: Circuit Gate Only (no 2-step)", rowAblAUnl: "55.7 (7× drop)", rowAblARet: "0.0 Unlock / 0.0 Shock",
+        rowAblB: "Ablation B: 2-Step Only (no circuit gate)", rowAblBRet: "0.0 Unlock / 3.0 Shock",
+        rowRand: "Random Baseline (0 params)", rowRandRet: "0.3 Unlock / 2.7 Shock",
+        objNames: ["Cyan Crystal", "Amber Crystal", "Emerald Vault", "Crimson Vault", "Red Thorn", "Mystery Box"]
+      }
+    };
+
+    function detectLang() {
+      const qp = new URLSearchParams(window.location.search).get("lang");
+      if (qp === "en" || qp === "zh") return qp;
+      try {
+        const saved = localStorage.getItem("tinythinklab_lang");
+        if (saved === "en" || saved === "zh") return saved;
+      } catch (_) {}
+      return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    }
+    let lang = detectLang();
+
     // ====== TinyThinkLab v5.5 Live Simulation Engine (Zero Hardcoded Object/Signal Rules!) ======
     const GRID = 9;
     const OBJ_CRYSTAL_CYAN = 0, OBJ_CRYSTAL_AMBER = 1, OBJ_VAULT_EMERALD = 2,
           OBJ_VAULT_CRIMSON = 3, OBJ_RED_THORN = 4, OBJ_MYSTERY_BOX = 5;
-    const OBJ_NAMES = ["青水晶", "琥珀晶", "绿宝库", "红宝库", "红荆棘", "信号盲盒"];
     const STATE_EMPTY = 0, STATE_KEY_A = 1, STATE_KEY_B = 2;
     const STATE_NAMES = ["EMPTY", "CHARGED_A", "CHARGED_B"];
     const SIG_SILENT = 0, SIG_PING = 1, SIG_WARN = 2;
@@ -316,23 +419,14 @@
     const DIRS = [[0,0],[-1,0],[1,0],[0,-1],[0,1]];
 
     class LiveWorld {
-      constructor() {
-        this.reset();
-      }
+      constructor() { this.reset(); }
       reset() {
-        this.tick = 0;
-        this.season = "A";
-        this.pos = [4, 4];
-        this.energy = 80.0;
-        this.state = STATE_EMPTY;
-        this.deaths = 0;
-        this.unlocks = 0;
-        this.shocks = 0;
-        this.mysterySafe = 0;
-        this.mysteryTrap = 0;
+        this.tick = 0; this.season = "A"; this.pos = [4, 4];
+        this.energy = 80.0; this.state = STATE_EMPTY;
+        this.deaths = 0; this.unlocks = 0; this.shocks = 0;
+        this.mysterySafe = 0; this.mysteryTrap = 0;
         this.objects = new Map();
-        this.mysteryIsSafe = true;
-        this.mysteryAge = 0;
+        this.mysteryIsSafe = true; this.mysteryAge = 0;
         this.beacon = SIG_PING;
         this.replenish();
       }
@@ -437,7 +531,6 @@
       }
     }
 
-    // Online Disjoint-Regime Active-Inference Brain (mirrors v5.5 PyTorch architecture!)
     class LiveActiveBrain {
       constructor() {
         this.allowMultistep = true;
@@ -445,21 +538,14 @@
         this.reset();
       }
       reset() {
-        // Each regime stores its own isolated learned transition/reward estimates + uncertainty
         this.regimes = [this.makeRegime()];
         this.activeRegime = 0;
         this.lastSurprise = 0;
         this.lastSwitchTick = -1;
         this.lastDecision = null;
       }
-      makeRegime() {
-        // Map key "obj|state|sig" -> { rSum, n, nsCounts:[0,0,0], rEst }
-        return { mem: new Map(), totalExp: 0 };
-      }
-      ckey(obj, st, sig) {
-        // Note: the brain does NOT know which objects care about `sig` — it tracks raw (obj, st, sig)!
-        return `${obj}|${st}|${sig}`;
-      }
+      makeRegime() { return { mem: new Map(), totalExp: 0 }; }
+      ckey(obj, st, sig) { return `${obj}|${st}|${sig}`; }
       predict(obj, st, sig, rid = this.activeRegime) {
         const reg = this.regimes[rid];
         const exact = reg.mem.get(this.ckey(obj, st, sig));
@@ -472,7 +558,6 @@
           }
           return { rMean, u, sPred: bestS, visits: exact.n };
         }
-        // Soft generalization across other signals for same (obj, st) ONLY for mean, while KEEPING high epistemic uncertainty!
         let sumR = 0, cnt = 0, nsSum = [0,0,0];
         for (let g = 0; g < 3; g++) {
           const e = reg.mem.get(this.ckey(obj, st, g));
@@ -577,7 +662,8 @@
           const outSig = world.energy < 35 ? "DISTRESS_CALL" : "WAIT_CONSERVE";
           this.lastDecision = {
             action: 0, type: "stay_idle", step1Pos: null, step2Pos: null, outSig,
-            thought: `[${STATE_NAMES[s0]}] → 短期回报皆负且无2步链，原地观望 (EFE ${bestScore.toFixed(1)})`
+            thoughtZh: `[${STATE_NAMES[s0]}] → 短期回报皆负且无2步链，原地观望 (EFE ${bestScore.toFixed(1)})`,
+            thoughtEn: `[${STATE_NAMES[s0]}] → All 1-step options negative & no 2-step chain; holding position (EFE ${bestScore.toFixed(1)})`
           };
           return this.lastDecision;
         }
@@ -602,16 +688,18 @@
         else if (t1.obj === OBJ_MYSTERY_BOX && g === SIG_PING && best.expR >= 15) outSig = "OBEY_PING_BOX";
         else if (beta * best.expU > Math.max(8, best.expR)) outSig = "CURIOUS_PROBE";
 
-        let thought;
+        let thoughtZh, thoughtEn;
         if (best.type === "2step_chain" && t2) {
           const r1 = preds[s0][best.idx1].rMean.toFixed(0);
           const r2 = preds[best.midS][best.idx2].rMean.toFixed(0);
-          thought = `[${STATE_NAMES[s0]}] → 想象先取 ${OBJ_NAMES[t1.obj]} (${r1 >= 0 ? "+" : ""}${r1}, →${STATE_NAMES[best.midS]}) → 再开 ${OBJ_NAMES[t2.obj]} (${r2 >= 0 ? "+" : ""}${r2}) | EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)}`;
+          thoughtZh = `[${STATE_NAMES[s0]}] → 想象先取 ${I18N.zh.objNames[t1.obj]} (${r1 >= 0 ? "+" : ""}${r1}, →${STATE_NAMES[best.midS]}) → 再开 ${I18N.zh.objNames[t2.obj]} (${r2 >= 0 ? "+" : ""}${r2}) | EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)}`;
+          thoughtEn = `[${STATE_NAMES[s0]}] → Imagine ${I18N.en.objNames[t1.obj]} (${r1 >= 0 ? "+" : ""}${r1}, →${STATE_NAMES[best.midS]}) → then ${I18N.en.objNames[t2.obj]} (${r2 >= 0 ? "+" : ""}${r2}) | EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)}`;
         } else {
           const sigNote = t1.obj === OBJ_MYSTERY_BOX ? ` [${SIG_NAMES[g]}]` : "";
-          thought = `[${STATE_NAMES[s0]}] → 直奔 ${OBJ_NAMES[t1.obj]}${sigNote} (预测 ${best.expR >= 0 ? "+" : ""}${best.expR.toFixed(1)}, σ=${best.expU.toFixed(1)}, EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)})`;
+          thoughtZh = `[${STATE_NAMES[s0]}] → 直奔 ${I18N.zh.objNames[t1.obj]}${sigNote} (预测 ${best.expR >= 0 ? "+" : ""}${best.expR.toFixed(1)}, σ=${best.expU.toFixed(1)}, EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)})`;
+          thoughtEn = `[${STATE_NAMES[s0]}] → Direct to ${I18N.en.objNames[t1.obj]}${sigNote} (pred ${best.expR >= 0 ? "+" : ""}${best.expR.toFixed(1)}, σ=${best.expU.toFixed(1)}, EFE ${bestScore >= 0 ? "+" : ""}${bestScore.toFixed(1)})`;
         }
-        this.lastDecision = { action, type: best.type, step1Pos: t1.pos, step2Pos: t2 ? t2.pos : null, outSig, thought };
+        this.lastDecision = { action, type: best.type, step1Pos: t1.pos, step2Pos: t2 ? t2.pos : null, outSig, thoughtZh, thoughtEn };
         return this.lastDecision;
       }
       learn(world, obj, prevState, beacon, trueDe, trueNs) {
@@ -626,7 +714,6 @@
           const entry = reg.mem.get(this.ckey(obj, prevState, beacon));
           const contradicts = entry && entry.n >= 2 && Math.abs(trueDe - entry.rEst) > 35.0;
           if (contradicts) {
-            // Try to recall saved regime
             let bestAlt = -1, bestAltErr = 1e9;
             for (let rid = 0; rid < this.regimes.length; rid++) {
               if (rid === this.activeRegime) continue;
@@ -641,13 +728,19 @@
               const oldR = this.activeRegime;
               this.activeRegime = bestAlt;
               this.lastSwitchTick = world.tick;
-              switchMsg = `⚡ 惊奇=${surprise.toFixed(1)}！零遗忘召回旧回路 Regime ${oldR} → Regime ${bestAlt}`;
+              switchMsg = {
+                zh: `⚡ 惊奇=${surprise.toFixed(1)}！零遗忘召回旧回路 Regime ${oldR} → Regime ${bestAlt}`,
+                en: `⚡ Surprise=${surprise.toFixed(1)}! Zero-forgetting recall Regime ${oldR} → Regime ${bestAlt}`
+              };
             } else if (this.regimes.length < 3) {
               const oldR = this.activeRegime;
               this.regimes.push(this.makeRegime());
               this.activeRegime = this.regimes.length - 1;
               this.lastSwitchTick = world.tick;
-              switchMsg = `⚡ 惊奇=${surprise.toFixed(1)}！开辟隔离新回路 Regime ${oldR} → Regime ${this.activeRegime}`;
+              switchMsg = {
+                zh: `⚡ 惊奇=${surprise.toFixed(1)}！开辟隔离新回路 Regime ${oldR} → Regime ${this.activeRegime}`,
+                en: `⚡ Surprise=${surprise.toFixed(1)}! Spawned isolated circuit Regime ${oldR} → Regime ${this.activeRegime}`
+              };
             }
           }
         }
@@ -659,7 +752,6 @@
         }
         const e = reg.mem.get(k);
         e.n++;
-        // Exponential moving average: if circuit gating is OFF, old knowledge slowly gets overwritten (catastrophic forgetting!)
         const alpha = this.enableCircuitGating ? (e.n === 1 ? 1.0 : 0.45) : 0.28;
         e.rEst = e.rEst * (1 - alpha) + trueDe * alpha;
         e.nsCounts[trueNs]++;
@@ -679,11 +771,14 @@
     const canvas = document.getElementById("worldCanvas");
     const ctx = canvas.getContext("2d");
 
-    function addLog(msg, colorClass = "") {
-      logs.unshift({ t: world.tick, msg, colorClass });
-      if (logs.length > 30) logs.pop();
+    function renderLogs() {
       const el = document.getElementById("eventLog");
-      el.innerHTML = logs.map(l => `<div class="${l.colorClass}">[T${l.t}] ${l.msg}</div>`).join("");
+      el.innerHTML = logs.map(l => `<div class="${l.colorClass}">[T${l.t}] ${l[lang]}</div>`).join("");
+    }
+    function addLog(zh, en, colorClass = "") {
+      logs.unshift({ t: world.tick, zh, en, colorClass });
+      if (logs.length > 30) logs.pop();
+      renderLogs();
     }
 
     function cssVar(name) {
@@ -695,7 +790,6 @@
       ctx.fillStyle = cssVar("--canvas-bg");
       ctx.fillRect(0, 0, W, W);
 
-      // Grid lines
       ctx.strokeStyle = cssVar("--canvas-grid");
       ctx.lineWidth = 1;
       for (let i = 0; i <= GRID; i++) {
@@ -705,7 +799,6 @@
 
       const center = ([r, c]) => [(c + 0.5) * cell, (r + 0.5) * cell];
 
-      // Draw Mental Thought-Chain Overlay BEFORE objects so icons stay crisp
       const dec = brain.lastDecision;
       if (dec && dec.step1Pos) {
         const [x0, y0] = center(world.pos);
@@ -725,7 +818,6 @@
           ctx.moveTo(x1, y1);
           ctx.quadraticCurveTo(mx, my, x2, y2);
           ctx.stroke();
-          // Step-2 target ring
           ctx.beginPath();
           ctx.arc(x2, y2, cell * 0.42, 0, Math.PI * 2);
           ctx.strokeStyle = "rgba(16,185,129,0.7)";
@@ -735,7 +827,6 @@
         ctx.restore();
       }
 
-      // Draw Objects
       for (const [k, obj] of world.objects.entries()) {
         const [r, c] = k.split(",").map(Number);
         const [cx, cy] = center([r, c]);
@@ -787,10 +878,8 @@
         ctx.restore();
       }
 
-      // Draw Creature
       const [ax, ay] = center(world.pos);
       ctx.save();
-      // Bodily charge aura
       if (world.state !== STATE_EMPTY) {
         ctx.beginPath();
         ctx.arc(ax, ay, cell * 0.44, 0, Math.PI * 2);
@@ -816,6 +905,7 @@
     }
 
     function updateUI() {
+      const t = I18N[lang];
       document.getElementById("tickNum").textContent = world.tick;
       document.getElementById("energyVal").textContent = world.energy.toFixed(1);
       const bar = document.getElementById("energyBar");
@@ -832,22 +922,22 @@
 
       const sb = document.getElementById("seasonBadge");
       if (world.season === "A") {
-        sb.textContent = "季节 A：青晶→绿库 · 琥晶→红库";
+        sb.textContent = t.seasonA;
         sb.className = "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
       } else {
-        sb.textContent = "季节 B（反转）：琥晶→绿库 · 青晶→红库";
+        sb.textContent = t.seasonB;
         sb.className = "pill bg-rose-500/15 text-rose-600 dark:text-rose-300";
       }
-      document.getElementById("regimeBadge").textContent = `活跃回路: Regime ${brain.activeRegime}`;
+      document.getElementById("regimeBadge").textContent = `${t.regimePrefix}${brain.activeRegime}`;
 
       const bb = document.getElementById("beaconBadge");
-      bb.textContent = `广播频道: ${SIG_NAMES[world.beacon]}`;
+      bb.textContent = `${t.beaconPrefix}${SIG_NAMES[world.beacon]}`;
       bb.className = world.beacon === SIG_PING
         ? "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"
         : "pill bg-amber-500/15 text-amber-600 dark:text-amber-300";
 
       if (brain.lastDecision) {
-        document.getElementById("thoughtText").textContent = brain.lastDecision.thought;
+        document.getElementById("thoughtText").textContent = lang === "zh" ? brain.lastDecision.thoughtZh : brain.lastDecision.thoughtEn;
         const osb = document.getElementById("outSignalBadge");
         osb.textContent = brain.lastDecision.outSig;
         osb.className = brain.lastDecision.outSig === "DISTRESS_CALL" || brain.lastDecision.outSig === "LAW_SHOCK"
@@ -857,19 +947,46 @@
             : "pill bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-mono");
       }
 
-      // Grounded signal meter
       const pPing = brain.predict(OBJ_MYSTERY_BOX, STATE_EMPTY, SIG_PING).rMean;
       const pWarn = brain.predict(OBJ_MYSTERY_BOX, STATE_EMPTY, SIG_WARN).rMean;
       document.getElementById("predPingVal").textContent = (pPing >= 0 ? "+" : "") + pPing.toFixed(1);
       document.getElementById("predWarnVal").textContent = (pWarn >= 0 ? "+" : "") + pWarn.toFixed(1);
       const gt = document.getElementById("groundedTag");
       if (pPing > 18 && pWarn < -8) {
-        gt.textContent = "✓ 已学会听懂你的信号";
+        gt.textContent = t.groundedOk;
         gt.className = "pill bg-emerald-500/15 text-emerald-600 dark:text-emerald-300";
       } else {
-        gt.textContent = "探索理解中...";
+        gt.textContent = t.groundedLearn;
         gt.className = "pill bg-slate-500/15 text-slate-500";
       }
+      renderLogs();
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = t.pageTitle;
+      document.getElementById("btnLang").textContent = t.langBtn;
+      document.getElementById("linkHome").href = `../index.html?lang=${lang}`;
+      document.getElementById("btnPlayPause").textContent = running ? t.btnPause : t.btnResume;
+      document.getElementById("btnToggleChain").textContent = brain.allowMultistep ? t.chainOn : t.chainOff;
+      document.getElementById("btnToggleGate").textContent = brain.enableCircuitGating ? t.gateOn : t.gateOff;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      try {
+        localStorage.setItem("tinythinklab_lang", lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        history.replaceState(null, "", url.toString());
+      } catch (_) {}
+      updateUI();
     }
 
     function stepOnce() {
@@ -877,13 +994,13 @@
       const res = world.step(dec.action);
       if (res.obj !== null) {
         const sw = brain.learn(world, res.obj, res.prevState, res.prevBeacon, res.de, res.nextState);
-        if (sw) addLog(sw, "text-violet-500 font-bold");
-        if (res.pol === "unlock") addLog(`🔓 成功开锁 ${OBJ_NAMES[res.obj]} (+52)`, "text-emerald-500");
-        else if (res.pol === "shock") addLog(`⚡ 触电 ${OBJ_NAMES[res.obj]} (-24, 态=${STATE_NAMES[res.prevState]})`, "text-rose-500");
-        else if (res.pol === "mystery_safe") addLog(`📡 听懂 ${SIG_NAMES[res.prevBeacon]} 开启盲盒 (+44)`, "text-cyan-500");
-        else if (res.pol === "mystery_trap") addLog(`💥 误踩盲盒陷阱 (${SIG_NAMES[res.prevBeacon]}, -24)`, "text-amber-500");
+        if (sw) addLog(sw.zh, sw.en, "text-violet-500 font-bold");
+        if (res.pol === "unlock") addLog(`🔓 成功开锁 ${I18N.zh.objNames[res.obj]} (+52)`, `🔓 Unlocked ${I18N.en.objNames[res.obj]} (+52)`, "text-emerald-500");
+        else if (res.pol === "shock") addLog(`⚡ 触电 ${I18N.zh.objNames[res.obj]} (-24, 态=${STATE_NAMES[res.prevState]})`, `⚡ Shocked by ${I18N.en.objNames[res.obj]} (-24, state=${STATE_NAMES[res.prevState]})`, "text-rose-500");
+        else if (res.pol === "mystery_safe") addLog(`📡 听懂 ${SIG_NAMES[res.prevBeacon]} 开启盲盒 (+44)`, `📡 Grounded ${SIG_NAMES[res.prevBeacon]} → safe Mystery Box (+44)`, "text-cyan-500");
+        else if (res.pol === "mystery_trap") addLog(`💥 误踩盲盒陷阱 (${SIG_NAMES[res.prevBeacon]}, -24)`, `💥 Hit Mystery Box trap (${SIG_NAMES[res.prevBeacon]}, -24)`, "text-amber-500");
       }
-      if (res.died) addLog(`💀 能量耗尽死亡重生 (总死=${world.deaths})`, "text-rose-500 font-bold");
+      if (res.died) addLog(`💀 能量耗尽死亡重生 (总死=${world.deaths})`, `💀 Energy depleted, respawned (deaths=${world.deaths})`, "text-rose-500 font-bold");
       drawWorld();
       updateUI();
     }
@@ -894,14 +1011,15 @@
     }
 
     // Button bindings
+    document.getElementById("btnLang").onclick = () => applyLang(lang === "zh" ? "en" : "zh");
     document.getElementById("btnPlayPause").onclick = () => {
       running = !running;
-      document.getElementById("btnPlayPause").textContent = running ? "⏸ 暂停" : "▶ 继续";
+      document.getElementById("btnPlayPause").textContent = running ? I18N[lang].btnPause : I18N[lang].btnResume;
     };
-    document.getElementById("btnStep").onclick = () => { running = false; document.getElementById("btnPlayPause").textContent = "▶ 继续"; stepOnce(); };
+    document.getElementById("btnStep").onclick = () => { running = false; document.getElementById("btnPlayPause").textContent = I18N[lang].btnResume; stepOnce(); };
     document.getElementById("btnReset").onclick = () => {
       world.reset(); brain.reset(); logs.length = 0;
-      addLog("🌱 生命体诞生：对锁钥和外部信号一无所知，开始主动推理探索。");
+      addLog("🌱 生命体诞生：对锁钥和外部信号一无所知，开始主动推理探索。", "🌱 Organism born with zero priors on lock-key physics or external signals.");
       drawWorld(); updateUI();
     };
     document.getElementById("speedRange").oninput = (e) => {
@@ -911,51 +1029,59 @@
     };
     document.getElementById("btnInvertSeason").onclick = () => {
       world.season = world.season === "A" ? "B" : "A";
-      addLog(`🌍 上帝操作：无预告反转锁钥法则 → 季节 ${world.season}！`, "text-rose-500 font-bold");
+      addLog(`🌍 上帝操作：无预告反转锁钥法则 → 季节 ${world.season}！`, `🌍 Observer inverted lock-key physics → Season ${world.season}!`, "text-rose-500 font-bold");
       drawWorld(); updateUI();
     };
     document.getElementById("btnSendPing").onclick = () => {
       world.forceMysteryBox(true);
-      addLog("📡 你向生命体广播 SIG_PING 并投放安全盲盒 (+44)", "text-violet-500");
+      addLog("📡 你向生命体广播 SIG_PING 并投放安全盲盒 (+44)", "📡 Broadcast SIG_PING & spawned safe Mystery Box (+44)", "text-violet-500");
       drawWorld(); updateUI();
     };
     document.getElementById("btnSendWarn").onclick = () => {
       world.forceMysteryBox(false);
-      addLog("⚠️ 你向生命体广播 SIG_WARN 并投放陷阱盲盒 (-24)", "text-amber-500");
+      addLog("⚠️ 你向生命体广播 SIG_WARN 并投放陷阱盲盒 (-24)", "⚠️ Broadcast SIG_WARN & spawned trap Mystery Box (-24)", "text-amber-500");
       drawWorld(); updateUI();
     };
     document.getElementById("btnRescue").onclick = () => {
       world.forceMysteryBox(true);
       world.energy = Math.min(100, world.energy + 25);
-      addLog("🚑 你响应了它的求救：补给 +25 并广播 SIG_PING 安全箱！", "text-emerald-500 font-bold");
+      addLog("🚑 你响应了它的求救：补给 +25 并广播 SIG_PING 安全箱！", "🚑 Answered SOS: +25 energy & broadcast safe SIG_PING box!", "text-emerald-500 font-bold");
       drawWorld(); updateUI();
     };
-    document.getElementById("btnDrain").onclick = () => { world.energy = 25; addLog("🩸 能量降至 25（饥饿避险态）", "text-rose-500"); drawWorld(); updateUI(); };
-    document.getElementById("btnFill").onclick = () => { world.energy = 95; addLog("🔋 能量补满 95（安全好奇态）", "text-emerald-500"); drawWorld(); updateUI(); };
+    document.getElementById("btnDrain").onclick = () => { world.energy = 25; addLog("🩸 能量降至 25（饥饿避险态）", "🩸 Energy dropped to 25 (starvation risk-aversion)", "text-rose-500"); drawWorld(); updateUI(); };
+    document.getElementById("btnFill").onclick = () => { world.energy = 95; addLog("🔋 能量补满 95（安全好奇态）", "🔋 Energy refilled to 95 (safe curiosity mode)", "text-emerald-500"); drawWorld(); updateUI(); };
 
     document.getElementById("btnToggleChain").onclick = (e) => {
       brain.allowMultistep = !brain.allowMultistep;
-      e.target.textContent = `🧠 2步推演: ${brain.allowMultistep ? "开" : "关 (消融)"}`;
+      e.target.textContent = brain.allowMultistep ? I18N[lang].chainOn : I18N[lang].chainOff;
       e.target.className = brain.allowMultistep
         ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30"
         : "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-500 border border-rose-500/40";
-      addLog(brain.allowMultistep ? "🧠 开启 2步心智推演（支持忍痛 -6 换 +52）" : "⚠️ 关闭 2步推演（退化为短视1步反射！）", "text-cyan-500 font-bold");
+      addLog(
+        brain.allowMultistep ? "🧠 开启 2步心智推演（支持忍痛 -6 换 +52）" : "⚠️ 关闭 2步推演（退化为短视1步反射！）",
+        brain.allowMultistep ? "🧠 2-step mental rollout ENABLED (delayed gratification active)" : "⚠️ 2-step rollout DISABLED (myopic 1-step reflex only!)",
+        "text-cyan-500 font-bold"
+      );
     };
     document.getElementById("btnToggleGate").onclick = (e) => {
       brain.enableCircuitGating = !brain.enableCircuitGating;
-      e.target.textContent = `🛡️ 回路隔离: ${brain.enableCircuitGating ? "开" : "关 (消融)"}`;
+      e.target.textContent = brain.enableCircuitGating ? I18N[lang].gateOn : I18N[lang].gateOff;
       e.target.className = brain.enableCircuitGating
         ? "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30"
         : "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-500 border border-rose-500/40";
-      addLog(brain.enableCircuitGating ? "🛡️ 开启独立神经回路隔离（零遗忘保护）" : "⚠️ 关闭回路隔离（法则反转将发生灾难性遗忘！）", "text-violet-500 font-bold");
+      addLog(
+        brain.enableCircuitGating ? "🛡️ 开启独立神经回路隔离（零遗忘保护）" : "⚠️ 关闭回路隔离（法则反转将发生灾难性遗忘！）",
+        brain.enableCircuitGating ? "🛡️ Isolated circuit gating ENABLED (zero-forgetting protection)" : "⚠️ Circuit gating DISABLED (law inversion causes catastrophic forgetting!)",
+        "text-violet-500 font-bold"
+      );
     };
 
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawWorld);
     window.addEventListener("themechange", drawWorld);
 
-    addLog("🌱 生命体诞生：对锁钥因果与 SIG_PING/SIG_WARN 均无先验知识。");
+    addLog("🌱 生命体诞生：对锁钥因果与 SIG_PING/SIG_WARN 均无先验知识。", "🌱 Organism born with zero priors on lock-key physics or SIG_PING/SIG_WARN.");
+    applyLang(lang);
     drawWorld();
-    updateUI();
     startLoop();
   </script>
 </body>
