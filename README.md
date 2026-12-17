@@ -2,12 +2,12 @@
 
 **一个零本地显卡可复现的白盒机制可解释性、回路隔离持续学习与主动推理实验仓库**
 
-[![Tests](https://img.shields.io/badge/pytest-36%20passed-2ea44f)](#复现指南)
-[![Live Demos](https://img.shields.io/badge/GitHub%20Pages-Live%20Demos-0891b2)](https://kaxianc2-gom.github.io/AI/)
+[![CI](https://github.com/kaXianc2-gom/TinyThinkLab/actions/workflows/ci.yml/badge.svg)](https://github.com/kaXianc2-gom/TinyThinkLab/actions/workflows/ci.yml)
+[![Live Demos](https://img.shields.io/badge/GitHub%20Pages-Live%20Demos-0891b2)](https://kaxianc2-gom.github.io/TinyThinkLab/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab)](#复现指南)
 
-> **在线体验（无需安装）**：[GitHub Pages 导航页](https://kaxianc2-gom.github.io/AI/) · [v5.0 稳态生命体沙盒](https://kaxianc2-gom.github.io/AI/demos/v5_0_homeostatic_creature.html) · [v5.5 延迟满足思考链沙盒](https://kaxianc2-gom.github.io/AI/demos/v5_5_thought_chain.html) · [v6.0 双生命体涌现语言沙盒](https://kaxianc2-gom.github.io/AI/demos/v6_0_social_language.html) · [技术报告 PDF](https://kaxianc2-gom.github.io/AI/TinyThinkLab_Technical_Report.pdf)
+> **在线体验（无需安装）**：[GitHub Pages 导航页](https://kaxianc2-gom.github.io/TinyThinkLab/) · [v5.0 稳态生命体沙盒](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v5_0_homeostatic_creature.html) · [v5.5 延迟满足思考链沙盒](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v5_5_thought_chain.html) · [v6.0 双生命体涌现语言沙盒](https://kaxianc2-gom.github.io/TinyThinkLab/demos/v6_0_social_language.html) · [技术报告 PDF](https://kaxianc2-gom.github.io/TinyThinkLab/TinyThinkLab_Technical_Report.pdf)
 
 ---
 
