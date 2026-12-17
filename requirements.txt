@@ -1,10 +1,10 @@
-# Core dependencies (CPU-reproducible for v1.0, v2.0/v2.5, v5.0, v5.5, v6.0, and unit tests)
+# Core dependencies (CPU-reproducible for v1.0–v6.0 unit tests & experiments)
 torch>=2.2.0
 numpy>=1.26.0
 pytest>=8.0.0
+transformers>=4.45.0
 
-# Optional dependencies for v3.0–v4.5 Qwen2.5 Base/Instruct experiments & PDF rendering:
-# transformers>=4.45.0
+# Optional dependencies for Qwen2.5 Base/Instruct GPU fine-tuning & PDF rendering:
 # accelerate>=0.34.0
 # safetensors>=0.4.3
 # playwright>=1.45.0
